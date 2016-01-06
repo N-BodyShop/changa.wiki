@@ -1,0 +1,38 @@
+=== Build Charm++ with ChaNGa libraries ===
+
+Charm needs to be built first.  If it is not build it with the <code>build</code> script in the top level of the charm distribution.  Typically, a command like <code>build charm++ netlrts-linux-x86_64</code> will build the charm++ compiler for a 64 bit Linux machine.  However, <code>ChaNGa</code> uses a couple of Charm libraries that may not be built by default. To be sure that these are built, use the command
+<pre>build ChaNGa netlrts-linux-x86_64 --with-production</pre>
+(for example on a 64 bit linux cluster with production optimizations) should be used to build all these libraries.
+
+=== Build ChaNGa itself ===
+
+Now go into the <code>changa</code> directory, set the environment variable <code>CHARM_DIR</code> to point at the root of your charm distribution and run <code>configure</code>.  (Note that if the copy of charm is put into the "ChaNGa" directory, or the directory above, then the CHARM_DIR variable need not be set.)  This will configure the Makefile in both the <code>changa</code> and <code>structures</code> directory. <code>make</code> should then produce the <code>charmrun</code> and <code>ChaNGa</code> executables.
+
+=== Gas Cooling ===
+
+Configure ChaNGa with <code>./configure --enable-cooling=cosmo</code> (for cooling with cosmological primordial abundances).
+
+Use <code>./configure --help</code> to see other configuration options.
+
+=== Machine specific instructions ===
+
+For instructions on particular parallel architectures see [[Research:ChaNGaBuildInstructions]].
+
+=== Problems with Building ===
+
+One common problem with MPI builds is that at the link stage, many messages of the form
+
+<pre>
+machine.c:(.text+0xa5): undefined reference to `ompi_mpi_comm_world'
+</pre>
+are printed.
+
+This indicates that the MPI libraries are not being found.  Try adding a "-lmpi" to the LDLIBS variable in the Makefile:
+
+<pre>
+LDLIBS += $(STRUCTURES_PATH)/libTipsy.a -lmpi
+</pre>
+
+=== Testing and Performance ===
+
+ChaNGa has been tested and benchmarked on a number of platforms.  Benchmarks are posted under [[Research:ChaNGaBenchmarks]].
