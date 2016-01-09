@@ -35,4 +35,4 @@ LDLIBS += $(STRUCTURES_PATH)/libTipsy.a -lmpi
 
 === Testing and Performance ===
 
-ChaNGa has been tested and benchmarked on a number of platforms.  Benchmarks are posted under [[Research:ChaNGaBenchmarks]].
+ChaNGa has been tested and benchmarked on a number of platforms.  Benchmarks are posted under [[ChaNGa Benchmarks]].
