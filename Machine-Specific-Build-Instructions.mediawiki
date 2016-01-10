@@ -1,38 +1,22 @@
 Specific instructions for [[ChaNGa]] builds on various parallel architectures are documented below.  Preferred Charm++ build options are noted.  If the machine corresponds to a NSF XSEDE or other national facility, the particular machine will be noted.
 
-== i386 Suse/Redhat/Ubuntu Beowulf ==
-
-=== net-linux ===
-
 In this configuration, Charm uses a UDP protocol for communicating over the network.
 
 It builds out of the box with configure/make.
 
-==== Issues ====
+== x86_64 Linux Workstation Cluster ==
 
-With gcc version 4.0.X you make get the error <code>ctype_base.h:58: error: '<anonymous enum>' is/uses anonymous type</code>.  I believe this is a bug in these versions of the compiler.  A work-around is:
-
-* Copy /usr/include/ctype.h to the changa directory.
-* Edit the enum definition to make it non-anonymous. E.g change line 325 to be:
-<pre>
-enum __XXX_ISbit_enum
-{
-_ISupper = _ISbit (0), /* UPPERCASE. */
-</pre>
-* Edit the makefile so that CXXFLAGS has <code>-I.</code> in it.
-* make!
-
-== x86_64 Linux Beowulf ==
+In this configuration, Charm uses the UDP protocol for communicating over the network.
 
 Most recent machines are 64 bit.  In this case, build charm with
 <pre>
-build ChaNGa net-linux-x86_64
+build ChaNGa netlrts-linux-x86_64 --with-production
 </pre>
-Then configure and make ChaNGa.
+Then configure and make ChaNGa.  For 32 bit machines, omit the 'x86_64' in the charm build command.
 
 == Multicore Linux ==
 
-For a single multicore machine, ChaNGa can be built to utilize all the cores.  I this case build charm with
+For a single multicore machine, ChaNGa can be built to utilize all the cores.  In this case build charm with
 <pre>
 build ChaNGa multicore-linux64
 </pre>
@@ -42,41 +26,28 @@ build ChaNGa multicore-linux32
 </pre>
 depending on whether you are running 64 bit or 32 bit linux.  Then configure and make ChaNGa.
 
-
-
-
-== Cray XT5 (kraken at NICS) ==
-
-=== mpi-crayxt ===
-
-For some reason, at this date (July 2009) the PGI compiler produces code that is an order of magnitude slower (!!!) than code from the GCC compiler.  The procedure is therefore as follows.
-
-* Switch to the GNU programming environment: <code>module swap PrgEnv-pgi PrgEnv-gnu</code>
-* Build charm with <code>build ChaNGa mpi-crayxt -O3</code>.
-* configure and make ChaNGa
-
 == Cray XE6/XK6 (Blue Waters at NCSA, fish at ARSC) ==
 
-=== gemini_gni-crayxe ===
+=== gni-crayxe ===
 
-See the note for above about the PGI compiler.  Charm runs natively on the Gemini interconnect used by the XE6/XK6 series. With 32 cores/node, the "SMP" version of charm offers advantages.  Running out of memory in the GNI layer can be a problem.  This is fixed with the <code>hugepage</code> below.
+Charm runs natively on the Gemini interconnect used by the XE6/XK7 series. With 32 cores/node, the "SMP" version of charm offers advantages.  Running out of memory in the GNI layer can be a problem.  This is fixed with the <code>hugepage</code> option below.
 
 * Switch to the GNU programming environment: <code>module swap PrgEnv-cray PrgEnv-gnu</code>
 * Load the cray resiliency communication agent (RCA) library with <code>module load rca</code>
-* Load the bigpage module with <code>module load craype-hugepages8M</code>
-* Build charm with <code>build ChaNGa gemini_gni-crayxe hugepages smp -j4 -O3</code>
+* Load the hugepage module with <code>module load craype-hugepages2M</code>
+* Build charm with <code>build ChaNGa gni-crayxe hugepages smp -j4 --with-production</code>
 * Configure and make ChaNGa
 
 When running, set the following environment variables in the job script, (assuming BASH) 
 
 <pre>
-export HUGETLB_DEFAULT_PAGE_SIZE=8M
+export HUGETLB_DEFAULT_PAGE_SIZE=2M
 export HUGETLB_MORECORE=no            # this line may give problems on small core counts
 </pre>
 
 == Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Plieades at NAS) ==
 
-On an infiniband cluster there are two options for building ChaNGa.  The higher performance option is to use the net-linux-x86_64-ibverbs build (see below), but depending on the details of the cluster environment, there can be difficulties in getting this running on many nodes using the <code>charmrun</code>.  If this is the case, a more reliable, but lower performance option is to use the mpi-linux-x86_64 build, and then ChaNGa can be run like any other MPI program.
+On an infiniband cluster there are two options for building ChaNGa.  The higher performance option is to use the verbs-linux-x86_64 build (see below), but depending on the details of the cluster environment, there can be difficulties in getting this running on many nodes using the <code>charmrun</code> command.  If this is the case, a more reliable, but lower performance option is to use the mpi-linux-x86_64 build, and then ChaNGa can be run like any other MPI program.
 
 === mpi-linux-x86_64 ===
 
@@ -101,14 +72,16 @@ Even if mpi is not being used, the MPI infrastructure is useful for starting Cha
 For example,
 <pre>charmrun +p 144 ++mpiexec ChaNGa -wall 600 + balancer MultistepLB_notopo simulation.param
 </pre>
-Charmrun assumes that "mpiexec" is used, but lonestar uses "ibrun".  Therefore a small shell script is needed to overcome this difference.  Call it "mympiexec" and it will contain:
+Charmrun assumes that "mpiexec" is used, but stampede uses "ibrun".  Therefore a small shell script is needed to overcome this difference.  Call it "mympiexec" and it will contain:
 <pre>
 #!/bin/csh
 shift; shift; exec ibrun $*
 </pre>
-Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell mympiexec ChaNGa -wall 60 -D 0 +balancer OrbLB +LBPeriod 0.0 Disk_Collapse_1e6.param</code>
+Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell mympiexec ChaNGa -wall 60 +balancer OrbLB Disk_Collapse_1e6.param</code>
 
-=== GPU cluster: net-linux-x86_64 ibverbs cuda ===
+=== GPU cluster: verbs-linux-x86_64 cuda ===
+
+'''GPU support is still experimental.'''
 
 To build for CUDA on Lonestar:
 <pre>
@@ -255,3 +228,14 @@ This uses the default pathScale compiler which may give better performance.  How
 * As above, use <code>pbsyod</code> to run.
 
 If you do not make the changes above, you will get a mysterious <code>alloca()</code> error.
+
+== Cray XT5 (kraken at NICS) ==
+
+=== mpi-crayxt ===
+
+For some reason, at this date (July 2009) the PGI compiler produces code that is an order of magnitude slower (!!!) than code from the GCC compiler.  The procedure is therefore as follows.
+
+* Switch to the GNU programming environment: <code>module swap PrgEnv-pgi PrgEnv-gnu</code>
+* Build charm with <code>build ChaNGa mpi-crayxt -O3</code>.
+* configure and make ChaNGa
+
