@@ -1,0 +1,257 @@
+Specific instructions for [[ChaNGa]] builds on various parallel architectures are documented below.  Preferred Charm++ build options are noted.  If the machine corresponds to a NSF XSEDE or other national facility, the particular machine will be noted.
+
+== i386 Suse/Redhat/Ubuntu Beowulf ==
+
+=== net-linux ===
+
+In this configuration, Charm uses a UDP protocol for communicating over the network.
+
+It builds out of the box with configure/make.
+
+==== Issues ====
+
+With gcc version 4.0.X you make get the error <code>ctype_base.h:58: error: '<anonymous enum>' is/uses anonymous type</code>.  I believe this is a bug in these versions of the compiler.  A work-around is:
+
+* Copy /usr/include/ctype.h to the changa directory.
+* Edit the enum definition to make it non-anonymous. E.g change line 325 to be:
+<pre>
+enum __XXX_ISbit_enum
+{
+_ISupper = _ISbit (0), /* UPPERCASE. */
+</pre>
+* Edit the makefile so that CXXFLAGS has <code>-I.</code> in it.
+* make!
+
+== x86_64 Linux Beowulf ==
+
+Most recent machines are 64 bit.  In this case, build charm with
+<pre>
+build ChaNGa net-linux-x86_64
+</pre>
+Then configure and make ChaNGa.
+
+== Multicore Linux ==
+
+For a single multicore machine, ChaNGa can be built to utilize all the cores.  I this case build charm with
+<pre>
+build ChaNGa multicore-linux64
+</pre>
+or
+<pre>
+build ChaNGa multicore-linux32
+</pre>
+depending on whether you are running 64 bit or 32 bit linux.  Then configure and make ChaNGa.
+
+
+
+
+== Cray XT5 (kraken at NICS) ==
+
+=== mpi-crayxt ===
+
+For some reason, at this date (July 2009) the PGI compiler produces code that is an order of magnitude slower (!!!) than code from the GCC compiler.  The procedure is therefore as follows.
+
+* Switch to the GNU programming environment: <code>module swap PrgEnv-pgi PrgEnv-gnu</code>
+* Build charm with <code>build ChaNGa mpi-crayxt -O3</code>.
+* configure and make ChaNGa
+
+== Cray XE6/XK6 (Blue Waters at NCSA, fish at ARSC) ==
+
+=== gemini_gni-crayxe ===
+
+See the note for above about the PGI compiler.  Charm runs natively on the Gemini interconnect used by the XE6/XK6 series. With 32 cores/node, the "SMP" version of charm offers advantages.  Running out of memory in the GNI layer can be a problem.  This is fixed with the <code>hugepage</code> below.
+
+* Switch to the GNU programming environment: <code>module swap PrgEnv-cray PrgEnv-gnu</code>
+* Load the cray resiliency communication agent (RCA) library with <code>module load rca</code>
+* Load the bigpage module with <code>module load craype-hugepages8M</code>
+* Build charm with <code>build ChaNGa gemini_gni-crayxe hugepages smp -j4 -O3</code>
+* Configure and make ChaNGa
+
+When running, set the following environment variables in the job script, (assuming BASH) 
+
+<pre>
+export HUGETLB_DEFAULT_PAGE_SIZE=8M
+export HUGETLB_MORECORE=no            # this line may give problems on small core counts
+</pre>
+
+== Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Plieades at NAS) ==
+
+On an infiniband cluster there are two options for building ChaNGa.  The higher performance option is to use the net-linux-x86_64-ibverbs build (see below), but depending on the details of the cluster environment, there can be difficulties in getting this running on many nodes using the <code>charmrun</code>.  If this is the case, a more reliable, but lower performance option is to use the mpi-linux-x86_64 build, and then ChaNGa can be run like any other MPI program.
+
+=== mpi-linux-x86_64 ===
+
+Charm should be built with
+<code>build ChaNGa mpi-linux-x86_64 --with-production</code>
+
+Then in the changa directory type
+
+* ./configure; make 
+
+to create the charmrun and ChaNGa executables.
+
+=== verbs-linux-x86_64 ===
+
+Charm has a native infiniband driver that is more efficient than using MPI.  To use it first build charm with
+*:<code>build ChaNGa verbs-linux-x86_64 --with-production</code>
+Then in the changa directory type
+*:<code>./configure; make</code>
+to create the <code>charmrun</code> and <code>ChaNGa</code> executables.
+
+Even if mpi is not being used, the MPI infrastructure is useful for starting ChaNGa.  Charmrun has a <code>++mpiexec</code> option that takes advantage of this infrastructure.
+For example,
+<pre>charmrun +p 144 ++mpiexec ChaNGa -wall 600 + balancer MultistepLB_notopo simulation.param
+</pre>
+Charmrun assumes that "mpiexec" is used, but lonestar uses "ibrun".  Therefore a small shell script is needed to overcome this difference.  Call it "mympiexec" and it will contain:
+<pre>
+#!/bin/csh
+shift; shift; exec ibrun $*
+</pre>
+Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell mympiexec ChaNGa -wall 60 -D 0 +balancer OrbLB +LBPeriod 0.0 Disk_Collapse_1e6.param</code>
+
+=== GPU cluster: net-linux-x86_64 ibverbs cuda ===
+
+To build for CUDA on Lonestar:
+<pre>
+$ module load cuda/4.2
+$ module load cuda_SDK/4.2
+</pre>
+Edit '''charm/src/arch/cuda/hybridAPI/Makefile''': (And make sure the lines are uncommented)
+<pre>
+CUDA_DIR = ${TACC_CUDA_DIR}
+NVCC_FLAGS = -arch=compute_20 -code=sm_20 -c -use_fast_math -DGPU_MEMPOOL
+</pre>
+The "-arch=compute_20 -code=sm_20" specify that you are running on a 2.0 compatible GPU device (in the case of Lonestar, these are Fermi cards).  You may need to change these for other CUDA devices.  E.g. for the K20 Kepler cards on stampede, use <code>-arch=compute_30 -code=sm_30</code>.
+
+Build in charm directory with:
+<pre>
+$ ./build ChaNGa net-linux-x86_64 ibverbs cuda -O2
+</pre>
+
+Confirm no errors.
+
+Edit '''changa/Makefile.in''':
+ <pre>
+CUDA_DIR = ${TACC_CUDA_DIR}
+NVIDIA_CUDA_SDK =  ${TACC_CUDASDK_DIR}
+...
+   // Comment out Hexadecapole
+#HEXADECAPOLE = -DHEXADECAPOLE
+ ...
+  // Uncomment the following:
+CUDA = -DINTERLIST_VER=2 -DCUDA -DCUDA_USE_CUDAMALLOCHOST -DSPCUDA -DCUDA_2D_TB_KERNEL
+...
+  // Change lib to lib64 in LDFLAGS:
+LDFLAGS += -L$(NVIDIA_CUDA_SDK)/lib64 -L$(CUDA_DIR)/lib64
+...
+  // Add cutil file to NVCC_LIBS and remove -lcutil if it’s there:
+  // For more recent versions of CUDA (5.0) the libcutil library is not needed
+NVCC_LIBS = $(NVIDIA_CUDA_SDK)/C/lib/libcutil_x86_64.a -lcuda -lcudart -lGL
+  // For more recent versions of CUDA (5.0) the libcutil library is not needed 
+  // and you can leave the above line as:
+NVCC_LIBS = -lcuda -lcudart -lGL
+
+</pre>
+
+Confirm that <code>charmrun</code> is in the path, then build ChaNGa:
+<pre>
+$ ./configure
+$ make
+</pre>
+
+ChaNGa is now linked with <code>libcudart</code>. This can be confirmed with the following:
+<pre>
+$ ldd changa/ChaNGa
+</pre>
+
+Add the following to your <code>~/.bashrc</code>:
+<pre>
+module load cuda
+</pre>
+
+Run test and confirm no errors:
+<pre>
+$ idev -q gpu -m 60
+$ cd changa/testcollapse
+$ ../ChaNGa adiabtophat_glass_28768_Std.param
+</pre>
+
+To run in the GPU queue, the cuda module must be loaded for each ssh process charm creates. Use <code>++runscript</code> to load the module. Add something like this to the ChaNGa command line: <code>++runscript /path/to/runscript_gpu.sh</code>, and create that script containing:
+<pre>
+#!/bin/bash
+module load cuda
+$*
+</pre>
+
+== IBM Bluegene/L (frost at NCAR) ==
+
+Use <code>build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
+
+This architecture does not come with an XDR library which ChaNGa uses for machine  independent output.  For this machine a compiled version of the XDR library is provided on our distribution site.  Download the file xdr.tgz from the distribution site and unpack it in the ChaNGa directory.  The configure script for ChaNGa will then detect it and link to it appropriately.
+
+Previous problems with linking in the XDR library have been fixed.
+
+== GPGPU Cluster (forge at NCSA) ==
+
+These directions will also help with a single workstation with a CUDA capable GPU.
+
+When building charm++, it needs to know where the CUDA compiler lives.  This can be set with an environment variable; here is an example for forge:
+ export CUDA_DIR=/usr/local/cuda_4.0.17/cuda
+ ./build ChaNGa net-linux-x86_64 cuda -O2
+
+Once ChaNGa is configured, the Makefile needs to be edited to point CUDA_DIR and NVIDIA_CUDA_SDK at the above directories, but also to uncomment the <code>CUDA = ...</code> line.  Also CUDA does not handle hexadecapole multipole moments, so the <code>HEXADECAPOLE = </code> line needs to be commented out.
+
+= Retired Machines =
+
+== IBM Power5 (BluePrint at NCSA) ==
+
+=== lapi ===
+
+* For systems with a Federation switch (ARSC iceberg), directly using IBM's communication layer may give better performance.
+* May need to use <code>gmake</code> instead of <code>make</code> (depending on which make are installed)
+* A few extra options are needed: <code>-qstrict</code> and <code>-qrtti=dyna</code>
+** Make using <code>make OPTS="-O3 -qstrict -qrtti=dyna"</code>
+* Builds fine otherwise.
+* Note that <code>charmrun</code> is just a wrapper around <code>poe</code>.  It is more robust just to use <code>poe</code> to start a parallel job.
+
+==== Issues ====
+
+* If there is a complain at runtime that libjpeg cannot be loaded, modify <code>conv-autoconfig.h</code> in the <code>tmp</code> directory of charm++. Enter the <code>libs/ck-libs/liveViz</code> directory and <code>make clean; make</code>.
+
+== SGI Altix (Cobalt at NCSA) ==
+
+=== mpi-linux-ia64-mpt-icc ===
+
+Builds and runs out of the box.
+
+== IBM SP4 (Copper at NCSA) ==
+
+=== mpi-sp ===
+
+* May need to <code>configure --host aix</code> if the C/C++ compiler produces an executable that needs an MPI environment to run.
+* Need to use <code>gmake</code> instead of <code>make</code>
+* Builds fine otherwise.
+* Note that <code>charmrun</code> is just a wrapper around <code>poe</code>.  It is more robust just to use <code>poe</code> to start a parallel job.
+
+== Cray XT3 (Bigben at PSC) ==
+
+The Cray OS (catamount) does not have the xdr library available.  Download it from our [http://software.astro.washington.edu/nchilada/distrib/xdr.tgz distribution site], and compile it with "gcc" before building ChaNGa.
+
+=== mpi-crayxt3-gcc4 ===
+
+* The following commands need to be executed before Charm and ChaNGa can be built.
+*:<code>module load gcc/4.0.2</code>
+*:<code>module remove acml</code>
+* configure needs to be run as <code>./configure -host linux</code> since the cray front end is actually a cross-compilation environment.
+* <code>charmrun</code> doesn't work on bigben.  Use the standard <code>pbsyod</code> to run <code>ChaNGa</code>.
+
+=== mpi-crayxt3 ===
+
+This uses the default pathScale compiler which may give better performance.  However building charm is a little tricky.
+
+* Use <code>build charm++ mpi-crayxt3</code> to build charm.
+* Change to the <code>tmp</code> directory and edit <code>conv-mach.sh</code> and change the <code>CMK_SEQ_CC</code> and <code>CMK_SEQ_LD</code> definitions to <code>gcc</code>.
+* Type <code>make charm++</code> to rebuild with these changes.
+* Build <code>ChaNGa</code> with the standard <code>configure</code> and <code>make</code> commands.
+* As above, use <code>pbsyod</code> to run.
+
+If you do not make the changes above, you will get a mysterious <code>alloca()</code> error.
