@@ -1,8 +1,10 @@
+Building ChaNGa is usually a two stage process.  First you must build the Charm++ compiler including the necessary libraries, then the Charm++ compiler is used to build ChaNGa itself.
+
 === Build Charm++ with ChaNGa libraries ===
 
-Charm needs to be built first.  If it is not build it with the <code>build</code> script in the top level of the charm distribution.  Typically, a command like <code>build charm++ netlrts-linux-x86_64</code> will build the charm++ compiler for a 64 bit Linux machine.  However, <code>ChaNGa</code> uses a couple of Charm libraries that may not be built by default. To be sure that these are built, use the command
+Charm needs to be built first.  If it is not, build it with the <code>build</code> script in the top level of the charm distribution.  Typically, a command like <code>build charm++ netlrts-linux-x86_64</code> will build the charm++ compiler for a 64 bit Linux machine.  However, <code>ChaNGa</code> uses a couple of Charm libraries that may not be built by default. To be sure that these are built, use the command
 <pre>build ChaNGa netlrts-linux-x86_64 --with-production</pre>
-(for example on a 64 bit linux cluster with production optimizations) should be used to build all these libraries.
+(for example on a 64 bit linux cluster with production optimizations) to build all these libraries.
 
 === Build ChaNGa itself ===
 
