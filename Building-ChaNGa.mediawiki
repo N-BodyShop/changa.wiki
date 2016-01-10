@@ -18,7 +18,7 @@ Use <code>./configure --help</code> to see other configuration options.
 
 === Machine specific instructions ===
 
-For instructions on particular parallel architectures see [[Research:ChaNGaBuildInstructions]].
+For instructions on particular parallel architectures see [[Machine Specific Build Instructions]].
 
 === Problems with Building ===
 
