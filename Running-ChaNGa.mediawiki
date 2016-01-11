@@ -1,0 +1,110 @@
+== Running ChanNGa ==
+
+===Initial Conditions and Parameters===
+
+ChaNGa accepts Tipsy files as initial conditions.  The running of the program is controlled by either a parameter file or command line switches, in the style of <code>PKDGRAV</code>.  See the <code>testcosmo</code> or the <code>teststep</code> subdirectories for example parameter files.  <code>ChaNGa --help</code> will give a list of all available options.  Their meaning is described in [[Research:ChaNGaOptions]].  ChaNGa can be run in parallel or in serial.  Generally (depending on the architecture) to run in parallel requires starting ChaNGa with the <code>charmrun</code> program.  For
+example
+
+<code>charmrun +p4 ./ChaNGa cube300.param</code>
+
+will start <code>ChaNGa</code> on  four processors using the <code>cube300.param</code> parameter file.
+
+Here is a more complicated example:
+
+<code>charmrun +p 4 ++local ./ChaNGa -wall 60 +balancer MultistepLB_notopo cube300.param</code>
+
+<code>++local</code> means run all processes locally and ignore the network.  <code>-wall 60</code> means run for 60 minutes before checkpointing and stopping.  <code>+balancer MultistepLB_notopo</code> is specifying a load balancer.
+
+===netlrts-linux Architectures===
+
+The "net" version of charm starts multiple processes by invoking <code>ssh</code>; therefore an ssh server needs to be installed on the target machine.  For example, on Redhat/Fedora machines the <code>openssh-server</code> package needs to be installed.  <code>yum install openssh-server</code> will accomplish this.  If you are using the "net" version to run on a single machine with multiple cores, the use of <code>ssh</code> can be avoided by using the <code>++local</code> charmrun option.  Also by default, <code>ssh</code> requires you to enter your password.  This can be avoided by setting up your ssh keys correctly.  See the [http://sshkeychain.sourceforge.net/mirrors/SSH-with-Keys-HOWTO SSH with keys HOWTO] for information on how to do this.
+
+===netlrts-linux-x86_64-cuda===
+
+'''The GPU version is experimental'''.
+
+The GPU version of ChaNGa offloads computation to the GPU in chunks called work requests (WR). The interaction of one bucket of  particles with a node or another bucket of particles constitutes one unit of computation. Each WR can hold a certain, specified, number of force computations. An appropriate value for the WR size can be specified by the user. 
+
+There are several kinds of WR in ChaNGa. WRs that represent the computation between local buckets and local data (either nodes or other buckets) are referred to as 'local'. Similarly, WRs that specify computation of local buckets with remote prefetched data are termed 'remote'. Finally, WRs that specify interaction between local buckets and remote data that haven't been prefetched are termed 'remote-resume'.
+
+ChaNGa provides the following parameters to assign a value for each type of WR:
+
+Local WRs:
+* -localnodes: bucket - local node computations to offload per WR
+* -localparts: bucket - local bucket computations
+
+Remote WRs:
+*  -remotenodes: bucket - remote node computations to offload per WR
+*  -remoteparts: bucket - remote bucket computations to offload 
+
+Remote-Resume WRs:
+*  -remoteresumenodes: bucket - remote-resume node computations to offload per WR
+*  -remoteresumeparts: bucket - remote-resume bucket computations to offload
+
+Values for these parameters affect the efficiency of kernel execution and the total execution time. For instance, if a WR size is set too high, there is less overlap between work done on the CPU with that done on the CPU. On the other hand values that are too small increase the transfer and kernel invocation overheads associated with each WR. 
+
+Appropriate values can be obtained by the following mechanism:
+*  Recompile the ChaNGa CUDA version with -DCUDA_STATS in addition to the other CUDA-specific flags.
+*  This gives the per-iteration count of each type of interaction (localnodes, localparts, remotenodes, remoteparts, remoteresumenodes, remoteresumeparts). 
+*  These values can be used to split the total number of interactions into as many pieces (WRs) as deemed appropriate. Some effort might be required to determine appropriate values in this fashion.
+
+The default value for every parameter is 0.1 million.
+
+===MPI Architectures===
+
+On MPI architectures, you have the option of building the MPI version of charm, and then <code>charmrun</code> is just a shell script wrapper around whatever command is used to start MPI jobs (e.g <code>poe</code> on IBM, <code>mpirun</code> on mpich.)  A typical launch command for an MPI job would be
+<blockquote>
+mpiexec ./ChaNGa -wall 600 +balancer MultistepLB_notopo simulation.param
+</blockquote>
+where 600 refers to the minutes of wallclock time requested from the queuing system and MultistepLB_notopo is the specified load balancer.
+
+Another option on many infiniband clusters is to use the native infiniband support.  See [[Research:ChaNGaBuildInstructions#Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Plieades at NAS)]] instructions for details.
+
+See [http://charm.cs.illinois.edu/manuals/html/charm++/C.html appendix C of the CHARM language manual] for more information on parallel execution.  Also see [[Research:ChaNGaPerformanceAnalysis]] to evaluate how these options affect the parallel performance.
+
+===ChaNGa Output===
+
+Outputs are also in TIPSY format and are in files that end with the timestep.  For example to visualize the final output of the testcosmo simulation, fire up <code>tipsy</code>, and type
+<pre>
+openbinary cube300.000128
+loadstandard 1.0
+zall
+</pre>
+This should display the clustering of galaxies on a 300 Mpc scale.
+
+=== Restarts ===
+
+A simulation can be restarted from a checkpoint using the syntax:
+
+<code>charmrun +p4 ./ChaNGa +restart cube300.chk0</code>
+
+All parameters will be restored from the checkpoint directory.  Only a small subset of the run parameters can be changed in a restart, and only by specifying the changes via command line arguments.  These include the base timestep (-dt), the number of timesteps (-n), the wall clock time limit (-wall), the particles/bucket (-b), the output interval (-oi), and the checkpoint interval (-oc).
+
+=== Visualization ===
+
+ChaNGa now (as of 7/2009) has on demand visualization capabilities via the liveViz module of CHARM++.  To use it, set <code>bLiveViz = 1</code> in the parameter file, and start ChaNGa with
+
+<code>charmrun +p4 ++server ++server-port NNNNN ./ChaNGa run.param</code>
+
+where NNNNN is an unused TCP port number.  Images of the running simulation can be optained by using the liveViz java client from the CHARM++ distribution in java/bin/liveViz.  The syntax is <code>liveViz hostname NNNNN</code> where <code>hostname</code> is the machine on which charmrun is running, and NNNNN is the port number given above.  A window will pop up with an image that will continually be refreshed from the running program.  The image view is controlled by the .director file.  See [[Research:ChaNGaOptions#Movie_Making_options]].
+
+=== Improving Performance ===
+
+See [[Research:ChaNGaPerformanceAnalysis]] for tools to measure and improve the performance of ChaNGa.
+
+== Getting Help ==
+
+An email list has been set up at [mailto:changa-users@u.washington.edu changa-users at u.washington.edu].  Please [http://mailman1.u.washington.edu/mailman/listinfo/changa-users subscribe to the list] before posting to it.
+
+Bugs and feature requests can be submitted to the NChilada product of our [https://charm.cs.illinois.edu/redmine/projects/changa Redmine server].
+
+Also check out our list of [[Research:ChaNGa Issues]] for common errors when running ChaNGa.
+
+== Documentation ==
+[http://hpcc.astro.washington.edu/doxygen/changa/html/index.html Internal code documentation] using doxygen is partially done.
+
+While there is no comprehensive body of documentation detailing the ChaNGa code, the recent refactoring efforts are outlined and discussed [[Research:ChaNGaRefactor|here]]. The refactoring process unearthed the answers to some nuances of the existing code as well, so one would do well to look through these articles.
+
+== Acknowledgements ==
+
+The development of ChaNGa was supported by a National Science Foundation ITR grant PHY-0205413 to the University of Washington, and  NSF ITR grant NSF-0205611 to the University of Illinois.  Contributors to the program include Graeme Lufkin, Tom Quinn, Rok Roskar, Filippo Gioachin, Sayantan Chakravorty, Amit Sharma, Pritish Jetley, Lukasz Wesolowski, Edgar Solomonik, Celso Mendes, Joachim Stadel, and James Wadsley.
