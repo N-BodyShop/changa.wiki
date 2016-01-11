@@ -1,0 +1,219 @@
+Here you can find a description of all the parameters supported by [[Research:ChaNGa]]. This list is probably incomplete, so please update this page if you notice something missing.
+
+
+Normally parameters are set by a keyword in the parameter file. Note that these keywords follow a [http://en.wikipedia.org/wiki/Hungarian_notation Hungarian Notation] style where the first few characters indicate the type of variable.
+Parameters can be set (or overwritten) by command line switches as well.
+
+
+== Parallel Performance Options ==
+ 
+One of the big differences between PKDGRAV and ChaNGa is its use of the CHARM load balancing system for parallel performance. The CHARM strategy is overdecomposition, i.e. divide the work into many more pieces than you have processors and let the runtime system load balance by appropriately assigning pieces to real processors. Options that control this process are the following:
+
+ 
+* <code>nTreePieces</code>: the total number of pieces into which the computation should be split. A rule of thumb is that CHARM needs 8 to 16 times more pieces than processors to do reasonable load balancing, e.g. 512 pieces for a 64 processor run. However, fewer than 1000 particles per piece will result in too much bookkeeping overhead for good performance. The command line version of this is <code>-p &lt;Npieces&gt;</code>.
+ 
+*  <code>nDomainDecompose</code>: strategy for breaking computation into pieces. The command line version of this is <code>-D &lt;nDomain&gt;</code>.  Options are
+** 0: Space Filling Curve (SFC). Morton order the particles and split evenly among pieces.
+** 1: Oct tree. Divide along cubical boundaries.
+** 2: Orthogonal Recursive Bisection (ORB). (DEPRECATED.  It gave poor performance.)
+** 3: Peano-Hilbert Space Filling Curve.  Otherwise similar to 0.
+* ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC generates more communication but is easier to load balance. Oct might need more pieces for good load balancing.
+ 
+*  <code>+balancer &lt;balancer&gt;</code>: specify load balancing scheme. See the [http://charm.cs.uiuc.edu/manuals/html/charm++ CHARM manual] for all the possibilities. Reasonable choices are below, but among them <code>MultistepLB_notopo</code> is a good choice for a typical simulation.
+** <code>GreedyLB</code>: use the Greedy algorithm to assign pieces to processors. It works OK with Oct domain decomposition, but generates a lot of communication with SFC.
+** <code>OrbLB</code>: Use an ORB tree to assign pieces to processors. It works OK with SFC (-D 0 or 3) domain decomposition.  In the case of SFC domain decomposition, the ORB is one dimensional: the curve is recursively bisected at points to equally split the work among the processors, and pieces that are adjacent on the SFC will be on the same processor.  It generally needs more pieces per processor than RefineLB to get good performance, but it should have the least communication overhead.  Testing with 3M particle simulations indicates that around 500-1000 particles/treepiece gives optimum performance.
+** <code>RefineLB</code>: Move objects away from the most overloaded processors to reach average. It limits the number of objects migrated.  Testing with 3M particle simulations indicates that 1000-2000 particles per treepiece gives optimum performance.
+** <code>MultistepLB</code>: Load balance the work on different rungs separately.  This is designed to give good performance in the case where there are a few particles on short timesteps.  For the large timesteps it falls back to Orb3dLB, and so gives good performance for single stepping as well.
+** <code>MultistepLB_notopo</code>: Like above, but without using any knowledge of the machine topology.  Unless you are running on a Bluegene, the machine topology is not very useful, so this option is preferred over the above.
+** <code>Orb3dLB</code>: Maps domains onto processors based on their centroids in 3D space.
+*   Note that more work needs to be done in this area. New balancers are currently being developed.  There are also a number of flags that can fine tune the load balancing.  See [http://charm.cs.uiuc.edu/manuals/html/charm++/3_12.html#SECTION000312600000000000000 the load balancer options] in the [http://charm.cs.uiuc.edu/manuals/html/charm++ CHARM manual].  Useful options include:
+** <code>+LBNoBackground</code>: ignore background loads when making migration decisions.
+** <code>+LBObjOnly</code>: only load balance migratable objects, and ignore others when making migration decisions.
+** <code>+LBPeriod time</code>: Set minimum time between load balance steps.  The default is .5 seconds.  If gravity calculations are taking less than a second, then this needs to be made shorter.  "0.0" is a good value.
+ 
+'''The load balancer can significantly impact performance.''' See [[Research:ChaNGaPerformanceAnalysis]] for further information on understanding what it does.
+
+ 
+* <code>bPrefetch</code>: turn on cache prefetching. The command line version of this is <code>+f</code>. ChaNGa will do a preliminary tree walk to preload the cache before doing the gravity calculation.  We suggest that this should always be set.
+ 
+* <code>nCacheDepth</code>: depth of tree to fetch upon a cache miss.  I.e., if a node is fetched, fetch its children (with a value of 1) or grandchildren (2) etc. 4 seems to be a good compromise.  The command line version of this is <code>-d &lt;depth&gt;</code>.
+ 
+* <code>nBucket</code>: Maximum number of particles in the leaves of the tree. This is <code>-b</code> in the command line.  This is a time space trade-off. Raise this number and you will save space because the tree is smaller, but gravity calculations will be more expensive. Lower this number and gravity calculations will be faster.  If the number is too low, gravity can slow down again due to less processor pipelining.
+ 
+* <code>nYield</code>: allow charm to interrupt computation to prioritize communication.  A lower number results in a higher interrupt frequency.  This is <code>-y</code> on the command line.
+ 
+* <code>nChunks</code>: split the global work to allow better pipelining. A suggested value is 16 for large simulations (or even 32 for huge simulations).
+ 
+* <code>bRandChunks</code>: randomly order the chunks in the computation pipeline.  This is the default, as it helps avoid bursts of communication to a single processor.  The command line option is <code>+rand</code>.
+ 
+* <code>bConcurrentSph</code>: enable SPH running concurrently with gravity.  This takes advantage of the Charm++ run time system to overlap computation with communication latency.  The command line option is <code>+consph</code>.
+ 
+See [[Research:ChaNGaPerformanceAnalysis]] to evaluate how these options effect the parallel performance.
+
+== Boundary condition options ==
+ 
+* <code>bPeriodic</code> Use periodic boundary conditions.  The command line version is <code>+per</code>.
+ 
+* <code>nReplicas</code> Number of periodic replicas in each direction.  The default is 1 for periodic boundary conditions.
+ 
+* <code>dPeriod</code> Box size for cubical periodic boundary conditions.  The command line option is <code>-L</code>.  The default is 1.0.  Periodic volumes are centered on 0.0.
+ 
+* <code>dxPeriod, dyPeriod, dzPeriod</code> : Box size in the x, y and z directions, respectively.  The command line options are <code>-Lx, -Ly, -Lz</code>.  The default is 1.0.
+ 
+* <code>bEwald</code> Use Ewald expansion for periodic forces. The command line option is <code>+ewald</code>.
+ 
+* <code>dEwCut</code> Real space cutoff in the Ewald expansion.  The command line option is <code>-ewc</code>.  The default is 2.6.
+ 
+* <code>dEwhCut</code> Fourier space cutoff in the Ewald expansion.  The command line option is <code>-ewh</code>.  The default is 2.8.
+
+== Cosmology options ==
+ 
+* <code>bComove</code>: Use cosmological comoving coordinates for integration.  The default is off.
+ 
+* <code>dHubble0</code>: Hubble constant in system units.  The default is 0.0.
+ 
+* <code>dOmega0</code>: Comoving density of matter in units of the current critical density.
+ 
+* <code>dLambda</code>: Cosmological constant in units of the current critical density.
+ 
+* <code>dOmegaRad</code>: Comoving density of radiation in units of the current critical density.
+ 
+* <code>dOmegab</code>: Comoving density of baryons in units of the current critical density.
+ 
+* <code>dQuintess</code>: Comoving density of a "Quintessence" field (with equation of state parameter w = -1/2) in units of the current critical density.
+ 
+* <code>dRedTo</code>: Final redshift to which to run the simulation.
+
+== Timestepping options ==
+ 
+* <code>dDelta</code> : The timestep to use when integrating the equations of motion in the simulation. The command line version of this is <code>-dt</code>.  If multistepping is used, this is the largest allowed timestep that a particle can have.
+* <code>nSteps</code> : The total number of steps (of size <code>dDelta</code>) to complete. The command line option for this is <code>-n</code>.
+* <code>killAt</code> : Stop the simulation after this timestep.  The command line option for this is <code>-killat</code>.  This is used for benchmarking or testing the initial part of a simulation.
+* <code>bStaticTest</code> : don't move the particle between gravity calculations.  This is for a static test of performance.  The command line option is <code>+st</code>.
+* <code>dEta</code> : The eta parameter is a dimensionless prefix that controls the scale of the timestep picking criterion. That is, to pick smaller, more conservative timesteps, use a smaller eta. The command line version of this is <code>-eta</code>.
+* <code>bEpsAccStep</code>: This is the default timestep picking criteria.
+
+The timestep this algorithm picks is <math>\eta \sqrt{\epsilon/a}</math> where &epsilon; is the particle's softening length and a is the particle's acceleration.
+
+ 
+* <code>bGravStep</code>: This is an alternate timestep picking criteria. The timestep this algorithm picks is <math>\eta/\sqrt{G \rho}</math> where <math>\rho</math>; is an estimate of the local density: <math>\rho = max((m_i + m_j) / r_{ij}^3)</math> where ''m''<sub>''i''</sub> is the mass of the ith particle and the maximum is taken over all interactions with that particle.
+* <code>iMaxRung</code>: Maximum rung for timestepping.  The base timestep (<code>dDelta</code>) is divided into power-of-2 rungs, and this parameter sets the largest power-of-2 into which the base step can be divided.  This parameter is ignored and is here for backwards compatibility with PKDGRAV.  The compiled in value is 30.
+
+== Force accuracy options ==
+ 
+* <code>dTheta</code> : The opening angle that determines when to open a branch in the tree. Smaller <code>dTheta</code> means more nodes will be opened, resulting in a more accurate, slower, calculation. The command line version of this is <code>-theta</code>.
+* <code>dTheta2</code> : Opening angle to use at later redshifts in a cosmological simulation.  The command line option is <code>-theta2</code>.
+* <code>daSwitchTheta</code> : Expansion factor (1/1+z) at which to switch from <code>dTheta</code> to <code>dTheta2</code>.  The command line option is <code>-aswitchTheta</code>.  The default is 1/3 (z = 2).
+* <code>iOrder</code> : Order of multiple expansion to use.  This is ignored and is here for backwards compatibility with PKDGRAV.  In ChaNGa, the multiple order is set by the compile time define <code>-DHEXADECAPOLE</code>.  Multipole expansions are to quadrapole order if HEXADECAPOLE is not set.
+* <code>bDoGravity</code> : Enable gravitational forces.  The command line option is <code>-g</code>.  The default is enabled.
+* <code>dSoft</code> : Set the gravitational softening of all the particles.  The command line option is <code>-e</code>.  The default is to read in the softenings from the input file.
+* <code>bPhysicalSoft</code> : For cosmology simulations, use physical rather than comoving softenings.  The command line option is <code>+PhysSoft</code>.  This only has an effect if ChaNGa is compiled with the <code>-DCHANGESOFT</code> define.
+* <code>dSoftMax</code> : Maximum comoving softening when using the <code>bPhysicalSoft</code> parameter.  The command line option is <code>eMax</code>.
+* <code>bSoftMaxMul</code> : Specify that <code>dSoftMax</code> is a multiplier rather than an absolute maximum.  The command option is <code>+SMM</code>.  If set, the maximum softening is softening times <code>dSoftMax</code>.  That is, the softening becomes comoving for <code>1 + z &gt; dSoftMax</code>.
+
+== Smooth Particle Hydrodynamics options ==
+ 
+* <code>nSmooth</code> : The number of particles in the SPH smoothing kernel.  The command line option is <code>-nsm</code>.  The default is 32.
+ 
+* <code>bDoGas</code> : Enable gas dynamics.  The command line option is <code>+gas</code>.
+ 
+* <code>bFastGas</code> : Enable fast inverse neighbor finding for SPH.  The command line option is <code>+Fgas</code>.
+ 
+* <code>dFracFastGas</code> : Fraction of active particles below which the FastGas algorithm is used.  The command line option is <code>-ffg</code>.
+ 
+* <code>dhMinOverSoft</code> : Minimum smoothing as a fraction of the gravitational softening.  Currently this is ignored.
+ 
+* <code>bViscosityLimiter</code> : Use Balsara limiter on viscosity.  The command line option is <code>+vlim</code>.  Default is on.
+ 
+* <code>iViscosityLimiter</code> : Alternative way to set the Balsara limiter.  The command line option is <code>-ivlim</code>.
+ 
+* <code>bGasAdiabatic</code> : Use an adiabatic equation of state.  The command line option is <code>+GasAdiabatic</code>.
+ 
+* <code>bGasIsothermal</code>: Use an isothermal equation of state.  The command line option is <code>+GasIsothermal</code>.
+ 
+* <code>dMsolUnit</code>: Solar masses per system mass unit.  The command line option is <code>-msu</code>.
+ 
+* <code>dKpcUnit</code>: Kiloparsecs per system length unit.  The command line option is <code>-kpcu</code>.
+ 
+The time unit is determined from the above units under the assumption that G = 1. That is the time unit will be <math>\sqrt{1/G \rho}</math>.
+
+ 
+* <code>ddHonHLimit</code> : limit on relative change in smoothing length.  For the <code>bFastGas</code> algorithm to be efficient, there needs to be a limit on how much the smoothing length can change per timestep.  This sets such a limit on  | &delta;''h'' |  / ''h''.  The default is .1.  The command line option is <code>-dhonh</code>.
+ 
+* <code>dConstAlpha</code> : the alpha parameter in the artificial viscosity formula.  The default is 1.0.  The command line option is <code>-alpha</code>.
+ 
+* <code>dConstBeta</code> : the beta parameter in the artificial viscosity formula.  The default is 2.0.  The command line option is <code>-beta</code>.
+ 
+* <code>dConstGamma</code> : the adiabatic index (ratio of specific heats) for adiabatic gas.  The default is 5/3.  The command line option is <code>-gamma</code>.
+ 
+* <code>dMeanMolWeight</code> : the mean molecular weight in amu.  The default is 1.0.  The command line option is <code>-mmw</code>.
+ 
+* <code>dGasConst</code> : Boltzmann gas constant in system units.  If <code>dMassUnit</code> and <code>dKpcUnit</code> this is calculated from them.  Otherwise the default value is 1.0.  The command line option is <code>-gcnst</code>.
+
+=== SPH Time stepping ===
+ 
+* <code>bSphStep</code> : enable SPH based timestep criteria.  The command line option is <code>+ss</code>.
+ 
+* <code>bViscosityLimitdt</code> : limit viscosity contribution to Courant condition according to Balsara switch.  Default is off.  The command line option is <code>+vlim</code>.
+ 
+* <code>dEtaCourant</code> : Courant number for SPH timestep criteria.  The default is 0.4.  The command line option is <code>-etaC</code>.
+ 
+* <code>dEtauDot</code> : limit relative changes in internal energy.  This is only applied if the internal energy is decreasing (either adiabatically or by cooling).  The default is 0.25.  The command line option is <code>-etau</code>.
+
+== Input/Output options ==
+ 
+* <code>iVerbosity</code> : produce verbose diagnostic output.  A higher argument increases the verbosity.  The command line option is <code>-v</code>.
+* <code>bVDetails</code> : equivalent to <code>iVerbosity = 1</code>.  The command line option is <code>+vdetails</code>.
+* <code>bBenchmark</code> : Benchmark only mode: no output or checkpoints are written.  The command line version of this is <code>+bench</code>.  Default is off.
+ 
+* <code>achInFile</code> : The filename of the initial conditions (in tipsy format). The command line version of this is <code>-I</code>.
+* <code>achOutFile</code> : The prefix of the output filenames. The command live version of this is <code>-o</code>. The actual outputs will be tipsy standard format files, with filenames of this prefix and a suffix of six digits (left zero-padded) of the timestep for that output.  The log file is also prepended with this name.
+* <code>iOutInterval</code> : This determines how often to write an output of the simulation. The command line version of this is <code>-oi</code>.  An output file will be written every <code>iOutInterval</code> timesteps, and will have the name <code>achOutFile.current_timestep_padded_to_six_digits</code>.  Output files are in tipsy standard format.
+* <code>iLogInterval</code> : This determines how often an entry will be made into the log file, which has the filename <code>achOutFile.log</code>.  You can learn about the contents of the log files on the [[Research:ChaNGa LogFile Contents]] page. The command line version of this is <code>-ol</code>.
+* <code>bDoDensity</code> : Output a file of mass densities after writing a simulation output.  The command line version is <code>+den</code>.  Note that this differs from densities in gas particle output in that this is total mass, as opposed to gas mass.  The default is on.
+
+== Checkpoint/Restart options ==
+ 
+* <code>iCheckInterval</code> : This determines how often to write checkpoint files.  The command line version of this is <code>-oc</code>.  A checkpoint is written every <code>iCheckInterval</code> major timesteps.  The checkpoint gets written to a directory <code>basename.chk?</code> where "?" alternates between "0" and "1".  After the checkpoint completes, a file "lastcheckpoint" is written to indicate the latest clean checkpoint.
+ 
+* <code>iWallRunTime</code> : Number of wall clock minutes available for running.  The command line version of this is <code>-wall</code>.  ChaNGa will attempt to limit its run time to less than this number of minutes.  When time is running out, it will write a checkpoint and exit.
+ 
+* <code>+restart directory</code> : this is only a command line option.  Note that if this option is given, all other command arguments and the parameter file will be ignored.  The calculation will continue from the checkpoint written in <code>directory</code> using all parameters from that checkpoint.
+ 
+If a file named <code>STOP</code> is created in the directory in which ChaNGa is running, it will write a checkpoint and exit at the end of the currently running major timestep.
+
+ 
+* <code>iStartStep</code> : Timestep at which to begin the simulation.  The command line version is <code>-nstart</code>. This is useful if restarting from an output rather than a checkpoint.  That is, if <code>iStartStep</code> is specified, then the initial conditions that are provided are actually <code>iStartStep/nSteps</code> through the simulation, and only <code>nSteps-iStartStep</code> more steps will be taken.
+
+== Movie Making options ==
+ 
+ChaNGa has the ability to generate movie frames on the fly in PPM format. The interval between frames is controlled by either:
+
+ 
+* <code>dDumpFrameTime</code> : simulation time interval between frames.
+* <code>dDumpFrameStep</code> : number of timesteps between frames.
+ 
+If neither of these options are set, the the movie outputs are disabled.
+
+ 
+* <code>iDirectory</code> : number of director files, each producing a separate movie.  The command line option is <code>-idr</code>
+ 
+* <code>bLiveViz</code> : enable real-time simulation rendering. See [[Research:ChaNGa#Visualization]] for details.  The command line option is <code>+liveviz</code>.
+ 
+The rendering of the frames is controlled by the .director file. See the <code>movie/director.README</code> file in the ChaNGa distribution for an explanation of this file.
+
+== Model Specific Options ==
+ 
+The following are options peculiar to specific types of simulations.
+
+
+=== Grow Mass Options ===
+ 
+Creating an equilibrium galaxy sometimes involves adiabatically growing one component. ChaNGa has the ability to slowly grow (or shrink) the mass of a subset of particles.
+
+ 
+* <code>bDynGrowMass</code> : particles which are growing are also moving, as opposed to being locked in place.  The command line option is <code>+gdm</code>.
+* <code>nGrowMass</code> : the number of particles which are growing.  These are the first particles in the input file.  The command line option is <code>-gnm</code>.
+* <code>dGrowDeltaM</code> : the total growth in mass per particle.  The command line option is <code>-gmdm</code>.
+* <code>dGrowStartT</code> : simulation time at which to start growing the particle mass.  The command line option is <code>-gmst</code>.
+* <code>dGrowEndT</code> : simulation time at which to stop growing the particle mass.  The command line option is <code>-gmet</code>.
