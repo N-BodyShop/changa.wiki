@@ -1,4 +1,4 @@
-Here you can find a description of all the parameters supported by [[Research:ChaNGa]]. This list is probably incomplete, so please update this page if you notice something missing.
+Here you can find a description of all the parameters supported by [[ChaNGa]]. This list is probably incomplete, so please update this page if you notice something missing.
 
 
 Normally parameters are set by a keyword in the parameter file. Note that these keywords follow a [http://en.wikipedia.org/wiki/Hungarian_notation Hungarian Notation] style where the first few characters indicate the type of variable.
