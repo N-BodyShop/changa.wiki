@@ -48,7 +48,7 @@ One of the big differences between PKDGRAV and ChaNGa is its use of the CHARM lo
  
 * <code>bConcurrentSph</code>: enable SPH running concurrently with gravity.  This takes advantage of the Charm++ run time system to overlap computation with communication latency.  The command line option is <code>+consph</code>.
  
-See [[Research:ChaNGaPerformanceAnalysis]] to evaluate how these options effect the parallel performance.
+See [[Performance Analysis]] to evaluate how these options effect the parallel performance.
 
 == Boundary condition options ==
  
