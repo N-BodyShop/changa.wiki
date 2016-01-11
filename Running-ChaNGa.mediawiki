@@ -2,7 +2,7 @@
 
 ===Initial Conditions and Parameters===
 
-ChaNGa accepts Tipsy files as initial conditions.  The running of the program is controlled by either a parameter file or command line switches, in the style of <code>PKDGRAV</code>.  See the <code>testcosmo</code> or the <code>teststep</code> subdirectories for example parameter files.  <code>ChaNGa --help</code> will give a list of all available options.  Their meaning is described in [[Research:ChaNGaOptions]].  ChaNGa can be run in parallel or in serial.  Generally (depending on the architecture) to run in parallel requires starting ChaNGa with the <code>charmrun</code> program.  For
+ChaNGa accepts Tipsy files as initial conditions.  The running of the program is controlled by either a parameter file or command line switches, in the style of <code>PKDGRAV</code>.  See the <code>testcosmo</code> or the <code>teststep</code> subdirectories for example parameter files.  <code>ChaNGa --help</code> will give a list of all available options.  Their meaning is described in [[ChaNGa Options]].  ChaNGa can be run in parallel or in serial.  Generally (depending on the architecture) to run in parallel requires starting ChaNGa with the <code>charmrun</code> program.  For
 example
 
 <code>charmrun +p4 ./ChaNGa cube300.param</code>
