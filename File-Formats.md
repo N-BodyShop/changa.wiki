@@ -1,0 +1,64 @@
+Gasoline/ChaNGa and associated analysis tools expect input to be in units where `G = 1`.  See [Code Units](Code-Units) for details.
+# Tipsy
+
+This format was first created for the [Tipsy](http://www-hpcc.astro.washington.edu/tools/tipsy/tipsy.html) X11-based visualization system.  It consists of binary write()s of the C structures used in Tipsy.
+At the beginning of the file is a header defined by the C structure:
+```
+struct {
+        double time ;
+        int nbodies ;
+        int ndim ;
+        int nsph ;
+        int ndark ;
+        int nstar ;
+        int pad;
+    } ;
+```
+Where `time` is either the time in simulation units, or for cosmological simulations, the expansion factor of this snapshot, `nbodies` is the total number of particles, `ndim` is the dimension (always 3) `nsph` is the number of SPH particles, `ndark` is the number of dark matter particles, and `nstar` is the number of star particles.  `pad` makes the structure 64 bit aligned, and was added to the format after 64 bit machines became common.  Note that `nbodies = nsph + ndark + nstar`.
+
+Following the header is an array of `nsph` gas particle structures defined by:
+```
+struct gas_particle {
+        float mass;
+        float pos[3];
+        float vel[3];
+        float rho;
+        float temp;
+        float eps;
+        float metals ;
+        float phi ;
+    } ;
+```
+where `mass`, `pos` and `vel` are obvious, `rho` is the gas density, `temp` is the gas temperature, `eps` is the _gravitational_ softening, `metals` is the metalicity and `phi` is the gravitational potential.
+Note that some codes stored SPH smoothing length in place of eps.  Gasoline and CHANGA do not do this.
+
+Following the gas particles (or the header if `nsph = 0`) is an array of `ndark` dark matter particle structures defined by:
+```
+struct dark_particle {
+    float mass;
+    float pos[3];
+    float vel[3];
+    float eps;
+    float phi ;
+} ;
+```
+where `mass`, `pos` and `vel` are obvious, `eps` is the _gravitational_ softening, and `phi` is the gravitational potential.
+
+Following the dark matter particles is an array of `nstar` star particle structures defined by:
+```
+struct star_particle {
+    float mass;
+    float pos[3];
+    float vel[3];
+    float metals ;
+    float tform ;
+    float eps;
+    float phi ;
+} ;
+```
+where `mass`, `pos` and `vel` are obvious, `metals` is the stellar metalicity, `tform` is the formation time, `eps` is the _gravitational_ softening, and `phi` is the gravitational potential.
+
+## Standard Tipsy
+
+Different systems can have different binary representations of the above structures.  In order to ease portability of the tipsy files between systems, a _standard tipsy_ format was introduced based on the [XDR](https://en.wikipedia.org/wiki/External_Data_Representation) format.  This standard differs from the binary format of most Intel based processors in that it is big-endian (most significant
+byte stored first).
