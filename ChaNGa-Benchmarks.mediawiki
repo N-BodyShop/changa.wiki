@@ -23,8 +23,8 @@ Run with charm++ version 6.5
 !|Date
 !|Compiler
 !|Charm build
-!colspan=3 | tests
-!colspan=5 | benchmarks (ncores:time)
+!colspan="3" | tests
+!colspan="5" | benchmarks (ncores:time)
 |-
 |
 |
@@ -157,8 +157,8 @@ Run with charm version 6.2.
 !|Date
 !|Compiler
 !|Charm build
-!colspan=3 | tests
-!colspan=5 | benchmarks (ncores:time)
+!colspan="3" | tests
+!colspan="5" | benchmarks (ncores:time)
 |-
 |
 |
