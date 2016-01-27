@@ -13,6 +13,36 @@ The benchmarks are run with load balancing using roughly 1000 particles/treepiec
 
 == Results ==
 
+=== Version 3.2 ===
+
+Run with charm++ version 6.7.0
+
+{|border=1
+|-
+!|Machine
+!|Date
+!|Compiler
+!|Charm build
+!colspan="3" | tests
+!colspan="5" | benchmarks (ncores:time)
+|-
+|
+|
+|
+|
+| step
+|cosmo
+|collapse
+|lambs
+|lambb
+|dwf1
+|dwf1.6144
+|dwf1.ms
+|-
+| Blue Waters
+|
+|}
+
 === Version 3.0 ===
 
 Run with charm++ version 6.5
