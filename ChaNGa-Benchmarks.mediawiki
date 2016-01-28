@@ -39,7 +39,23 @@ Run with charm++ version 6.7.0
 |dwf1.6144
 |dwf1.ms
 |-
-| Blue Waters
+|bluewaters
+|1/2016
+|GCC
+|gemini_gni-crayxe-hugepages-smp
+|
+|
+|
+|32:s
+256:s
+|256:s
+2048:s
+|32:s
+256:s
+|256:39.45s
+2048:6.05s
+|32:s
+256:s
 |
 |}
 
