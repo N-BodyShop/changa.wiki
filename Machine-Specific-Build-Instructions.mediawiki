@@ -45,7 +45,7 @@ export HUGETLB_DEFAULT_PAGE_SIZE=2M
 export HUGETLB_MORECORE=no            # this line may give problems on small core counts
 </pre>
 
-=== gni-crayxe-cuda
+=== gni-crayxe-cuda ===
 
 '''GPU support is in development.'''
 
