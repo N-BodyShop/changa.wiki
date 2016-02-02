@@ -45,6 +45,16 @@ export HUGETLB_DEFAULT_PAGE_SIZE=2M
 export HUGETLB_MORECORE=no            # this line may give problems on small core counts
 </pre>
 
+=== gni-crayxe-cuda
+
+'''GPU support is in development.'''
+
+In addition to the above:
+
+* Load the CUDA development environment with <code>module load cudatoolkit</code>
+* Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$CRAY_CUDATOOLKIT_DIR</code>
+* Build charm with <code>build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
+
 == Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Plieades at NAS) ==
 
 On an infiniband cluster there are two options for building ChaNGa.  The higher performance option is to use the verbs-linux-x86_64 build (see below), but depending on the details of the cluster environment, there can be difficulties in getting this running on many nodes using the <code>charmrun</code> command.  If this is the case, a more reliable, but lower performance option is to use the mpi-linux-x86_64 build, and then ChaNGa can be run like any other MPI program.
