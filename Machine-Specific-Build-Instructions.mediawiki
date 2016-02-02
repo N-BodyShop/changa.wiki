@@ -54,6 +54,7 @@ In addition to the above:
 * Load the CUDA development environment with <code>module load cudatoolkit</code>
 * Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$CRAY_CUDATOOLKIT_DIR</code>
 * Build charm with <code>build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
+* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 
 == Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Plieades at NAS) ==
 
