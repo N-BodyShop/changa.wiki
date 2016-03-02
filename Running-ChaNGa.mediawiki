@@ -58,7 +58,8 @@ mpiexec ./ChaNGa -wall 600 +balancer MultistepLB_notopo simulation.param
 </blockquote>
 where 600 refers to the minutes of wallclock time requested from the queuing system and MultistepLB_notopo is the specified load balancer.
 
-Another option on many infiniband clusters is to use the native infiniband support.  See [[Research:ChaNGaBuildInstructions#Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Plieades at NAS)]] instructions for details.
+Another option on many infiniband clusters is to use the native infiniband support.  See
+[[https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#Infiniband_Linux_cluster_lonestar_stampede_at_TACC_gordon_at_SDSC_Plieades_at_NAS]] instructions for details.
 
 See [http://charm.cs.illinois.edu/manuals/html/charm++/C.html appendix C of the CHARM language manual] for more information on parallel execution.  Also see [[Research:ChaNGaPerformanceAnalysis]] to evaluate how these options affect the parallel performance.
 
