@@ -18,38 +18,35 @@
 By convention, the parameter name should begin with it's type, so start with 
 a d for doubles, i for ints, etc.  Let's add a double `dDustParam1`
 
-1. In Main::Main(CkArgMsg* m) in ParallelGravity.cpp add:
-```c++
-param.dDustParam1 = 0.0;  // Default value
-prmAddParam(prm,"dDustParam1",paramDouble,&param.dDustParam1,
-            sizeof(double), "dust1", "<Param 1 for dust> = 0.0");
-```
-Here "dust1" is the short name for command line flags, "<Param 1 for dust>" 
-is the description and " = 0.0" is the default value.  This parses the
-command line arguments and .param file for dDustParam1.  Note that there
-are a bunch of statements like this, remember where you place this.
 
-2. Now to declare this new param.  In parameters.h in the parameters struct
-```c++
-declaration (typedef struct parameters {) add a declaration for 
-dDustParam1:
-    double dDustParam1;
-```
-Try to place it more or less in the same order you placed in in step (1)
+1. In `Main::Main(CkArgMsg* m)` in ParallelGravity.cpp add:
+    ```c++
+    param.dDustParam1 = 0.0;  // Default value
+    prmAddParam(prm,"dDustParam1",paramDouble,&param.dDustParam1,
+                sizeof(double), "dust1", "<Param 1 for dust> = 0.0");
+    ```
+    Here "dust1" is the short name for command line flags, "<Param 1 for dust>" 
+    is the description and " = 0.0" is the default value.  This parses the
+    command line arguments and .param file for `dDustParam1`.  Note that there
+    are a bunch of statements like this, remember where you place this.
+
+2. Now to declare this new param.  In parameters.h in the parameters struct declaration (typedef struct parameters {) add a declaration for dDustParam1:
+    ```c++
+        double dDustParam1;
+    ```
+    Try to place it more or less in the same order you placed in in step (1)
     
 3. Make the parameter communicatable (make it PUPable).  In the same 
 parameters struct declaration there is a method:
-```c++
-    inline void operator|(PUP::er &p, Parameters &param) {
-```
-In this method, add the following line (in the same order again):
+    ```c++
+        inline void operator|(PUP::er &p, Parameters &param) {
+    ```
+    In this method, add the following line (in the same order again):
+    This param can be accessed in most places by `param.dDustParam1`.  To set the
+    value of the this runtime to say 1.5:
+        In a .param file add `dDustParam1 = 1.5`. As command line argument `-dust1 1.5`
 
-This param can be accessed in most places by param.dDustParam1.  To set the
-value of the this runtime to say 1.5:
-    In a .param file add
-        dDustParam1 = 1.5
-    As command line argument
-        -dust1 1.5
+
 ### How to add compile flags
 
 Goal: add a compiler flag to toggle #defining DUSTYGAS.  At compile time, we'll
