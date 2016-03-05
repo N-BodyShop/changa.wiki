@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+# Table of Contents
+
+- [Tutorials](#tutorials)
+    - [How to add compile flags](#how-to-add-compile-flags)
+- [General notes](#general-notes)
+    - [Implementing new modules](#implementing-new-modules)
+    - [Debugging](#debugging)
+    - [Compatibility](#compatibility)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Tutorials
 
 ### How to add compile flags
