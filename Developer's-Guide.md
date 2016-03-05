@@ -13,6 +13,45 @@
 
 # Tutorials
 
+*   Add `xDot` and `x` attributes to SPH particles.  (see howto:add-SPH-attributes)
+
+*   The calculation of the time derivatives is handled in `Sph.C` in the 
+    function `PressureSmoothParams::fcnSmooth( )`, which also uses 
+    `SphPressureTerms.h`. 
+
+*   The time derivative needs to be zeroed at the beginning of each time step.
+    This is handled in PressureSmoothParams::initSmoothParticle( ) which 
+    initializes smooth particle quantities whenever fcnSmooth( ) is called.
+    Within the if statement `if (p->rung >= activeRung) {` add:
+    ```c++
+    p->xDot() = 0.0;
+    ```
+    
+*   Handle sharing across processors, e.g. if we have particle `p` on proc 1 and we 
+    want to interactive with proc 2 particles and update `p->xDot()` on proc 2.  
+    Here's how this is done:
+    -   proc 2 receives a copy of `p` and sets `pcopy->xDot()` to zero (to avoid
+        double counting).  In `PressureSmoothParams::initSmoothCache( )`, add:
+
+        ```c++
+        if (p->rung >= activeRung) {
+            ...
+            p->xDot( ) =0.0;
+            ...
+            }
+        ```
+    -   `p` interacts with particles on proc 2 by adding terms to `pcopy->xdot()`
+    -   `pcopy` is sent back to proc 1 and combined with `p`.  Here we do 
+        something like `p->xDot() += pcopy->xDot()`.  In 
+        `PressureSmoothParams::combSmoothCache( )` add:
+
+        ```c++
+        if (p1->rung >= activeRung) {
+            ...
+            p1->xDot() += p2->xDot;
+            ...
+        }
+        ```
 ### How to add SPH quantities
 
 Let's say we want to add an attribute x to SPH (ie gas) particles.
