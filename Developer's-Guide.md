@@ -17,36 +17,43 @@ Then the macro DUSTYGAS will be defined.  Any code such as this will be included
 1. Make sure you have autoconf installed.
 
 2. In configure.ac add this:
-        # DUSTYGAS
-        AC_ARG_ENABLE([dustygas],
-	        [AS_HELP_STRING([--enable-dustygas], [Enable dusty gas (yes, no)])],
-	        [dustygas=$enableval], [dustygas=no])
-        if test "$dustygas" = "yes" ; then
-            echo "DTADJUST selected"
-            FLAG_DUSTYGAS="-DDUSTYGAS"
-        else
-            FLAG_DUSTYGAS=""
-        fi
+```bash
+# DUSTYGAS
+AC_ARG_ENABLE([dustygas],
+    [AS_HELP_STRING([--enable-dustygas], [Enable dusty gas (yes, no)])],
+    [dustygas=$enableval], [dustygas=no])
+if test "$dustygas" = "yes" ; then
+    echo "DTADJUST selected"
+    FLAG_DUSTYGAS="-DDUSTYGAS"
+else
+    FLAG_DUSTYGAS=""
+fi
 
-        AC_SUBST([FLAG_DUSTYGAS])
+AC_SUBST([FLAG_DUSTYGAS])
+```
     
-    Make sure to place this in the right section (where all the other such
-    definitions are placed).
+Make sure to place this in the right section (where all the other such
+definitions are placed).
 
-3. Run autoconf to generate the new configure script:
-        autoconf
+3. Run autoconf to generate the new configure script by calling autoconf with no arguments.
+> autoconf
 
 4. At the beginning of Makefile.in (after the comment # Flags that can be...)
-    add the following line:
-        FLAG_DUSTYGAS = @FLAG_DUSTYGAS@
-    And at the end of the line 'DEFINE_FLAGS = ...' append $(FLAG_DUSTYGAS):
-        DEFINE_FLAGS = $(FLAG_PRINT) ... $(FLAG_DUSTYGAS)
-    These will add the DUSTYGAS flag to the automatically generated Makefile
+add the following line:
+```bash
+FLAG_DUSTYGAS = @FLAG_DUSTYGAS@
+```
+And at the end of the line `DEFINE_FLAGS = ...` append `$(FLAG_DUSTYGAS)`:
+```bash
+DEFINE_FLAGS = $(FLAG_PRINT) ... $(FLAG_DUSTYGAS)
+```
+These will add the DUSTYGAS flag to the automatically generated Makefile
 
 5. Good to go!  Now re-configure/compile ChaNGa:
-        ./configure --enable-dustygas=yes
-        make
-
+```bash
+./configure --enable-dustygas=yes
+make
+```
 
 # General notes
 ### Implementing new modules
