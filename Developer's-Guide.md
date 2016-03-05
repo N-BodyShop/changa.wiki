@@ -13,6 +13,41 @@
 
 # Tutorials
 
+### How to integrate SPH quantities
+
+This assumes the quantity has been added to the SPH particles (see 
+howto:add-SPH-attributes) and that we can calculate the time derivative
+
+Let's call our quantity `x`.  Integration is handled by kick-drift.  If we know
+the `x` time derivative `xDot`, we'll have to implement 3-steps for the integration.
+I'm assuming that the time step condition is larger than the courant time.  
+Otherwise we might need a higher order integrator of some kind.  We'll implement
+this out of order a bit.
+
+1.  We'll start implementing the kick close.  This gets things ready for the 
+    the next kick (ie the next timestep).  In `TreePiece::kick( )`, in 
+    `TreePiece.cpp`, after `if(bClosing) {` the kick closing begins. 
+    Here we need to update `x` and `xPred`:
+    ```c++
+    p->x() += p->xDot()*dDelta[p->rung];
+    p->xPred() = p->x();
+    ```
+    `x` has been integrated a time step now.
+
+2.  We now implement open kick.  After the `if(bClosing){...}` statement is an
+    `else { ...`.
+    Store current `x` value in `xPred` and update `x`:
+    ```c++
+    p->xPred() = p->x();
+    p->x() += p->xDot()*dDelta[p->rung]
+    ```
+    
+3.  Now we'll implement the drifts.  Drifts are handled in `TreePiece::drift( )`
+    in `TreePiece.cpp`.  Here we just update `xPred`:
+    ```c++
+    p->xPred() += p->xDot()*dDelta
+    ```
+
 ### How to read in an auxiliary tipsy array
 
 Let's follow the example of reading in the sound speed.
