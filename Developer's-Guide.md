@@ -13,6 +13,133 @@
 
 # Tutorials
 
+### How to add SPH quantities
+
+Let's say we want to add an attribute x to SPH (ie gas) particles.
+All this is handled in `GravityParticle.h`
+This requires modifying the `extraSPHData`, `GravityParticle`, and 
+`ExternalSmoothParticle` classes
+
+**Steps**
+
+1.  In class `extraSPHData`, add attributes (with leading underscore) and
+    make them private and make a public method to access the attribute.  
+    Example:
+    ```c++
+    private:
+        double _x;
+    public:
+        inline double& x() {return _x;}
+    ```
+            
+2.  To allow attributes to be communicated through the `charm++` framework, 
+    make them PUPable.  In the class' pup method [`void pup(PUP::er &p)`], 
+    add a line:
+    ```c++
+    p | _x;
+    ```
+        
+3.  Add an inline method to the `GravityParticle` class for the attribute to 
+    make it accessible from a gravity particle.  
+    For example:
+    ```c++
+    inline double& x() { IMAGAS; return (((extraSPHData*)extraData)->x());}
+    ```
+    `IMAGAS` is a debugging macro.  IF it's defined, then an error is raised
+    if you try to access this method for non-gas particles
+
+4.  If you want the attribute to be shared w/ neighbors, it'll need to be added
+    to the `ExternalSmoothParticle` class.  This class is initialized with a 
+    gravity particle to share data across processors to other particles.  To 
+    make an attribute shareable:
+    1.  Add it as a public attribute
+    2.  Add a line to the constructor to set its value to `p->x()`.  Do 
+        this within `if(TYPETest(p, TYPE_GAS)){`:
+        ```c++
+        x = p->x();
+        ```
+        Now this attribute can be accessed from other processors
+    3.  Access data from other processors on this one, add a line to
+        the `inline getParticle( )` method which stores the attribute
+        in a gravity particle:
+        ```c++
+        tmp->x() = x;
+        ```
+    4.  Then make sure x is PUPable by adding to `void pup(PUP::er &p) {`
+        The following:
+        ```c++
+        p | x;
+        ```
+
+**Pseudocode**
+```c++
+/* Add these lines in --GravityParticle.h-- */
+
+class extraSPHData 
+{
+ private:
+    // Add this line:
+    double _x;
+    ...
+public:
+    ...
+    // Add this line:
+    inline double& x() {return _x;}
+    ...
+    void pup(PUP::er &p) {
+        ...
+        // Add this line:
+        p | _x;
+        ...
+    }
+}
+.
+.
+.
+class GravityParticle : public ExternalGravityParticle {
+...
+    // Access SPH quantities
+	/// @brief Get quantities needed for SPH smooths.
+	...
+	// Add this line:
+    inline double& x() { IMAGAS; return (((extraSPHData*)extraData)->x());}
+...
+}
+.
+.
+.
+class ExternalSmoothParticle {
+public:
+    // Add this line:
+    double x;
+    ...
+    ExternalSmoothParticle(GravityParticle *p) 
+      {
+      ...
+      if(TYPETest(p, TYPE_GAS)) {
+        ...
+        // Add this line:
+        x = p->x();
+        ...}
+      }
+    ...
+    inline void getParticle(GravityParticle *tmp) const {
+    ...
+        if(TYPETest(tmp, TYPE_GAS)) {
+            ...
+            // Add this line:
+            tmp->x() = x;
+            ...
+        }
+    ...
+    void pup(PUP::er &p) {
+        ...
+        // Add this line:
+        p | x;
+        ...
+    }
+```
+
 ### How to add runtime parameters (as in a .param file)
 
 By convention, the parameter name should begin with it's type, so start with 
