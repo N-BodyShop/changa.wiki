@@ -3,13 +3,17 @@
 # Table of Contents
 
 - [Tutorials](#tutorials)
+    - [How to add runtime parameters (as in a .param file)](#how-to-add-runtime-parameters-as-in-a-param-file)
     - [How to add compile flags](#how-to-add-compile-flags)
+    - [How to add SPH quantities](#how-to-add-sph-quantities)
+    - [How to integrate SPH quantities](#how-to-integrate-sph-quantities)
+    - [How to write out an auxiliary array](#how-to-write-out-an-auxiliary-array)
+    - [How to read in an auxiliary tipsy array](#how-to-read-in-an-auxiliary-tipsy-array)
+    - [SPH quantity time derivatives.](#sph-quantity-time-derivatives)
 - [General notes](#general-notes)
     - [Implementing new modules](#implementing-new-modules)
     - [Debugging](#debugging)
     - [Compatibility](#compatibility)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Tutorials
 
