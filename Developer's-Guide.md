@@ -13,6 +13,12 @@
 
 # Tutorials
 
+### SPH quantity time derivatives.
+Here are a few notes on implementing time derivatives for SPH quantites.
+Let's say we have a quantity `x` and we have a functional form for its time
+derivative `xDot`.  Here I assume the time derivative can get calculated
+alongside the SPH pressure terms (i.e. the momentum equation)
+
 *   Add `xDot` and `x` attributes to SPH particles.  (see howto:add-SPH-attributes)
 
 *   The calculation of the time derivatives is handled in `Sph.C` in the 
