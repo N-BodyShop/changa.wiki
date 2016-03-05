@@ -13,6 +13,73 @@
 
 # Tutorials
 
+### How to read in an auxiliary tipsy array
+
+Let's follow the example of reading in the sound speed.
+
+1.  Make sure you've created the output class to handle io for this array
+    (see directions in [How to write out an array](#how-to-write-out-an-auxiliary-array).  
+    For this example, the class is `CsOutputParams`
+
+2.  Reading tispy arrays is handled by `treeProxy.readTipsyArray( )`
+    (e.g. `Main::initCooling()` in `Sph.C`).  Read the array by passing an 
+    output params object to `readTipsyArray`:
+    ```c++
+    CsOutputParams pCsOut(param.achInFile, 0, dTime);
+    treeProxy.readTipsyArray(pCsOut, CkCallbackResumeThread());
+    ```
+    Here we've set `_iBinaryOut=0` (we're reading ASCII, not binary).  This will
+    read in the dust fraction array corresponding to `param.achInFile`
+
+3.  If you want you can check the file exists:
+    ```c++
+    string csfilename=std::string(param.achInFile) + "." + pCsOut.sTipsyExt;
+    if(arrayFileExists(csfilename, nTotalParticles)){
+    ....
+    }
+    ```
+
+**NOTE:** The TipsyArray reading needs to be properly called.  For instance, calling
+`treeProxy.readTipsyArray( ... )` in `[Sph.C] Main::initSph()` will read the 
+particles out of order and may not read all particles in.  For an example,
+reading is done properly in `[Sph.C] Main::initCooling()`.  `initCooling()` is called
+in `ParallelGravity.cpp` in `Main::setupICs()`
+
+### How to write out an auxiliary array
+
+Let's follow the example of writing out the sound speed, `cs`.
+
+1.  Create a class which handles getting our values to output.  These classes are 
+    defined and declared in `InOutput.h`.  The classes are children of `OutputParams`.
+    See `CsOutputParams` as an example. 
+    
+2.  Create the `Charm++` interface (needed to handle parallelization).  In 
+    `ParallelGravity.ci` add a PUPable statement, eg: `PUPable CsOutputParams;`
+
+3.  Snapshots are output by `Main::writeOutput( )` in `ParallelGravity.cpp`.  To have
+    this write out the array, 3 lines need to be added.  This is a long function,
+    finding where to place these lines is hard.  So just follow the example of
+    cs and create the following 3 lines:
+
+    1.  Create an object which can write out cs
+        ```c++
+        CsOutputParams pCSOut(achFile, param.iBinaryOut, dOutTime);
+        ```
+
+    1.  Do binary output (N-chilada) if required
+        ```c++
+        if(param.bDoCSound)
+            outputBinary(pCSOut, param.bParaWrite, CkCallbackResumeThread());
+        ```
+
+    1.  Otherwise we'll do ASCII (tipsy) output
+        ```c++
+        if(param.bDoCSound)
+            treeProxy[0].outputASCII(pCSOut, param.bParaWrite,
+	                      CkCallbackResumeThread());
+        ```
+
+
 ### SPH quantity time derivatives.
 Here are a few notes on implementing time derivatives for SPH quantites.
 Let's say we have a quantity `x` and we have a functional form for its time
@@ -58,6 +125,7 @@ alongside the SPH pressure terms (i.e. the momentum equation)
             ...
         }
         ```
+
 ### How to add SPH quantities
 
 Let's say we want to add an attribute x to SPH (ie gas) particles.
