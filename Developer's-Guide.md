@@ -15,8 +15,7 @@
 
 ### How to integrate SPH quantities
 
-This assumes the quantity has been added to the SPH particles (see 
-howto:add-SPH-attributes) and that we can calculate the time derivative
+This assumes the quantity has been added to the SPH particles (see [How to add sph quantites](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#how-to-add-sph-quantities)) and that we can calculate the time derivative (see [SPH quantity time derivatives](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#sph-quantity-time-derivatives)).
 
 Let's call our quantity `x`.  Integration is handled by kick-drift.  If we know
 the `x` time derivative `xDot`, we'll have to implement 3-steps for the integration.
