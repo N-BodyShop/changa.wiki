@@ -13,152 +13,94 @@
 
 # Tutorials
 
-### How to integrate SPH quantities
+### How to add runtime parameters (as in a .param file)
 
-This assumes the quantity has been added to the SPH particles (see [How to add sph quantites](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#how-to-add-sph-quantities)) and that we can calculate the time derivative (see [SPH quantity time derivatives](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#sph-quantity-time-derivatives)).
+By convention, the parameter name should begin with it's type, so start with 
+a d for doubles, i for ints, etc.  Let's add a double `dDustParam1`
 
-Let's call our quantity `x`.  Integration is handled by kick-drift.  If we know
-the `x` time derivative `xDot`, we'll have to implement 3-steps for the integration.
-I'm assuming that the time step condition is larger than the courant time.  
-Otherwise we might need a higher order integrator of some kind.  We'll implement
-this out of order a bit.
 
-1.  We'll start implementing the kick close.  This gets things ready for the 
-    the next kick (ie the next timestep).  In `TreePiece::kick( )`, in 
-    `TreePiece.cpp`, after `if(bClosing) {` the kick closing begins. 
-    Here we need to update `x` and `xPred`:
+1. In `Main::Main(CkArgMsg* m)` in ParallelGravity.cpp add:
     ```c++
-    p->x() += p->xDot()*dDelta[p->rung];
-    p->xPred() = p->x();
+    param.dDustParam1 = 0.0;  // Default value
+    prmAddParam(prm,"dDustParam1",paramDouble,&param.dDustParam1,
+                sizeof(double), "dust1", "<Param 1 for dust> = 0.0");
     ```
-    `x` has been integrated a time step now.
+    Here "dust1" is the short name for command line flags, "<Param 1 for dust>" 
+    is the description and " = 0.0" is the default value.  This parses the
+    command line arguments and .param file for `dDustParam1`.  Note that there
+    are a bunch of statements like this, remember where you place this.
 
-2.  We now implement open kick.  After the `if(bClosing){...}` statement is an
-    `else { ...`.
-    Store current `x` value in `xPred` and update `x`:
+2. Now to declare this new param.  In parameters.h in the parameters struct declaration (typedef struct parameters {) add a declaration for dDustParam1:
     ```c++
-    p->xPred() = p->x();
-    p->x() += p->xDot()*dDelta[p->rung]
+        double dDustParam1;
     ```
+    Try to place it more or less in the same order you placed in in step (1)
     
-3.  Now we'll implement the drifts.  Drifts are handled in `TreePiece::drift( )`
-    in `TreePiece.cpp`.  Here we just update `xPred`:
+3. Make the parameter communicatable (make it PUPable).  In the same 
+parameters struct declaration there is a method:
     ```c++
-    p->xPred() += p->xDot()*dDelta
+        inline void operator|(PUP::er &p, Parameters &param) {
     ```
+    In this method, add the following line (in the same order again):
+    This param can be accessed in most places by `param.dDustParam1`.  To set the
+    value of the this runtime to say 1.5:
+        In a .param file add `dDustParam1 = 1.5`. As command line argument `-dust1 1.5`
 
-### How to read in an auxiliary tipsy array
 
-Let's follow the example of reading in the sound speed.
+### How to add compile flags
 
-1.  Make sure you've created the output class to handle io for this array
-    (see directions in [How to write out an array](#how-to-write-out-an-auxiliary-array).  
-    For this example, the class is `CsOutputParams`
+Goal: add a compiler flag to toggle #defining DUSTYGAS.  At compile time, we'll
+have the option to do:
+>  `./configure --enable-dustygas=yes`
 
-2.  Reading tispy arrays is handled by `treeProxy.readTipsyArray( )`
-    (e.g. `Main::initCooling()` in `Sph.C`).  Read the array by passing an 
-    output params object to `readTipsyArray`:
-    ```c++
-    CsOutputParams pCsOut(param.achInFile, 0, dTime);
-    treeProxy.readTipsyArray(pCsOut, CkCallbackResumeThread());
-    ```
-    Here we've set `_iBinaryOut=0` (we're reading ASCII, not binary).  This will
-    read in the dust fraction array corresponding to `param.achInFile`
+Then the macro DUSTYGAS will be defined.  Any code such as this will be included:
+```c++
+#ifdef DUSTYGAS
+//do stuff...
+#endif
+```
+**Steps**
 
-3.  If you want you can check the file exists:
-    ```c++
-    string csfilename=std::string(param.achInFile) + "." + pCsOut.sTipsyExt;
-    if(arrayFileExists(csfilename, nTotalParticles)){
-    ....
-    }
-    ```
+1. Make sure you have autoconf installed.
 
-**NOTE:** The TipsyArray reading needs to be properly called.  For instance, calling
-`treeProxy.readTipsyArray( ... )` in `[Sph.C] Main::initSph()` will read the 
-particles out of order and may not read all particles in.  For an example,
-reading is done properly in `[Sph.C] Main::initCooling()`.  `initCooling()` is called
-in `ParallelGravity.cpp` in `Main::setupICs()`
+2. In configure.ac add this:
+```bash
+# DUSTYGAS
+AC_ARG_ENABLE([dustygas],
+    [AS_HELP_STRING([--enable-dustygas], [Enable dusty gas (yes, no)])],
+    [dustygas=$enableval], [dustygas=no])
+if test "$dustygas" = "yes" ; then
+    echo "DTADJUST selected"
+    FLAG_DUSTYGAS="-DDUSTYGAS"
+else
+    FLAG_DUSTYGAS=""
+fi
 
-### How to write out an auxiliary array
-
-Let's follow the example of writing out the sound speed, `cs`.
-
-1.  Create a class which handles getting our values to output.  These classes are 
-    defined and declared in `InOutput.h`.  The classes are children of `OutputParams`.
-    See `CsOutputParams` as an example. 
+AC_SUBST([FLAG_DUSTYGAS])
+```
     
-2.  Create the `Charm++` interface (needed to handle parallelization).  In 
-    `ParallelGravity.ci` add a PUPable statement, eg: `PUPable CsOutputParams;`
+Make sure to place this in the right section (where all the other such
+definitions are placed).
 
-3.  Snapshots are output by `Main::writeOutput( )` in `ParallelGravity.cpp`.  To have
-    this write out the array, 3 lines need to be added.  This is a long function,
-    finding where to place these lines is hard.  So just follow the example of
-    cs and create the following 3 lines:
+3. Run autoconf to generate the new configure script by calling autoconf with no arguments.
+> autoconf
 
-    1.  Create an object which can write out cs
-        ```c++
-        CsOutputParams pCSOut(achFile, param.iBinaryOut, dOutTime);
-        ```
+4. At the beginning of Makefile.in (after the comment # Flags that can be...)
+add the following line:
+```bash
+FLAG_DUSTYGAS = @FLAG_DUSTYGAS@
+```
+And at the end of the line `DEFINE_FLAGS = ...` append `$(FLAG_DUSTYGAS)`:
+```bash
+DEFINE_FLAGS = $(FLAG_PRINT) ... $(FLAG_DUSTYGAS)
+```
+These will add the DUSTYGAS flag to the automatically generated Makefile
 
-    1.  Do binary output (N-chilada) if required
-        ```c++
-        if(param.bDoCSound)
-            outputBinary(pCSOut, param.bParaWrite, CkCallbackResumeThread());
-        ```
-
-    1.  Otherwise we'll do ASCII (tipsy) output
-        ```c++
-        if(param.bDoCSound)
-            treeProxy[0].outputASCII(pCSOut, param.bParaWrite,
-	                      CkCallbackResumeThread());
-        ```
-
-
-### SPH quantity time derivatives.
-Here are a few notes on implementing time derivatives for SPH quantites.
-Let's say we have a quantity `x` and we have a functional form for its time
-derivative `xDot`.  Here I assume the time derivative can get calculated
-alongside the SPH pressure terms (i.e. the momentum equation)
-
-*   Add `xDot` and `x` attributes to SPH particles.  (see howto:add-SPH-attributes)
-
-*   The calculation of the time derivatives is handled in `Sph.C` in the 
-    function `PressureSmoothParams::fcnSmooth( )`, which also uses 
-    `SphPressureTerms.h`. 
-
-*   The time derivative needs to be zeroed at the beginning of each time step.
-    This is handled in PressureSmoothParams::initSmoothParticle( ) which 
-    initializes smooth particle quantities whenever fcnSmooth( ) is called.
-    Within the if statement `if (p->rung >= activeRung) {` add:
-    ```c++
-    p->xDot() = 0.0;
-    ```
-    
-*   Handle sharing across processors, e.g. if we have particle `p` on proc 1 and we 
-    want to interactive with proc 2 particles and update `p->xDot()` on proc 2.  
-    Here's how this is done:
-    -   proc 2 receives a copy of `p` and sets `pcopy->xDot()` to zero (to avoid
-        double counting).  In `PressureSmoothParams::initSmoothCache( )`, add:
-
-        ```c++
-        if (p->rung >= activeRung) {
-            ...
-            p->xDot( ) =0.0;
-            ...
-            }
-        ```
-    -   `p` interacts with particles on proc 2 by adding terms to `pcopy->xdot()`
-    -   `pcopy` is sent back to proc 1 and combined with `p`.  Here we do 
-        something like `p->xDot() += pcopy->xDot()`.  In 
-        `PressureSmoothParams::combSmoothCache( )` add:
-
-        ```c++
-        if (p1->rung >= activeRung) {
-            ...
-            p1->xDot() += p2->xDot;
-            ...
-        }
-        ```
+5. Good to go!  Now re-configure/compile ChaNGa:
+```bash
+./configure --enable-dustygas=yes
+make
+```
 
 ### How to add SPH quantities
 
@@ -287,94 +229,154 @@ public:
     }
 ```
 
-### How to add runtime parameters (as in a .param file)
 
-By convention, the parameter name should begin with it's type, so start with 
-a d for doubles, i for ints, etc.  Let's add a double `dDustParam1`
+### How to integrate SPH quantities
 
+This assumes the quantity has been added to the SPH particles (see [How to add sph quantites](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#how-to-add-sph-quantities)) and that we can calculate the time derivative (see [SPH quantity time derivatives](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#sph-quantity-time-derivatives)).
 
-1. In `Main::Main(CkArgMsg* m)` in ParallelGravity.cpp add:
+Let's call our quantity `x`.  Integration is handled by kick-drift.  If we know
+the `x` time derivative `xDot`, we'll have to implement 3-steps for the integration.
+I'm assuming that the time step condition is larger than the courant time.  
+Otherwise we might need a higher order integrator of some kind.  We'll implement
+this out of order a bit.
+
+1.  We'll start implementing the kick close.  This gets things ready for the 
+    the next kick (ie the next timestep).  In `TreePiece::kick( )`, in 
+    `TreePiece.cpp`, after `if(bClosing) {` the kick closing begins. 
+    Here we need to update `x` and `xPred`:
     ```c++
-    param.dDustParam1 = 0.0;  // Default value
-    prmAddParam(prm,"dDustParam1",paramDouble,&param.dDustParam1,
-                sizeof(double), "dust1", "<Param 1 for dust> = 0.0");
+    p->x() += p->xDot()*dDelta[p->rung];
+    p->xPred() = p->x();
     ```
-    Here "dust1" is the short name for command line flags, "<Param 1 for dust>" 
-    is the description and " = 0.0" is the default value.  This parses the
-    command line arguments and .param file for `dDustParam1`.  Note that there
-    are a bunch of statements like this, remember where you place this.
+    `x` has been integrated a time step now.
 
-2. Now to declare this new param.  In parameters.h in the parameters struct declaration (typedef struct parameters {) add a declaration for dDustParam1:
+2.  We now implement open kick.  After the `if(bClosing){...}` statement is an
+    `else { ...`.
+    Store current `x` value in `xPred` and update `x`:
     ```c++
-        double dDustParam1;
+    p->xPred() = p->x();
+    p->x() += p->xDot()*dDelta[p->rung]
     ```
-    Try to place it more or less in the same order you placed in in step (1)
     
-3. Make the parameter communicatable (make it PUPable).  In the same 
-parameters struct declaration there is a method:
+3.  Now we'll implement the drifts.  Drifts are handled in `TreePiece::drift( )`
+    in `TreePiece.cpp`.  Here we just update `xPred`:
     ```c++
-        inline void operator|(PUP::er &p, Parameters &param) {
+    p->xPred() += p->xDot()*dDelta
     ```
-    In this method, add the following line (in the same order again):
-    This param can be accessed in most places by `param.dDustParam1`.  To set the
-    value of the this runtime to say 1.5:
-        In a .param file add `dDustParam1 = 1.5`. As command line argument `-dust1 1.5`
 
+### How to write out an auxiliary array
 
-### How to add compile flags
+Let's follow the example of writing out the sound speed, `cs`.
 
-Goal: add a compiler flag to toggle #defining DUSTYGAS.  At compile time, we'll
-have the option to do:
->  `./configure --enable-dustygas=yes`
-
-Then the macro DUSTYGAS will be defined.  Any code such as this will be included:
-```c++
-#ifdef DUSTYGAS
-//do stuff...
-#endif
-```
-**Steps**
-
-1. Make sure you have autoconf installed.
-
-2. In configure.ac add this:
-```bash
-# DUSTYGAS
-AC_ARG_ENABLE([dustygas],
-    [AS_HELP_STRING([--enable-dustygas], [Enable dusty gas (yes, no)])],
-    [dustygas=$enableval], [dustygas=no])
-if test "$dustygas" = "yes" ; then
-    echo "DTADJUST selected"
-    FLAG_DUSTYGAS="-DDUSTYGAS"
-else
-    FLAG_DUSTYGAS=""
-fi
-
-AC_SUBST([FLAG_DUSTYGAS])
-```
+1.  Create a class which handles getting our values to output.  These classes are 
+    defined and declared in `InOutput.h`.  The classes are children of `OutputParams`.
+    See `CsOutputParams` as an example. 
     
-Make sure to place this in the right section (where all the other such
-definitions are placed).
+2.  Create the `Charm++` interface (needed to handle parallelization).  In 
+    `ParallelGravity.ci` add a PUPable statement, eg: `PUPable CsOutputParams;`
 
-3. Run autoconf to generate the new configure script by calling autoconf with no arguments.
-> autoconf
+3.  Snapshots are output by `Main::writeOutput( )` in `ParallelGravity.cpp`.  To have
+    this write out the array, 3 lines need to be added.  This is a long function,
+    finding where to place these lines is hard.  So just follow the example of
+    cs and create the following 3 lines:
 
-4. At the beginning of Makefile.in (after the comment # Flags that can be...)
-add the following line:
-```bash
-FLAG_DUSTYGAS = @FLAG_DUSTYGAS@
-```
-And at the end of the line `DEFINE_FLAGS = ...` append `$(FLAG_DUSTYGAS)`:
-```bash
-DEFINE_FLAGS = $(FLAG_PRINT) ... $(FLAG_DUSTYGAS)
-```
-These will add the DUSTYGAS flag to the automatically generated Makefile
+    1.  Create an object which can write out cs
+        ```c++
+        CsOutputParams pCSOut(achFile, param.iBinaryOut, dOutTime);
+        ```
 
-5. Good to go!  Now re-configure/compile ChaNGa:
-```bash
-./configure --enable-dustygas=yes
-make
-```
+    1.  Do binary output (N-chilada) if required
+        ```c++
+        if(param.bDoCSound)
+            outputBinary(pCSOut, param.bParaWrite, CkCallbackResumeThread());
+        ```
+
+    1.  Otherwise we'll do ASCII (tipsy) output
+        ```c++
+        if(param.bDoCSound)
+            treeProxy[0].outputASCII(pCSOut, param.bParaWrite,
+	                      CkCallbackResumeThread());
+        ```
+
+### How to read in an auxiliary tipsy array
+
+Let's follow the example of reading in the sound speed.
+
+1.  Make sure you've created the output class to handle io for this array
+    (see directions in [How to write out an array](#how-to-write-out-an-auxiliary-array).  
+    For this example, the class is `CsOutputParams`
+
+2.  Reading tispy arrays is handled by `treeProxy.readTipsyArray( )`
+    (e.g. `Main::initCooling()` in `Sph.C`).  Read the array by passing an 
+    output params object to `readTipsyArray`:
+    ```c++
+    CsOutputParams pCsOut(param.achInFile, 0, dTime);
+    treeProxy.readTipsyArray(pCsOut, CkCallbackResumeThread());
+    ```
+    Here we've set `_iBinaryOut=0` (we're reading ASCII, not binary).  This will
+    read in the dust fraction array corresponding to `param.achInFile`
+
+3.  If you want you can check the file exists:
+    ```c++
+    string csfilename=std::string(param.achInFile) + "." + pCsOut.sTipsyExt;
+    if(arrayFileExists(csfilename, nTotalParticles)){
+    ....
+    }
+    ```
+
+**NOTE:** The TipsyArray reading needs to be properly called.  For instance, calling
+`treeProxy.readTipsyArray( ... )` in `[Sph.C] Main::initSph()` will read the 
+particles out of order and may not read all particles in.  For an example,
+reading is done properly in `[Sph.C] Main::initCooling()`.  `initCooling()` is called
+in `ParallelGravity.cpp` in `Main::setupICs()`
+
+### SPH quantity time derivatives.
+Here are a few notes on implementing time derivatives for SPH quantites.
+Let's say we have a quantity `x` and we have a functional form for its time
+derivative `xDot`.  Here I assume the time derivative can get calculated
+alongside the SPH pressure terms (i.e. the momentum equation)
+
+*   Add `xDot` and `x` attributes to SPH particles.  (see howto:add-SPH-attributes)
+
+*   The calculation of the time derivatives is handled in `Sph.C` in the 
+    function `PressureSmoothParams::fcnSmooth( )`, which also uses 
+    `SphPressureTerms.h`. 
+
+*   The time derivative needs to be zeroed at the beginning of each time step.
+    This is handled in PressureSmoothParams::initSmoothParticle( ) which 
+    initializes smooth particle quantities whenever fcnSmooth( ) is called.
+    Within the if statement `if (p->rung >= activeRung) {` add:
+    ```c++
+    p->xDot() = 0.0;
+    ```
+    
+*   Handle sharing across processors, e.g. if we have particle `p` on proc 1 and we 
+    want to interactive with proc 2 particles and update `p->xDot()` on proc 2.  
+    Here's how this is done:
+    -   proc 2 receives a copy of `p` and sets `pcopy->xDot()` to zero (to avoid
+        double counting).  In `PressureSmoothParams::initSmoothCache( )`, add:
+
+        ```c++
+        if (p->rung >= activeRung) {
+            ...
+            p->xDot( ) =0.0;
+            ...
+            }
+        ```
+    -   `p` interacts with particles on proc 2 by adding terms to `pcopy->xdot()`
+    -   `pcopy` is sent back to proc 1 and combined with `p`.  Here we do 
+        something like `p->xDot() += pcopy->xDot()`.  In 
+        `PressureSmoothParams::combSmoothCache( )` add:
+
+        ```c++
+        if (p1->rung >= activeRung) {
+            ...
+            p1->xDot() += p2->xDot;
+            ...
+        }
+        ```
+
+
 
 # General notes
 ### Implementing new modules
