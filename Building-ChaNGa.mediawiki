@@ -1,5 +1,7 @@
 Building ChaNGa is usually a two stage process.  First you must build the Charm++ compiler including the necessary libraries, then the Charm++ compiler is used to build ChaNGa itself.
 
+Generic build instructions are on this page.  For detailed instructions for a specific machine, see [[Machine Specific Build Instructions]].
+
 === Build Charm++ with ChaNGa libraries ===
 
 Charm needs to be built first.  If it is not, build it with the <code>build</code> script in the top level of the charm distribution.  Typically, a command like <code>build charm++ netlrts-linux-x86_64</code> will build the charm++ compiler for a 64 bit Linux machine.  However, <code>ChaNGa</code> uses a couple of Charm libraries that may not be built by default. To be sure that these are built, use the command
@@ -15,10 +17,6 @@ Now go into the <code>changa</code> directory, set the environment variable <cod
 Configure ChaNGa with <code>./configure --enable-cooling=cosmo</code> (for cooling with cosmological primordial abundances).
 
 Use <code>./configure --help</code> to see other configuration options.
-
-=== Machine specific instructions ===
-
-For instructions on particular parallel architectures see [[Machine Specific Build Instructions]].
 
 === Problems with Building ===
 
