@@ -101,7 +101,7 @@ To build for CUDA on Maverick or Stampede:
 * Load the CUDA development environment with <code>module load cuda</code>
 * Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$TACC_CUDA_DIR</code>
 * Build charm with <code>build ChaNGa verbs-linux-x86_64 cuda -j4 --with-production</code>
-* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code><pre>
+* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
 
 == IBM Bluegene/L (frost at NCAR) ==
@@ -112,15 +112,7 @@ This architecture does not come with an XDR library which ChaNGa uses for machin
 
 Previous problems with linking in the XDR library have been fixed.
 
-== GPGPU Cluster (forge at NCSA) ==
 
-These directions will also help with a single workstation with a CUDA capable GPU.
-
-When building charm++, it needs to know where the CUDA compiler lives.  This can be set with an environment variable; here is an example for forge:
- export CUDA_DIR=/usr/local/cuda_4.0.17/cuda
- ./build ChaNGa net-linux-x86_64 cuda -O2
-
-Once ChaNGa is configured, the Makefile needs to be edited to point CUDA_DIR and NVIDIA_CUDA_SDK at the above directories, but also to uncomment the <code>CUDA = ...</code> line.  Also CUDA does not handle hexadecapole multipole moments, so the <code>HEXADECAPOLE = </code> line needs to be commented out.
 
 = Retired Machines =
 
@@ -188,3 +180,12 @@ For some reason, at this date (July 2009) the PGI compiler produces code that is
 * Build charm with <code>build ChaNGa mpi-crayxt -O3</code>.
 * configure and make ChaNGa
 
+== GPGPU Cluster (forge at NCSA) ==
+
+These directions will also help with a single workstation with a CUDA capable GPU.
+
+When building charm++, it needs to know where the CUDA compiler lives.  This can be set with an environment variable; here is an example for forge:
+ export CUDA_DIR=/usr/local/cuda_4.0.17/cuda
+ ./build ChaNGa net-linux-x86_64 cuda -O2
+
+Once ChaNGa is configured, the Makefile needs to be edited to point CUDA_DIR and NVIDIA_CUDA_SDK at the above directories, but also to uncomment the <code>CUDA = ...</code> line.  Also CUDA does not handle hexadecapole multipole moments, so the <code>HEXADECAPOLE = </code> line needs to be commented out.
