@@ -96,77 +96,13 @@ Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell my
 
 '''GPU support is still experimental.'''
 
-To build for CUDA on Lonestar:
-<pre>
-$ module load cuda/4.2
-$ module load cuda_SDK/4.2
-</pre>
-Edit '''charm/src/arch/cuda/hybridAPI/Makefile''': (And make sure the lines are uncommented)
-<pre>
-CUDA_DIR = ${TACC_CUDA_DIR}
-NVCC_FLAGS = -arch=compute_20 -code=sm_20 -c -use_fast_math -DGPU_MEMPOOL
-</pre>
-The "-arch=compute_20 -code=sm_20" specify that you are running on a 2.0 compatible GPU device (in the case of Lonestar, these are Fermi cards).  You may need to change these for other CUDA devices.  E.g. for the K20 Kepler cards on stampede, use <code>-arch=compute_30 -code=sm_30</code>.
+To build for CUDA on Maverick or Stampede:
 
-Build in charm directory with:
-<pre>
-$ ./build ChaNGa net-linux-x86_64 ibverbs cuda -O2
-</pre>
-
-Confirm no errors.
-
-Edit '''changa/Makefile.in''':
- <pre>
-CUDA_DIR = ${TACC_CUDA_DIR}
-NVIDIA_CUDA_SDK =  ${TACC_CUDASDK_DIR}
-...
-   // Comment out Hexadecapole
-#HEXADECAPOLE = -DHEXADECAPOLE
- ...
-  // Uncomment the following:
-CUDA = -DINTERLIST_VER=2 -DCUDA -DCUDA_USE_CUDAMALLOCHOST -DSPCUDA -DCUDA_2D_TB_KERNEL
-...
-  // Change lib to lib64 in LDFLAGS:
-LDFLAGS += -L$(NVIDIA_CUDA_SDK)/lib64 -L$(CUDA_DIR)/lib64
-...
-  // Add cutil file to NVCC_LIBS and remove -lcutil if it’s there:
-  // For more recent versions of CUDA (5.0) the libcutil library is not needed
-NVCC_LIBS = $(NVIDIA_CUDA_SDK)/C/lib/libcutil_x86_64.a -lcuda -lcudart -lGL
-  // For more recent versions of CUDA (5.0) the libcutil library is not needed 
-  // and you can leave the above line as:
-NVCC_LIBS = -lcuda -lcudart -lGL
-
-</pre>
-
-Confirm that <code>charmrun</code> is in the path, then build ChaNGa:
-<pre>
-$ ./configure
-$ make
-</pre>
-
-ChaNGa is now linked with <code>libcudart</code>. This can be confirmed with the following:
-<pre>
-$ ldd changa/ChaNGa
-</pre>
-
-Add the following to your <code>~/.bashrc</code>:
-<pre>
-module load cuda
-</pre>
-
-Run test and confirm no errors:
-<pre>
-$ idev -q gpu -m 60
-$ cd changa/testcollapse
-$ ../ChaNGa adiabtophat_glass_28768_Std.param
-</pre>
-
-To run in the GPU queue, the cuda module must be loaded for each ssh process charm creates. Use <code>++runscript</code> to load the module. Add something like this to the ChaNGa command line: <code>++runscript /path/to/runscript_gpu.sh</code>, and create that script containing:
-<pre>
-#!/bin/bash
-module load cuda
-$*
-</pre>
+* Load the CUDA development environment with <code>module load cuda</code>
+* Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$TACC_CUDA_DIR</code>
+* Build charm with <code>build ChaNGa verbs-linux-x86_64 cuda -j4 --with-production</code>
+* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code><pre>
+* Compile ChaNGa with "make"
 
 == IBM Bluegene/L (frost at NCAR) ==
 
