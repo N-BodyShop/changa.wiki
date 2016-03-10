@@ -29,7 +29,7 @@ a d for doubles, i for ints, etc.  Let's add a double `dDustParam1`
     prmAddParam(prm,"dDustParam1",paramDouble,&param.dDustParam1,
                 sizeof(double), "dust1", "<Param 1 for dust> = 0.0");
     ```
-    Here "dust1" is the short name for command line flags, "<Param 1 for dust>" 
+    Here "dust1" is the short name for command line flags, "&lt; Param 1 for dust>" 
     is the description and " = 0.0" is the default value.  This parses the
     command line arguments and .param file for `dDustParam1`.  Note that there
     are a bunch of statements like this, remember where you place this.
