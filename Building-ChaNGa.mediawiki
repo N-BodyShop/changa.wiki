@@ -10,7 +10,7 @@ Charm needs to be built first.  If it is not, build it with the <code>build</cod
 
 === Build ChaNGa itself ===
 
-Now go into the <code>changa</code> directory, set the environment variable <code>CHARM_DIR</code> to point at the root of your charm distribution and run <code>configure</code>.  (Note that if the copy of charm is put into the "ChaNGa" directory, or the directory above, then the CHARM_DIR variable need not be set.)  This will configure the Makefile in both the <code>changa</code> and <code>structures</code> directory. <code>make</code> should then produce the <code>charmrun</code> and <code>ChaNGa</code> executables.
+Now go into the <code>changa</code> directory, set the environment variable <code>CHARM_DIR</code> to point at the root of your charm distribution and run <code>configure</code>.  (Note that if the copy of charm is put into the "ChaNGa" directory, or the directory above, then the CHARM_DIR variable need not be set.)  To echo a list of compile flags with descriptions, run <code>./configure --help</code>. This will configure the Makefile in both the <code>changa</code> and <code>structures</code> directory. <code>make</code> should then produce the <code>charmrun</code> and <code>ChaNGa</code> executables.
 
 === Gas Cooling ===
 
