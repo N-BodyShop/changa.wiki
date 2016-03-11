@@ -19,7 +19,7 @@
 
 ### How to add runtime parameters (as in a .param file)
 
-By convention, the parameter name should begin with it's type, so start with 
+By convention, ([Hungarian Notation](http://en.wikipedia.org/wiki/Hungarian_notation)) the parameter name should begin with it's type, so start with 
 a d for doubles, i for ints, etc.  Let's add a double `dDustParam1`
 
 
