@@ -380,7 +380,11 @@ alongside the SPH pressure terms (i.e. the momentum equation)
         }
         ```
 
+### How to use the smooth framework for neighbors
+To be added.  See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
 
+### How to loop over all particle data
+To be added.
 
 # General notes
 ### Implementing new modules
