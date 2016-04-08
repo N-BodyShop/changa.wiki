@@ -387,6 +387,10 @@ To be added.  See the [SmoothParams class](http://hpcc.astro.washington.edu/doxy
 To be added.
 
 # General notes
+### Vectors
+As a convenience, ChaNGa uses the Vector3D class (implemented in [utility](https://github.com/N-BodyShop/utility)) to handle vector quantities such as acceleration, velocity, and position.  These are
+implemented with operator overloading to allowing some nice operations, such as adding vectors or multiplying by scalars.
+
 ### Implementing new modules
 Modules in ChaNGa are turned on/off at compile time.
 We want to avoid adding tons of unnecessary data to particles.  For instance, 
