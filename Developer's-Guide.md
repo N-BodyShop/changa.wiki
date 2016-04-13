@@ -1,19 +1,25 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-# Table of Contents
+**Table of Contents**
 
 - [Tutorials](#tutorials)
-    - [Add runtime parameters (as in a .param file)](#how-to-add-runtime-parameters-as-in-a-param-file)
-    - [Add compile flags](#how-to-add-compile-flags)
-    - [Add SPH quantities](#how-to-add-sph-quantities)
-    - [Integrate SPH quantities](#how-to-integrate-sph-quantities)
-    - [Write out an auxiliary array](#how-to-write-out-an-auxiliary-array)
-    - [Read in an auxiliary tipsy array](#how-to-read-in-an-auxiliary-tipsy-array)
+    - [Add runtime parameters (as in a .param file)](#add-runtime-parameters-as-in-a-param-file)
+    - [Add compile flags](#add-compile-flags)
+    - [Add SPH quantities](#add-sph-quantities)
+    - [Write out an auxiliary array](#write-out-an-auxiliary-array)
+    - [Read in an auxiliary tipsy array](#read-in-an-auxiliary-tipsy-array)
     - [SPH quantity time derivatives.](#sph-quantity-time-derivatives)
+    - [Integrate SPH quantities](#integrate-sph-quantities)
+    - [Use the smooth framework for neighbors](#use-the-smooth-framework-for-neighbors)
+    - [Loop over all particle data](#loop-over-all-particle-data)
+    - [Add a source file](#add-a-source-file)
 - [General notes](#general-notes)
+    - [Vectors](#vectors)
     - [Implementing new modules](#implementing-new-modules)
     - [Debugging](#debugging)
     - [Compatibility](#compatibility)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Tutorials
 
