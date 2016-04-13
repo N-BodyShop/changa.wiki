@@ -386,6 +386,22 @@ To be added.  See the [SmoothParams class](http://hpcc.astro.washington.edu/doxy
 ### Loop over all particle data
 To be added.
 
+### Add a source file
+
+Let's say we've created a new source file `srcfile.cpp`, possibly with a header `srcfile.h`.  To get these to compile and be linked to the rest of the source we need to add them to our objects list and our source list in the Makefile.  Open `Makefile.in` and append to `srcfile.o` to the end of the objects and `srcfile.c` to the end of the source files:
+
+```make
+OBJECTS = Reductions.o DataManager.o TreePiece.o ...
+          ...
+          ... srcfile.o \
+          @OBJECTS_COOLING@
+
+SRC = Reductions.cpp DataManager.cpp ...
+        ...
+        ... srcfile.cpp 
+```
+Running `configure` will create an updated Makefile.  Your source files will now be included.  You may want to run `make clean` before re-compiling.
+
 # General notes
 ### Vectors
 As a convenience, ChaNGa uses the Vector3D class (implemented in [utility](https://github.com/N-BodyShop/utility)) to handle vector quantities such as acceleration, velocity, and position.  These are
