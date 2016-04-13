@@ -3,12 +3,12 @@
 # Table of Contents
 
 - [Tutorials](#tutorials)
-    - [How to add runtime parameters (as in a .param file)](#how-to-add-runtime-parameters-as-in-a-param-file)
-    - [How to add compile flags](#how-to-add-compile-flags)
-    - [How to add SPH quantities](#how-to-add-sph-quantities)
-    - [How to integrate SPH quantities](#how-to-integrate-sph-quantities)
-    - [How to write out an auxiliary array](#how-to-write-out-an-auxiliary-array)
-    - [How to read in an auxiliary tipsy array](#how-to-read-in-an-auxiliary-tipsy-array)
+    - [Add runtime parameters (as in a .param file)](#how-to-add-runtime-parameters-as-in-a-param-file)
+    - [Add compile flags](#how-to-add-compile-flags)
+    - [Add SPH quantities](#how-to-add-sph-quantities)
+    - [Integrate SPH quantities](#how-to-integrate-sph-quantities)
+    - [Write out an auxiliary array](#how-to-write-out-an-auxiliary-array)
+    - [Read in an auxiliary tipsy array](#how-to-read-in-an-auxiliary-tipsy-array)
     - [SPH quantity time derivatives.](#sph-quantity-time-derivatives)
 - [General notes](#general-notes)
     - [Implementing new modules](#implementing-new-modules)
@@ -17,7 +17,7 @@
 
 # Tutorials
 
-### How to add runtime parameters (as in a .param file)
+### Add runtime parameters (as in a .param file)
 
 By convention, ([Hungarian Notation](http://en.wikipedia.org/wiki/Hungarian_notation)) the parameter name should begin with it's type, so start with 
 a d for doubles, i for ints, etc.  Let's add a double `dDustParam1`
@@ -51,7 +51,7 @@ parameters struct declaration there is a method:
         In a .param file add `dDustParam1 = 1.5`. As command line argument `-dust1 1.5`
 
 
-### How to add compile flags
+### Add compile flags
 
 Goal: add a compiler flag to toggle #defining DUSTYGAS.  At compile time, we'll
 have the option to do:
@@ -106,7 +106,7 @@ These will add the DUSTYGAS flag to the automatically generated Makefile
 make
 ```
 
-### How to add SPH quantities
+### Add SPH quantities
 
 Let's say we want to add an attribute x to SPH (ie gas) particles.
 All this is handled in `GravityParticle.h`
@@ -234,41 +234,7 @@ public:
 ```
 
 
-### How to integrate SPH quantities
-
-This assumes the quantity has been added to the SPH particles (see [How to add sph quantites](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#how-to-add-sph-quantities)) and that we can calculate the time derivative (see [SPH quantity time derivatives](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#sph-quantity-time-derivatives)).
-
-Let's call our quantity `x`.  Integration is handled by kick-drift.  If we know
-the `x` time derivative `xDot`, we'll have to implement 3-steps for the integration.
-I'm assuming that the time step condition is larger than the courant time.  
-Otherwise we might need a higher order integrator of some kind.  We'll implement
-this out of order a bit.
-
-1.  We'll start implementing the kick close.  This gets things ready for the 
-    the next kick (ie the next timestep).  In `TreePiece::kick( )`, in 
-    `TreePiece.cpp`, after `if(bClosing) {` the kick closing begins. 
-    Here we need to update `x` and `xPred`:
-    ```c++
-    p->x() += p->xDot()*dDelta[p->rung];
-    p->xPred() = p->x();
-    ```
-    `x` has been integrated a time step now.
-
-2.  We now implement open kick.  After the `if(bClosing){...}` statement is an
-    `else { ...`.
-    Store current `x` value in `xPred` and update `x`:
-    ```c++
-    p->xPred() = p->x();
-    p->x() += p->xDot()*dDelta[p->rung]
-    ```
-    
-3.  Now we'll implement the drifts.  Drifts are handled in `TreePiece::drift( )`
-    in `TreePiece.cpp`.  Here we just update `xPred`:
-    ```c++
-    p->xPred() += p->xDot()*dDelta
-    ```
-
-### How to write out an auxiliary array
+### Write out an auxiliary array
 
 Let's follow the example of writing out the sound speed, `cs`.
 
@@ -302,12 +268,12 @@ Let's follow the example of writing out the sound speed, `cs`.
 	                      CkCallbackResumeThread());
         ```
 
-### How to read in an auxiliary tipsy array
+### Read in an auxiliary tipsy array
 
 Let's follow the example of reading in the sound speed.
 
 1.  Make sure you've created the output class to handle io for this array
-    (see directions in [How to write out an array](#how-to-write-out-an-auxiliary-array).  
+    (see directions in [Write out an array](#write-out-an-auxiliary-array).  
     For this example, the class is `CsOutputParams`
 
 2.  Reading tispy arrays is handled by `treeProxy.readTipsyArray( )`
@@ -380,10 +346,44 @@ alongside the SPH pressure terms (i.e. the momentum equation)
         }
         ```
 
-### How to use the smooth framework for neighbors
+### Integrate SPH quantities
+
+This assumes the quantity has been added to the SPH particles (see [Add sph quantites](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#add-sph-quantities)) and that we can calculate the time derivative (see [SPH quantity time derivatives](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#sph-quantity-time-derivatives)).
+
+Let's call our quantity `x`.  Integration is handled by kick-drift.  If we know
+the `x` time derivative `xDot`, we'll have to implement 3-steps for the integration.
+I'm assuming that the time step condition is larger than the courant time.  
+Otherwise we might need a higher order integrator of some kind.  We'll implement
+this out of order a bit.
+
+1.  We'll start implementing the kick close.  This gets things ready for the 
+    the next kick (ie the next timestep).  In `TreePiece::kick( )`, in 
+    `TreePiece.cpp`, after `if(bClosing) {` the kick closing begins. 
+    Here we need to update `x` and `xPred`:
+    ```c++
+    p->x() += p->xDot()*dDelta[p->rung];
+    p->xPred() = p->x();
+    ```
+    `x` has been integrated a time step now.
+
+2.  We now implement open kick.  After the `if(bClosing){...}` statement is an
+    `else { ...`.
+    Store current `x` value in `xPred` and update `x`:
+    ```c++
+    p->xPred() = p->x();
+    p->x() += p->xDot()*dDelta[p->rung]
+    ```
+    
+3.  Now we'll implement the drifts.  Drifts are handled in `TreePiece::drift( )`
+    in `TreePiece.cpp`.  Here we just update `xPred`:
+    ```c++
+    p->xPred() += p->xDot()*dDelta
+    ```
+
+### Use the smooth framework for neighbors
 To be added.  See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
 
-### How to loop over all particle data
+### Loop over all particle data
 To be added.
 
 # General notes
