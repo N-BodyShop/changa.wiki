@@ -18,6 +18,7 @@
     - [Implementing new modules](#implementing-new-modules)
     - [Debugging](#debugging)
     - [Compatibility](#compatibility)
+    - [Add/Update wiki table of contents](#addupdate-wiki-table-of-contents)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
