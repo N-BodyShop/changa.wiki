@@ -429,3 +429,23 @@ For example: `charmrun +p 1 /path/to/ChaNGa -p 1 paramfile.param``
 
 ### Compatibility
 Try to be C++03 compatible.  Many high performance computing clusters use very old compilers and may not be C++11 compatible.  Don't use lambda functions, be careful with templates, don't use auto pointers.
+
+### Add/Update wiki table of contents
+To help keep this wiki up to date, new sections will require adding or updating a table of contents.  This can be done easily with [DocToc](https://github.com/thlorenz/doctoc).  Follow these steps:
+
+```bash
+npm install -g doctoc
+git clone https://github.com/N-BodyShop/changa.wiki.git
+cd changa.wiki
+doctoc <filename>
+```
+
+This will install doctoc, clone this wiki, and create/update a table of contents in `<filename>`.  If you are creating a new table of contents, this will create a line:
+
+```
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+```
+
+Remove the `*generated with [DocToc](https://github.com/thlorenz/doctoc)*`.
+
+You can commit and push the updated file if you have permissions.  Otherwise, you can copy/paste text to the GitHub editor and overwrite the text.
