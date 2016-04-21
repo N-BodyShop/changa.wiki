@@ -58,6 +58,76 @@ parameters struct declaration there is a method:
         In a .param file add `dDustParam1 = 1.5`. As command line argument `-dust1 1.5`
 
 
+### Add a runtime parameters class
+
+If you are adding several parameters, it may be better to make class that will 
+handle your runtime parameters.  This helps maintain a clean, easy to read
+code.  Here we present an example of  creating dustygas parameters.  Note, 
+this is also implemented for e.g. star formation in `starform.h` in the class `Stfm`.
+
+Let's say we have some classes, methods, etc... implemented in the header and
+source files `dustygas.h` and `dustygas.cpp` and I want to have some runtime
+parameters `dDustParam1`, `dDustParam2`, etc...
+
+Make a class to store dustygas parameters.  For example:
+```c++
+/* DECLARATION in dustygas.h */
+class DustParam {
+public:
+    double dDustParam1;
+    double dDustParam2;
+    
+    void AddParams(PRM prm);
+    inline void pup(PUP::er &p);
+};
+// Make these attributes communicatable over the charm++ framework
+inline void DustParam::pup(PUP::er &p) {
+    p|dDustParam1;
+    p|dDustParam2;
+}
+```
+
+Now we have to create a method to handle parsing/storing the dust parameters.
+```c++
+/* DEFINITION in dustygas.cpp */
+void DustParam::AddParams(PRM prm){
+    dDustParam1 = 0.0;
+    // "dDustParam1" is the .param file flag name, "dust1" is the command-line
+    // short hand.
+    prmAddParam(prm, "dDustParam1", paramDouble, &dDustParam1, 
+                sizeof(double), "dust1", "<Description of DustParam1> = 0.0");
+    dDustParam2 = 0.0;
+    prmAddParam(prm, "dDustParam2", paramDouble, &dDustParam2, 
+                sizeof(double), "dust2", "<Description of DustParam2> = 0.0");
+}
+
+```
+
+Now this has to be added to the parameters struct.  In `parameters.h` add a 
+`DustParam` object and make it PUPable.
+```c++
+typedef struct parameters {
+    ...
+    DustParam dustparams;
+    ...
+
+...
+inline void operator|(PUP::er &p, Parameters &param) {
+    ...
+    p|param.dustparams;
+    ...
+```
+
+To make ChaNGa parse the new parameters at runtime, in `ParallelGravity.cpp` in
+`Main` add:
+
+```c++
+Main::Main(CkArgMsg* m) {
+    ...
+    param.dustparams.AddParams(prm);
+    ...
+```
+
 ### Add compile flags
 
 Goal: add a compiler flag to toggle #defining DUSTYGAS.  At compile time, we'll
