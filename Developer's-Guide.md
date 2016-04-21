@@ -4,6 +4,7 @@
 
 - [Tutorials](#tutorials)
     - [Add runtime parameters (as in a .param file)](#add-runtime-parameters-as-in-a-param-file)
+    - [Add a runtime parameters class](#add-a-runtime-parameters-class)
     - [Add compile flags](#add-compile-flags)
     - [Add SPH quantities](#add-sph-quantities)
     - [Write out an auxiliary array](#write-out-an-auxiliary-array)
