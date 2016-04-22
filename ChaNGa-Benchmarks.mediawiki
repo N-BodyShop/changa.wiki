@@ -15,7 +15,7 @@ The benchmarks are run with load balancing using roughly 1000 particles/treepiec
 
 === Version 3.2 ===
 
-Run with charm++ version 6.7.0
+Run with charm++ version 6.7.0 (Bluewaters, Stampede, Comet) and charm++ version 6.7.1 (Pleiades)
 
 {|border=1
 |-
@@ -92,7 +92,21 @@ Run with charm++ version 6.7.0
 1152:6.51s
 | 24:202.6s
 144:61.0s
-|}
+|-
+|Pleiades
+|4/2016
+|gcc
+|verbs-linux-x86_64 smp
+| +
+| 
+| 
+| 
+|
+|
+|
+|
+|
+}
 
 === Version 3.0 ===
 
