@@ -93,7 +93,7 @@ Run with charm++ version 6.7.0 (Bluewaters, Stampede, Comet) and charm++ version
 | 24:202.6s
 144:61.0s
 |-
-|Pleiades
+|Pleiades (Ivybridge)
 |4/2016
 |gcc
 |verbs-linux-x86_64 smp
@@ -103,7 +103,7 @@ Run with charm++ version 6.7.0 (Bluewaters, Stampede, Comet) and charm++ version
 | 
 |
 |
-|
+| 160:41.6s
 |
 |
 }
