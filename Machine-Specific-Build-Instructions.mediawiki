@@ -104,7 +104,7 @@ To build for CUDA on Maverick or Stampede:
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
 
-=== Xeon Phi cluster: mpi-linux-x86_64-smp
+=== Xeon Phi cluster: mpi-linux-x86_64-smp ===
 
 To be added.
 
