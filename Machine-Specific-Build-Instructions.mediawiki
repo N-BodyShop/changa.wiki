@@ -104,6 +104,10 @@ To build for CUDA on Maverick or Stampede:
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
 
+=== Xeon Phi cluster: mpi-linux-x86_64-smp
+
+To be added.
+
 == IBM Bluegene/L (frost at NCAR) ==
 
 Use <code>build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
