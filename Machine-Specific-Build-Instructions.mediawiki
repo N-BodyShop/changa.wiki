@@ -106,7 +106,7 @@ To build for CUDA on Maverick or Stampede:
 
 === Xeon Phi cluster: mpi-linux-x86_64-smp ===
 
-Intel MPI library is required to compile for MIC
+Intel MPI library is required to compile for MIC<br>
 Load it up with 
 *:<code>module load impi</code>
 
