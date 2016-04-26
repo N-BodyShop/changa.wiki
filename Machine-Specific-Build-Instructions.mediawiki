@@ -115,7 +115,7 @@ Then build:
 <br>
 Before running <code>./configure</code> and <code>make</code> to build ChaNGa itself make sure to be on a node with coprocessor access.
 <br>
-For full utilization run will 243 threads per node
+For full loading run changa with 243 threads per node
 
 == IBM Bluegene/L (frost at NCAR) ==
 
