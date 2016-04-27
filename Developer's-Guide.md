@@ -345,6 +345,17 @@ Let's follow the example of writing out the sound speed, `cs`.
             treeProxy[0].outputASCII(pCSOut, param.bParaWrite,
 	                      CkCallbackResumeThread());
         ```
+ 4. To write out the array when `nSteps=0` for debugging, in `ParallelGravity.cpp` in the end of `doSimulation()` you can add a write-out statement after:
+```c++
+writeOutput(0);
+      if(param.bDoGas) {
+	  ckout << "Outputting gas properties ...";
+	  if(printBinaryAcc)
+	      CkAssert(0);
+	  else {
+              ...
+```
+
 
 ### Read in an auxiliary tipsy array
 
