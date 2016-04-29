@@ -88,7 +88,7 @@ Run with charm++ version 6.7.0 (Bluewaters, Stampede) and charm++ version 6.7.1.
 1152:9.25s
 | 24:15.1s
 144:2.94s
-| 144:51.9s
+| 144:43.1s
 1152:6.39s
 | 24:203.6s
 144:92.8s
