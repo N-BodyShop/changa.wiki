@@ -91,7 +91,7 @@ Run with charm++ version 6.7.0 (Bluewaters, Stampede) and charm++ version 6.7.1.
 | 144:43.1s
 1152:6.39s
 | 24:203.6s
-144:92.8s
+144:61.4s
 |-
 |Pleiades (Ivybridge)
 |4/2016
