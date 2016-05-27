@@ -17,9 +17,9 @@ For cosmology, the Hubble parameter enters as a unit, so it needs to be consiste
 
 #### Implications:
 
-* The total mass in the box is rho/rho_crit = Omega_{matter} at z = 0.
+* The total mass in the box in simulation units is rho/rho_crit = Omega_{matter} at z = 0.
 * From the Friedmann equation, H_0^2 = 8 pi rho_crit / 3; hence, H_0 = sqrt(8 pi/3) = 2.894405 in simulation units.
-* The velocity unit gotten from (Hubble velocity across the box/2.894405).
+* The velocity unit is gotten from (Hubble velocity across the box/2.894405).
 * The time unit is 2.894405/(Hubble parameter).
 
 #### Examples
@@ -28,7 +28,7 @@ Omega0 = 1 Box size = 100mpc at z=0 h=0.5
 
 (just in case you are wondering: sigma8 and P(k) are not important)
 
-mass unit= 6.398e16 solar masses
+mass unit = (rho_crit in Msun/Mpc^3) times (100 Mpc)^3 = 6.398e16 solar masses
 
 Total mass in the box = 1 code mass unit
 
