@@ -20,6 +20,13 @@ Use <code>./configure --help</code> to see other configuration options.
 
 === Problems with Building ===
 
+In version 3.2 you may get an error message:
+<pre>
+In file included from DataManager.cpp:6:
+ParallelGravity.h:501: error: ‘CkCheckpointStatusMsg’ has not been declared
+</pre>
+The issue is that you have an outdated version of charm++.  Update your version of charm++ to at least 6.7.1.
+
 One common problem with MPI builds is that at the link stage, many messages of the form
 
 <pre>
