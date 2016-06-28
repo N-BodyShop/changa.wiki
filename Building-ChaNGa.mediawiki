@@ -27,6 +27,15 @@ ParallelGravity.h:501: error: ‘CkCheckpointStatusMsg’ has not been declared
 </pre>
 The issue is that you have an outdated version of charm++.  Update your version of charm++ to at least 6.7.1.
 
+Another version skew error is:
+<pre>
+In file included from DataManager.cpp:6:
+ParallelGravity.h:14:20: error: comlib.h: No such file or directory
+In file included from DataManager.cpp:6:
+ParallelGravity.h:141: error: "ComlibInstanceHandle" does not name a type
+</pre>
+In this case, your charm++ version is newer than your ChaNGa version.  Update to a newer version of ChaNGa.
+ 
 One common problem with MPI builds is that at the link stage, many messages of the form
 
 <pre>
