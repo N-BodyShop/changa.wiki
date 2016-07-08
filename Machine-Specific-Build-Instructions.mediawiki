@@ -98,6 +98,7 @@ Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell my
 
 To build for CUDA on Maverick or Stampede:
 
+* Currently, the standard build of charm++ will not work.  Instead, go to https://charm.cs.illinois.edu/gerrit/#/c/802/ and click Download in the upper right corner.
 * Load the CUDA development environment with <code>module load cuda</code>
 * Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$TACC_CUDA_DIR</code>
 * Build charm with <code>build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
