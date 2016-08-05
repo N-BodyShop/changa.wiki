@@ -1,9 +1,5 @@
 Specific instructions for [[ChaNGa]] builds on various parallel architectures are documented below.  Preferred Charm++ build options are noted.  If the machine corresponds to a NSF XSEDE or other national facility, the particular machine will be noted.
 
-In this configuration, Charm uses a UDP protocol for communicating over the network.
-
-It builds out of the box with configure/make.
-
 == x86_64 Linux Workstation Cluster ==
 
 In this configuration, Charm uses the UDP protocol for communicating over the network.
