@@ -11,14 +11,14 @@ One of the big differences between PKDGRAV and ChaNGa is its use of the CHARM lo
 
  
 * <code>nTreePieces</code>: the total number of pieces into which the computation should be split. A rule of thumb is that CHARM needs 8 to 16 times more pieces than processors to do reasonable load balancing, e.g. 512 pieces for a 64 processor run. However, fewer than 1000 particles per piece will result in too much bookkeeping overhead for good performance. The command line version of this is <code>-p &lt;Npieces&gt;</code>.
- 
+
 *  <code>nDomainDecompose</code>: strategy for breaking computation into pieces. The command line version of this is <code>-D &lt;nDomain&gt;</code>.  Options are
 ** 0: Space Filling Curve (SFC). Morton order the particles and split evenly among pieces.
 ** 1: Oct tree. Divide along cubical boundaries.
 ** 2: Orthogonal Recursive Bisection (ORB). (DEPRECATED.  It gave poor performance.)
 ** 3: Peano-Hilbert Space Filling Curve.  Otherwise similar to 0.
-* ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC generates more communication but is easier to load balance. Oct might need more pieces for good load balancing.
- 
+ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC generates more communication but is easier to load balance. Oct might need more pieces for good load balancing.
+
 *  <code>+balancer &lt;balancer&gt;</code>: specify load balancing scheme. See the [http://charm.cs.uiuc.edu/manuals/html/charm++ CHARM manual] for all the possibilities. Reasonable choices are below, but among them <code>MultistepLB_notopo</code> is a good choice for a typical simulation.
 ** <code>GreedyLB</code>: use the Greedy algorithm to assign pieces to processors. It works OK with Oct domain decomposition, but generates a lot of communication with SFC.
 ** <code>OrbLB</code>: Use an ORB tree to assign pieces to processors. It works OK with SFC (-D 0 or 3) domain decomposition.  In the case of SFC domain decomposition, the ORB is one dimensional: the curve is recursively bisected at points to equally split the work among the processors, and pieces that are adjacent on the SFC will be on the same processor.  It generally needs more pieces per processor than RefineLB to get good performance, but it should have the least communication overhead.  Testing with 3M particle simulations indicates that around 500-1000 particles/treepiece gives optimum performance.
@@ -30,22 +30,17 @@ One of the big differences between PKDGRAV and ChaNGa is its use of the CHARM lo
 ** <code>+LBNoBackground</code>: ignore background loads when making migration decisions.
 ** <code>+LBObjOnly</code>: only load balance migratable objects, and ignore others when making migration decisions.
 ** <code>+LBPeriod time</code>: Set minimum time between load balance steps.  The default is .5 seconds.  If gravity calculations are taking less than a second, then this needs to be made shorter.  "0.0" is a good value.
- 
+
 '''The load balancer can significantly impact performance.''' See [[Research:ChaNGaPerformanceAnalysis]] for further information on understanding what it does.
 
- 
 * <code>bPrefetch</code>: turn on cache prefetching. The command line version of this is <code>+f</code>. ChaNGa will do a preliminary tree walk to preload the cache before doing the gravity calculation.  We suggest that this should always be set.
- 
+
 * <code>nCacheDepth</code>: depth of tree to fetch upon a cache miss.  I.e., if a node is fetched, fetch its children (with a value of 1) or grandchildren (2) etc. 4 seems to be a good compromise.  The command line version of this is <code>-d &lt;depth&gt;</code>.
- 
+
 * <code>nBucket</code>: Maximum number of particles in the leaves of the tree. This is <code>-b</code> in the command line.  This is a time space trade-off. Raise this number and you will save space because the tree is smaller, but gravity calculations will be more expensive. Lower this number and gravity calculations will be faster.  If the number is too low, gravity can slow down again due to less processor pipelining.
- 
+
 * <code>nYield</code>: allow charm to interrupt computation to prioritize communication.  A lower number results in a higher interrupt frequency.  This is <code>-y</code> on the command line.
- 
-* <code>nChunks</code>: split the global work to allow better pipelining. A suggested value is 16 for large simulations (or even 32 for huge simulations).
- 
-* <code>bRandChunks</code>: randomly order the chunks in the computation pipeline.  This is the default, as it helps avoid bursts of communication to a single processor.  The command line option is <code>+rand</code>.
- 
+
 * <code>bConcurrentSph</code>: enable SPH running concurrently with gravity.  This takes advantage of the Charm++ run time system to overlap computation with communication latency.  The command line option is <code>+consph</code>.
  
 See [[Performance Analysis]] to evaluate how these options effect the parallel performance.
