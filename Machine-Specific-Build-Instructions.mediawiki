@@ -41,6 +41,8 @@ export HUGETLB_DEFAULT_PAGE_SIZE=2M
 export HUGETLB_MORECORE=no            # this line may give problems on small core counts
 </pre>
 
+Note that on Cray architectures, one usually uses <code>aprun</code>, not <code>charmrun</code> to start parallel programs.
+
 === gni-crayxe-cuda ===
 
 '''GPU support is in development.'''
