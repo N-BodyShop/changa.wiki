@@ -61,6 +61,14 @@ where 600 refers to the minutes of wallclock time requested from the queuing sys
 Another option on many infiniband clusters is to use the native infiniband support.  See
 [[https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#Infiniband_Linux_cluster_lonestar_stampede_at_TACC_gordon_at_SDSC_Plieades_at_NAS]] instructions for details.
 
+===Cray Architectures===
+
+Many cray machines (xe, xk, and xc series) use <code>aprun</code> to start parallel jobs.  Like <code>mpirun</code>, <code>aprun</code> takes the place of <code>charmrun</code>.  See the aprun documentation to see how to specify the number of nodes, and the number of cores per node.  An example is:
+<blockquote>
+aprun -n 4 -N 1 -d 16 ChaNGa +ppn 15 cube300.param
+</blockquote>
+to start ChaNGa on 4 nodes with one SMP process with 16 threads (15 workers, 1 communication) per node.
+
 See [http://charm.cs.illinois.edu/manuals/html/charm++/C.html appendix C of the CHARM language manual] for more information on parallel execution.  Also see [[Research:ChaNGaPerformanceAnalysis]] to evaluate how these options affect the parallel performance.
 
 ===ChaNGa Output===
