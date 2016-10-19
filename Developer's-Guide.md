@@ -318,7 +318,16 @@ Let's follow the example of writing out the sound speed, `cs`.
 
 1.  Create a class which handles getting our values to output.  These classes are 
     defined and declared in `InOutput.h`.  The classes are children of `OutputParams`.
-    See `CsOutputParams` as an example. 
+    See `CsOutputParams` as an example.  Note that currently array reading isn't quite
+    handled correctly in `CsOutputParams`.  If you want to read in an array that is 
+    specific to a particle type (e.g., gas) you should add a test for the particle type
+    to `setDValue`:
+    ```c++
+    void DustArrayOutputParams::setDValue(GravityParticle *p, double val) {
+        if (p->isGas()) {
+            p->dustFracDot() = val;
+        }
+    ```
     
 2.  Create the `Charm++` interface (needed to handle parallelization).  In 
     `ParallelGravity.ci` add a PUPable statement, eg: `PUPable CsOutputParams;`
