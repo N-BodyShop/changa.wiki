@@ -27,7 +27,41 @@ Macros do have their place, but **wherever possible, macros should be avoided.**
 // much better
 const double sqrtpi = 1.77245385091;
 ```
+Macro NAMES should be in `ALL CAPS`.
 
+### Physics Modules
+Using macros for compile-time physics modules is the standard in ChaNGa ([how to add compile-time flags](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#add-compile-flags)).  Whenever possible, try to keep `#ifdef`s out of the main code.  Modularizing code is a bit of a chore, but very important for optimization.  If you have a physics module  which adds 20 attributes to SPH particles it is very expensive to keep those attributes around when they are not being used.
+
+Here are a couple guidelines for using physics modules.
+
+### Change function behavior
+If possible, you can try removing `#ifdef`s from the main code by putting them into a function.  For instance:
+```c++
+// in the middle of some long code
+...
+#ifdef DIFFUSION
+x += y * z;
+x *= x * x;
+...
+y = x;
+#endif
+...
+```
+Can be replaced by a function definition (which you could inline as well):
+```c++
+void diffUpdateXY(double &x, double &y, double z){
+#ifdef DIFFUSION
+    x += y * z;
+    x *= x * x;
+    ...
+    y = x;
+#endif
+}
+```
+
+Another way to modularize code is to have the interface (what is used by the rest of the code) stay the same, but at compile time select what it does, for instance by changing which implementation (.c, cpp) files to compile.  Right now, this is beyond the scope of this tutorial, but worth checking out.
+
+### Inline functions
 Don't use macros to `inline` functions!  This is an old way to optimize code in C, but now can be considered deprecated.  If you want to have optimized, compile-time inlined code, use inlined fuctions placed in a header file.  If needed you can use templates for arbitrary types.  Example:
 ```c++
 /* header.h */
@@ -38,13 +72,30 @@ Don't use macros to `inline` functions!  This is an old way to optimize code in 
 #define CUBE (x) x
 #endif
 
+...
+
 // GOOD (doubles only)
 inline double cube(const double x){
 #ifdef CUBEX
     return x*x*x;
 #else
     return x;
+#endif
 }
+
+...
+
+// GOOD (any type, if required!)
+template <typename T>
+inline T cube(const T x){
+#ifdef CUBEX
+    return x*x*x;
+#else
+    return x;
+#endif
+}
+
+
 ```
 
 ## Resources
