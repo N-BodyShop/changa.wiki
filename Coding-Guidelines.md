@@ -30,8 +30,9 @@ For readability, all lines should be less than the 80-character limit.  This is 
 #### Descriptive Variable Names
 Give your variables names which let us understand what they are wherever possible!  Simple short names like `x` or `y` are fine when referring to actual `x` or `y` positions.  Otherwise, don't shy away from long names.
 
+### Example of well formatted code (note the curly braces locations)
 ```c++
-double fnc(double x, double y, double someVeryLongVariableName, 
+double calcz(double x, double y, double someVeryLongVariableName, 
            double anotherLongName) {
     double z;
     int i=3;
