@@ -14,17 +14,17 @@ This guide assumes you know C++ and git.
 6.  Break these rules if it makes sense IF YOU MUST!  When breaking style rules, take a minute and ask yourself if you really need to.
 7.  **COMMENT YOUR CODE**
 
-## C++
+# C++
 This is not a comprehensive style guide.  For anything not mentioned here, try the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  If you are encountering something not mentioned in either place, take a minute to google best practices for what you are trying to accomplish.
 
-### Basic formatting
+## Basic formatting
 Most good practices for basic formatting can be found at the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  I'll highlight a couple general good practices.
 
 #### Indenting
 Make sure to indent your code blocks!  Always, always, always!  Don't ever skip this!  Follow these rules:
 * When adding code to an existing, indented block, follow whatever is being used there
     * ChaNGa can be a patchwork, so you will find lots of mixed spaces/tabs.  To keep git history clean, you'll want to use what is used there.  Some sections will even be indented by `[tab][4 spaces][tab][2 spaces]`.  Be aware of this
-* When making a new clean section, use 4 spaces to indent the code.  Don't use tabs.
+* When making a new clean section, use 4 spaces to indent the code.  Don't use tabs. 2 spaces is okay too, but just be consistent.
 
 #### Line wrap 80-characters
 For readability, all lines should be less than the 80-character limit.  This is standard and makes it easier to read code.  You can use continue line characters (`\`).
@@ -51,7 +51,7 @@ double calcz(double x, double y, double someVeryLongVariableName,
     return z;
 }
 ```
-### Commenting
+## Commenting
 Rules of thumb:
 * Comment! A lot!
 * Use doxygen comments (see below)
@@ -85,7 +85,7 @@ double updateParticle(GravityParticle *a, GravityParticle *b,
                     PressSmoothParticle *bParams, int sign) {
 ```
 
-### Macros and Preprocessor directives
+## Macros and Preprocessor directives
 Macros and preprocessor directives are used extensively in ChaNGa for 4 reasons:
 * To allow modularity: i.e. selecting which physics modules to compile [GOOD!]
 * As a holdover from old C standards [BAD!]
@@ -101,7 +101,7 @@ const double sqrtpi = 1.77245385091;
 ```
 As a rule of thumb, **avoid using `#define`**
 
-#### Macro style
+### Macro style
 * Macro names should be in ALL CAPS:
     `#ifdef MACRONAME` is good
 * Preprocessor directives should not be tab indented (if they are not nested) see below:
@@ -115,12 +115,12 @@ As a rule of thumb, **avoid using `#define`**
     #endif //MACRONAME
     ```
 
-#### Physics Modules
+### Physics Modules
 Using macros for compile-time physics modules is the standard in ChaNGa ([how to add compile-time flags](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#add-compile-flags)).  Whenever possible, try to keep `#ifdef`s out of the main code.  Modularizing code is a bit of a chore, but very important for optimization.  If you have a physics module  which adds 20 attributes to SPH particles it is very expensive to keep those attributes around when they are not being used.
 
 Here are a couple guidelines for using physics modules.
 
-#### Change function behavior
+### Change function behavior
 If possible, you can try removing `#ifdef`s from the main code by putting them into a function.  For instance:
 ```c++
 // in the middle of some long code
@@ -147,7 +147,7 @@ void diffUpdateXY(double &x, double &y, double z){
 
 Another way to modularize code is to have the interface (what is used by the rest of the code) stay the same, but at compile time select what it does, for instance by changing which implementation (.c, cpp) files to compile.  Right now, this is beyond the scope of this tutorial, but worth checking out.
 
-#### Inline functions
+### Inline functions
 Don't use macros to `inline` functions!  This is an old way to optimize code in C, but now can be considered deprecated.  If you want to have optimized, compile-time inlined code, use inlined fuctions placed in a header file.  If needed you can use templates for arbitrary types.  Example:
 ```c++
 /* header.h */
@@ -184,7 +184,7 @@ inline T cube(const T x){
 
 ```
 
-## Git
+# Git
 It can be difficult to get used to version control, but it is very, very useful.  I'll just make a few suggestions here about working with version control
 
 1. Follow github's guidelines for using git [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
@@ -208,10 +208,10 @@ It can be difficult to get used to version control, but it is very, very useful.
 
 5. Use git for any decent sized project of yours!  Even things outside of ChaNGa.
 
-## Python
+# Python
 I'll only mention it here, because ChaNGa is not written in python, but many of us use python a lot.  There is a very good, complete style guide you should use: [Python PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
 
-## Resources
+# Resources
 * [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 * [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
 * [Python PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
