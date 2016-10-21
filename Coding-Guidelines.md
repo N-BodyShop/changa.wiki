@@ -7,6 +7,7 @@
 **Table of Contents**
 
 - [ChaNGa Coding Guidelines](#changa-coding-guidelines)
+  - [Style/Practices guides](#stylepractices-guides)
   - [Basic guidelines:](#basic-guidelines)
   - [General Coding Guidelines](#general-coding-guidelines)
 - [C++](#c)
@@ -253,10 +254,9 @@ It can be difficult to get used to version control, but it is very, very useful.
     double y;
     ```
 3. Avoid unnecessary changes.  Git's history is a powerful tool, and any unnecessary changes can pollute the history.
-
 4. Don't rebase/rewrite history unless you are CERTAIN that nobody else is working off your code!  This is mentioned in the GitHub style guide, but don't do this!  This can cause horrible, unfixable problems.
-
-5. Use git for any decent sized project of yours!  Even things outside of ChaNGa.
+5. Before committing, do a `git diff`.  You should review your changes.  This is a great way to catch bugs.
+6. Use git for any decent sized project of yours!  Even things outside of ChaNGa.
 
 # Python
 I'll only mention it here, because ChaNGa is not written in python, but many of us use python a lot.  There is a very good, complete style guide you should use: [Python PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
