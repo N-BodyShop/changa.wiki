@@ -184,6 +184,26 @@ inline T cube(const T x){
 
 ```
 
+## Git
+It can be difficult to get used to version control, but it is very, very useful.  I'll just make a few suggestions here about working with version control
+
+1. Follow github's guidelines for using git [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
+2. When coding, prefer making changes on new lines.  This makes it easier for git to keep track  of changes.  For example, let's say we want to add a variable and we start with one line:
+
+    ```c++
+    double x;
+    ```
+   If we want to add a variable `y`, there's a good and a bad way to do this:
+    ```c++
+    \\ BAD:
+    double x, y;
+
+    \\ GOOD
+    double x;
+    double y;
+    ```
+3. Avoid unnecessary changes.  Git's history is a powerful tool, and any unnecessary changes can pollute the history.
+
 ## Resources
 * [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 * [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
