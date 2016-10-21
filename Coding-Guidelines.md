@@ -7,12 +7,47 @@ This guide assumes you know C++ and git.
 
 1.  Keeping a codebase readable and understandable requires some basic uniformity of style.
 2.  Wherever possible, follow coding style already used in ChaNGa
+    - This includes variable naming conventions, capitalization conventions, tab indentation, etc...
 3.  Otherwise, default to using standard coding practices.  A good style guide is the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 4.  Try to code in a way that interfaces well with git.  For using git, GitHub has a nice, short style guide: [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
 5.  Break these rules if it makes sense IF YOU MUST!  When breaking style rules, take a minute and ask yourself if you really need to.
 
 ## C++
 This is not a comprehensive style guide.  For anything not mentioned here, try the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  If you are encountering something not mentioned in either place, take a minute to google best practices for what you are trying to accomplish.
+
+### Basic formatting
+Most good practices for basic formatting can be found at the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  I'll highlight a couple general good practices.
+
+#### Indenting
+Make sure to indent your code blocks!  Always, always, always!  Don't ever skip this!  Follow these rules:
+* When adding code to an existing, indented block, follow whatever is being used there
+    * ChaNGa can be a patchwork, so you will find lots of mixed spaces/tabs.  To keep git history clean, you'll want to use what is used there.  Some sections will even be indented by `[tab][4 spaces][tab][2 spaces]`.  Be aware of this
+* When making a new clean section, use 4 spaces to indent the code.  Don't use tabs.
+
+#### Line wrap 80-characters
+For readability, all lines should be less than the 80-character limit.  This is standard and makes it easier to read code.  You can use continue line characters (`\`).
+
+#### Descriptive Variable Names
+Give your variables names which let us understand what they are wherever possible!  Simple short names like `x` or `y` are fine when referring to actual `x` or `y` positions.  Otherwise, don't shy away from long names.
+
+```c++
+double fnc(double x, double y, double someVeryLongVariableName, 
+           double anotherLongName) {
+    double z;
+    int i=3;
+    if (x > y) {
+        z = x*y;
+        if (z > i) {
+            z = (i * someVeryLongVariableName + anotherLongName)\
+                * (someVeryLongVariableName - anotherLongName);
+        }
+        z *= 2;
+    } else {
+        z = x + y;
+    }
+    return z;
+}
+```
 
 ### Macros and Preprocessor directives
 Macros and preprocessor directives are used extensively in ChaNGa for 4 reasons:
