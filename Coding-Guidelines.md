@@ -32,6 +32,15 @@ Since ChaNGa is the child of many different projects, developers, teams, and dec
 
 This guide assumes you know C++ and git.
 
+## Style/Practices guides
+
+Here are some style-guides you should checkout.
+* [Good Enough Practices in Scientific Computing](https://arxiv.org/abs/1609.00037) - take a quick look, this is a great guide!
+* [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
+* [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
+* [Python PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
+
+
 ## Basic guidelines:
 
 1.  **COMMENT YOUR CODE**
@@ -97,6 +106,8 @@ Rules of thumb:
 * Use full sentences when possible
 * Usually, comments should go on their own line
 * Avoid using variable names in comments (variable names change!)
+* Include units in comments when not using code units
+* Specify whether quantities are comoving or physical
 
 Comment your code!  It's always better to over-comment code than under-comment.  Commenting *is* boring, but it really doesn't take long and can save future generations hours and hours and hours of time.  Most scientific code is horribly under-commented, do not follow this trap!  You should have short comments within the code to describe what is going on and you should comment your functions, methods, and classes.
 
@@ -251,6 +262,7 @@ It can be difficult to get used to version control, but it is very, very useful.
 I'll only mention it here, because ChaNGa is not written in python, but many of us use python a lot.  There is a very good, complete style guide you should use: [Python PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
 
 # Resources
+* [Good Enough Practices in Scientific Computing](https://arxiv.org/abs/1609.00037)
 * [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 * [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
 * [Python PEP8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
