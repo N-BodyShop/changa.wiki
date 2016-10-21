@@ -42,6 +42,16 @@ This guide assumes you know C++ and git.
 6.  Break these rules if it makes sense IF YOU MUST!  When breaking style rules, take a minute and ask yourself if you really need to.
 7.  **COMMENT YOUR CODE**
 
+## General Coding Guidelines
+
+I'll just mention a few basic, general considerations whenever coding.  You'll hear these all the time, and for a good reason.
+* Comment your code
+* Avoid early optimization
+  * Especially in C++ it's very easy to write code that is faster than it needs to be and is unreadable.  Try for readability first, then if it needs to be faster you can try to optimize it later.
+* Keep functions short
+  * Functions should be shorter than 100 lines.  The exception is procedural code, but long functions are not modular and cannot be easily read.  Many functions should only be a couple lines long!
+* Don't write the same code twice.  If you are using a section of code multiple times, make it a function.
+
 # C++
 This is not a comprehensive style guide.  For anything not mentioned here, try the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  If you are encountering something not mentioned in either place, take a minute to google best practices for what you are trying to accomplish.
 
