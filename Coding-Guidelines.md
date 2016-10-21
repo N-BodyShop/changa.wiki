@@ -8,6 +8,7 @@
 
 - [ChaNGa Coding Guidelines](#changa-coding-guidelines)
   - [Basic guidelines:](#basic-guidelines)
+  - [General Coding Guidelines](#general-coding-guidelines)
 - [C++](#c)
   - [Basic formatting](#basic-formatting)
       - [Indenting](#indenting)
