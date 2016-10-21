@@ -5,14 +5,14 @@ This guide assumes you know C++ and git.
 
 ## Basic guidelines:
 
-1.  COMMENT YOUR CODE
+1.  **COMMENT YOUR CODE**
 2.  Keeping a codebase readable and understandable requires some basic uniformity of style.
 3.  Wherever possible, follow coding style already used in ChaNGa
     - This includes variable naming conventions, capitalization conventions, tab indentation, etc...
 4.  Otherwise, default to using standard coding practices.  A good style guide is the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 5.  Try to code in a way that interfaces well with git.  For using git, GitHub has a nice, short style guide: [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
 6.  Break these rules if it makes sense IF YOU MUST!  When breaking style rules, take a minute and ask yourself if you really need to.
-7.  COMMENT YOUR CODE
+7.  **COMMENT YOUR CODE**
 
 ## C++
 This is not a comprehensive style guide.  For anything not mentioned here, try the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  If you are encountering something not mentioned in either place, take a minute to google best practices for what you are trying to accomplish.
@@ -52,7 +52,31 @@ double calcz(double x, double y, double someVeryLongVariableName,
 }
 ```
 ### Commenting
-Comment your code!  It's always better to over-comment code than under-comment.  Commenting *is* boring, but it really doesn't take long and can save future generations hours and hours and hours of time.  Most scientific code is horribly under-commented, do not follow this trap!
+Comment your code!  It's always better to over-comment code than under-comment.  Commenting *is* boring, but it really doesn't take long and can save future generations hours and hours and hours of time.  Most scientific code is horribly under-commented, do not follow this trap!  You should have short comments within the code to describe what is going on and you should comment your functions, methods, and classes.
+
+ChaNGa uses [doxygen](http://www.stack.nl/~dimitri/doxygen/) to generated documentation from comments in the code.  When commenting functions/methods you should have a description of what the function does and a description of the what the function parameters/returns are.  Function comments should be placed directly above the function definition.  Doxygen comments are marked either by three backslashes: `\\\` or a double asterisk: `\**` at the beginning of the comment.  Here is an example (slightly modified from the code with a return, for illustration):
+```c++
+/**
+ * @brief updateParticle is used to update particle attributes during the 
+ * SPH pressure terms calculations.  
+ * 
+ * The updating of particle p and the neighbor q during this loop is symmetric
+ * (up to a possible sign change).  For example, to update p and its neighbor
+ * q is two lines:
+ *      updateParticle(p, q, params, pParams, qParams, 1);
+ *      updateParticle(q, p, params, qParams, pParams, -1);
+ * @param a particle to update
+ * @param b interacting neighbor particle
+ * @param params prefactor params
+ * @param aParams params specific to a
+ * @param bParams params specific to b
+ * @param sign 1 for a = p (the self particle) and -1 for a = q (the neighbor)
+ * @return dt is the updating time step
+ */
+double updateParticle(GravityParticle *a, GravityParticle *b, 
+                    PressSmoothUpdate *params, PressSmoothParticle *aParams, 
+                    PressSmoothParticle *bParams, int sign) {
+```
 
 ### Macros and Preprocessor directives
 Macros and preprocessor directives are used extensively in ChaNGa for 4 reasons:
