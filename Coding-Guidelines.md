@@ -15,10 +15,11 @@ This guide assumes you know C++ and git.
 This is not a comprehensive style guide.  For anything not mentioned here, try the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  If you are encountering something not mentioned in either place, take a minute to google best practices for what you are trying to accomplish.
 
 ### Macros and Preprocessor directives
-Macros and preprocessor directives are used extensively in ChaNGa for 3 reasons:
-* To allow modularity: i.e. selecting which physics modules to compile
-* As a holdover from old C standards
-* Define constants
+Macros and preprocessor directives are used extensively in ChaNGa for 4 reasons:
+* To allow modularity: i.e. selecting which physics modules to compile [GOOD!]
+* As a holdover from old C standards [BAD!]
+* Define constants [BAD! (usually)]
+* [Header guards](http://stackoverflow.com/questions/4767068/c-header-guards) [GOOD!]
 
 Macros do have their place, but **wherever possible, macros should be avoided.**  Generally, the only time you should be using macros in ChaNGa is for selecting which physics modules to use.  You can use them for defining constants, but that can usually be accomplished better by putting a `const` into a header, e.g.:
 ```c++
@@ -27,14 +28,28 @@ Macros do have their place, but **wherever possible, macros should be avoided.**
 // much better
 const double sqrtpi = 1.77245385091;
 ```
-Macro NAMES should be in `ALL CAPS`.
+As a rule of thumb, **avoid using `#define`**
 
-### Physics Modules
+#### Macro style
+* Macro names should be in ALL CAPS:
+    `#ifdef MACRONAME` is good
+* Preprocessor directives should not be tab indented (if they are not nested) see below:
+* It may be a good idea to close `#ifdef` blocks with comments (see below)
+
+    ```c++
+    #ifdef MACRONAME
+        dostuff();
+    #else
+        //don't do stuff
+    #endif //MACRONAME
+    ```
+
+#### Physics Modules
 Using macros for compile-time physics modules is the standard in ChaNGa ([how to add compile-time flags](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide#add-compile-flags)).  Whenever possible, try to keep `#ifdef`s out of the main code.  Modularizing code is a bit of a chore, but very important for optimization.  If you have a physics module  which adds 20 attributes to SPH particles it is very expensive to keep those attributes around when they are not being used.
 
 Here are a couple guidelines for using physics modules.
 
-### Change function behavior
+#### Change function behavior
 If possible, you can try removing `#ifdef`s from the main code by putting them into a function.  For instance:
 ```c++
 // in the middle of some long code
@@ -61,7 +76,7 @@ void diffUpdateXY(double &x, double &y, double z){
 
 Another way to modularize code is to have the interface (what is used by the rest of the code) stay the same, but at compile time select what it does, for instance by changing which implementation (.c, cpp) files to compile.  Right now, this is beyond the scope of this tutorial, but worth checking out.
 
-### Inline functions
+#### Inline functions
 Don't use macros to `inline` functions!  This is an old way to optimize code in C, but now can be considered deprecated.  If you want to have optimized, compile-time inlined code, use inlined fuctions placed in a header file.  If needed you can use templates for arbitrary types.  Example:
 ```c++
 /* header.h */
