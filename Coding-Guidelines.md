@@ -5,12 +5,14 @@ This guide assumes you know C++ and git.
 
 ## Basic guidelines:
 
-1.  Keeping a codebase readable and understandable requires some basic uniformity of style.
-2.  Wherever possible, follow coding style already used in ChaNGa
+1.  COMMENT YOUR CODE
+2.  Keeping a codebase readable and understandable requires some basic uniformity of style.
+3.  Wherever possible, follow coding style already used in ChaNGa
     - This includes variable naming conventions, capitalization conventions, tab indentation, etc...
-3.  Otherwise, default to using standard coding practices.  A good style guide is the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
-4.  Try to code in a way that interfaces well with git.  For using git, GitHub has a nice, short style guide: [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
-5.  Break these rules if it makes sense IF YOU MUST!  When breaking style rules, take a minute and ask yourself if you really need to.
+4.  Otherwise, default to using standard coding practices.  A good style guide is the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
+5.  Try to code in a way that interfaces well with git.  For using git, GitHub has a nice, short style guide: [GitHub Git Style Guide](https://github.com/agis-/git-style-guide)
+6.  Break these rules if it makes sense IF YOU MUST!  When breaking style rules, take a minute and ask yourself if you really need to.
+7.  COMMENT YOUR CODE
 
 ## C++
 This is not a comprehensive style guide.  For anything not mentioned here, try the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).  If you are encountering something not mentioned in either place, take a minute to google best practices for what you are trying to accomplish.
@@ -49,6 +51,8 @@ double calcz(double x, double y, double someVeryLongVariableName,
     return z;
 }
 ```
+### Commenting
+Comment your code!  It's always better to over-comment code than under-comment.  Commenting *is* boring, but it really doesn't take long and can save future generations hours and hours and hours of time.  Most scientific code is horribly under-commented, do not follow this trap!
 
 ### Macros and Preprocessor directives
 Macros and preprocessor directives are used extensively in ChaNGa for 4 reasons:
