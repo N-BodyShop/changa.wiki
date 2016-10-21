@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [ChaNGa Coding Guidelines](#changa-coding-guidelines)
+  - [Basic guidelines:](#basic-guidelines)
+- [C++](#c)
+  - [Basic formatting](#basic-formatting)
+      - [Indenting](#indenting)
+      - [Line wrap 80-characters](#line-wrap-80-characters)
+      - [Descriptive Variable Names](#descriptive-variable-names)
+    - [Example of well formatted code (note the curly braces locations)](#example-of-well-formatted-code-note-the-curly-braces-locations)
+  - [Commenting](#commenting)
+  - [Macros and Preprocessor directives](#macros-and-preprocessor-directives)
+    - [Macro style](#macro-style)
+    - [Physics Modules](#physics-modules)
+    - [Change function behavior](#change-function-behavior)
+    - [Inline functions](#inline-functions)
+- [Git](#git)
+- [Python](#python)
+- [Resources](#resources)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # ChaNGa Coding Guidelines
 Since ChaNGa is the child of many different projects, developers, teams, and decades of coding, there is not a single, simple coding style which can be enforced, however some basic tips and guidelines should be considered before contributing to ChaNGa.  Here are some coding/style suggestions relevant to ChaNGa.
 
