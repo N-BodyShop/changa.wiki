@@ -22,17 +22,29 @@ Macros and preprocessor directives are used extensively in ChaNGa for 3 reasons:
 
 Macros do have their place, but **wherever possible, macros should be avoided.**  Generally, the only time you should be using macros in ChaNGa is for selecting which physics modules to use.  You can use them for defining constants, but that can usually be accomplished better by putting a `const` into a header, e.g.:
 ```c++
-// This works
+// okay
 #define SQRTPI 1.77245385091
-// but this is preferred if possible
+// much better
 const double sqrtpi = 1.77245385091;
 ```
+
+Don't use macros to `inline` functions!  This is an old way to optimize code in C, but now can be considered deprecated.  If you want to have optimized, compile-time inlined code, use inlined fuctions placed in a header file.  If needed you can use templates for arbitrary types.  Example:
 ```c++
-#ifdef CUBES
+/* header.h */
+// BAD!
+#ifdef CUBEX
 #define CUBE (x) x*x*x
 #else
 #define CUBE (x) x
 #endif
+
+// GOOD (doubles only)
+inline double cube(const double x){
+#ifdef CUBEX
+    return x*x*x;
+#else
+    return x;
+}
 ```
 
 ## Resources
