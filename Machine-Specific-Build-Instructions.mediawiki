@@ -102,6 +102,7 @@ To build for CUDA on Maverick or Stampede:
 * Build charm with <code>build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
+On some systems (e.g. NASA Plieades) the cuda libraries are only installed on the GPU nodes.  In this case the final linking needs to be done in an interactive session on the GPU node.
 
 === Xeon Phi cluster: mpi-linux-x86_64-mic-smp ===
 
