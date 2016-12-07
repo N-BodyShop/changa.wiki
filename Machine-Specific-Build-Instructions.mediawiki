@@ -24,6 +24,8 @@ depending on whether you are running 64 bit or 32 bit linux.  Then configure and
 
 == Cray XE6/XK6 (Blue Waters at NCSA, fish at ARSC) ==
 
+The Cray XC series is very similar since it uses the same GNI interface to the network.  For XC series, replace <code>gni-crayxe</code> with <code>gni-crayxc</code> below.
+
 === gni-crayxe ===
 
 Charm runs natively on the Gemini interconnect used by the XE6/XK7 series. With 32 cores/node, the "SMP" version of charm offers advantages.  Running out of memory in the GNI layer can be a problem.  This is fixed with the <code>hugepage</code> option below.
@@ -52,6 +54,14 @@ In addition to the above:
 * Load the CUDA development environment with <code>module load cudatoolkit</code>
 * Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$CRAY_CUDATOOLKIT_DIR</code>
 * Build charm with <code>build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
+The charm build can fail with
+<pre>
+CrayNid.c: In function 'getXTNodeID': CrayNid.c:32:2: error: #error "Cannot get network topology information on a Cray build. 
+Swap current module xt-mpt with xt-mpt/5.0.0 or higher and xt-asyncpe with xt-asyncpe/4.0 or higher and then rebuild
+</pre>
+
+This can be fixed by setting the following environment variable before running the build command:
+<pre>export PE_PKGCONFIG_LIBS=cray-pmi:cray-ugni:$PE_PKGCONFIG_LIBS</pre>
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 
 If you run with more than one process per node, set the "CRAY_CUDA_MPS" environment variable to "1" to enable the CUDA multi-process service which allows more than one process to talk to the GPU.
