@@ -397,11 +397,7 @@ Let's follow the example of reading in the sound speed.
     }
     ```
 
-**NOTE:** The TipsyArray reading needs to be properly called.  For instance, calling
-`treeProxy.readTipsyArray( ... )` in `[Sph.C] Main::initSph()` will read the 
-particles out of order and may not read all particles in.  For an example,
-reading is done properly in `[Sph.C] Main::initCooling()`.  `initCooling()` is called
-in `ParallelGravity.cpp` in `Main::setupICs()`
+**NOTE:** The TipsyArray reading needs to be called before any force calculation, because force calculations will change the particle order.  In general this means that any routine to read in arrays must be called from `Main::setupICs()` in `ParallelGravity.cpp`.
 
 ### SPH quantity time derivatives.
 Here are a few notes on implementing time derivatives for SPH quantites.
