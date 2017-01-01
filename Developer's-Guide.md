@@ -480,7 +480,48 @@ this out of order a bit.
     ```
 
 ### Use the smooth framework for neighbors
-To be added.  See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
+
+Operations involving interactions with the nearest neighbors of a particle
+(e.g. SPH are done using the Smooth framework.  To implement a new smooth
+operation, first create a new class derived from the `SmoothParams` abstract
+class defined in `smoothparams.h`.  The key method of this class is
+`fcnSmooth()`, which will be called for each particle to be smoothed, and is
+passed a list of neighbors.  The neighbor information is contained in an array
+of `pqSmoothNode`s which contain the distance squared (`fKey`), the vector
+displacement of the particle (`dx`, which may be different than `px - qx`
+because of periodic boundary conditions), and a pointer to the neighbor
+particle data.
+
+The next important method is `isSmoothActive()` which should return "1" if
+the particle is to be operated on by `fcnSmooth()` and "0" otherwise.
+
+The methods `initSmoothPartice()` and `initTreeParticle()` can be used to
+initialized particles which, respectively, are to be operated on, or in the
+search tree, but not to be operated on.  The `postTreeParicle()` can be used to
+process the particles after all smooth operations are complete.
+
+The smooth framework handles neighbors from other processors via a software
+cache.  By default this cache is read-only, but associative/communicative
+operations can be done on the neighbor data.  Any modification of neighbor data
+by a remote processor can be combined with the data on the home processor using
+the `combSmoothCache()` method.  When particle data is first copied to a remote
+processor, it is initialized by the `initSmoothCache()` method.  This method
+can be use to avoid double counting by initializing any particle attributes
+used as accumulators.  
+
+Any parameters needed for the smooth operation can be included as attributes
+in the `SmoothParams` derived class, and set using the class constructor.
+Like all attributes that are
+communicated across processors, any such attributes need to be included in the
+`pup()` method of the class using the `p|variable` idiom.  The `pup()` method
+also needs to call the method of the base class, `SmoothParams::pup()`.  The
+derived class also needs to have a `CkMigrateMessage` constructor which calls
+the base constructor.  The class will also need to have the declaration
+```PUPable_decl(XXXSmoothParams);```
+and a declaration needs to be added to `ParallelGravity.ci``
+```PUPable XXXSmoothParams;```
+
+See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
 
 ### Loop over all particle data
 To be added.
