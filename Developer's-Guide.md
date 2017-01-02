@@ -517,8 +517,11 @@ communicated across processors, any such attributes need to be included in the
 also needs to call the method of the base class, `SmoothParams::pup()`.  The
 derived class also needs to have a `CkMigrateMessage` constructor which calls
 the base constructor.  The class will also need to have the declaration
+
     ```PUPable_decl(XXXSmoothParams);```
+
 and a declaration needs to be added to `ParallelGravity.ci`:
+
     ```PUPable XXXSmoothParams;```
 
 See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
@@ -530,12 +533,14 @@ attribute.  `myNumParticles` attribute is the number of particles on a given
 TreePiece.  The `myParticles` array is actually `myNumParticles+2` in size: the
 first and last particles in the array indicate domain boundaries.  Therefore,
 a loop over all particles on a TreePiece will be:
-    ```
+
+    ```c++
     for(int i = 0; i < myNumParticles; ++i) {
         GravityParticle *p = &myParticles[i+1];
         /// manipulate p
     }
     ```
+
 Getting all TreePieces to perform this loop requires creating a remotely
 callable method (called an "entry method" in Charm++) in the TreePiece class.
 As well as adding the method to the `TreePiece` class declaration in
@@ -546,9 +551,11 @@ As well as adding the method to the `TreePiece` class declaration in
 declaration in `ParallelGravity.ci`.  This method can only have a return type
 of `void`.  This method can then be called on all TreePieces from within a
 `Main` method using the syntax:
-    ```
+
+    ```c++
     treeProxy.newMethod(arg1, arg2);
     ```
+
 where `newMethod()` is the new method which takes arguments `arg1` and `arg2`.
 
 The remote entry method call executes asynchronously.  I.e., the method call
@@ -558,16 +565,20 @@ object needs to be created and passed to the entry method.  The most
 straightforward Callback to use is `CkCallbackResumeThread()`, which will
 suspend execution of the calling method until the callback has been executed.
 For example, if we have the following in the TreePiece declaration:
-    ```
+
+    ```c++
     newMethod(const CkCallback& cb) {
            // Do loop over particles
            contribute(cb);
            }
     ```
+
 This can be called from a Main method with:
-    ```
+
+    ```c++
     treeProxy.newMethod(CkCallbackResumeThread());
     ```
+
 which will not return until all TreePieces have performed the loop and called
 `contribute()`.
 
