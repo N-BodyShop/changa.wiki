@@ -524,7 +524,52 @@ and a declaration needs to be added to `ParallelGravity.ci``
 See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
 
 ### Loop over all particle data
-To be added.
+
+The particle data is contained in the `TreePiece` objects in the `myParticles`
+attribute.  `myNumParticles` attribute is the number of particles on a given
+TreePiece.  The `myParticles` array is actually `myNumParticles+2` in size: the
+first and last particles in the array indicate domain boundaries.  Therefore,
+a loop over all particles on a TreePiece will be:
+```
+for(int i = 0; i < myNumParticles; ++i) {
+    GravityParticle *p = &myParticles[i+1];
+    /// manipulate p
+}
+```
+Getting all TreePieces to perform this loop requires creating a remotely
+callable method (called an "entry method" in Charm++) in the TreePiece class.
+As well as adding the method to the `TreePiece` class declaration in
+`ParallelGravity.h`, an entry statement needs to be added within the
+```
+array [1D] TreePiece {
+```
+declaration in `ParallelGravity.ci`.  This method can only have a return type
+of `void`.  This method can then be called on all TreePieces from within a
+`Main` method using the syntax:
+```
+treeProxy.newMethod(arg1, arg2);
+```
+where `newMethod()` is the new method which takes arguments `arg1` and `arg2`.
+
+The remote entry method call executes asynchronously.  I.e., the method call
+in Main will return before the method has finished on all the TreePieces.  If
+you need to detect when the loop has finished on all TreePieces, a `Callback`
+object needs to be created and passed to the entry method.  The most
+straightforward Callback to use is `CkCallbackResumeThread()`, which will
+suspend execution of the calling method until the callback has been executed.
+For example, if we have the following in the TreePiece declaration:
+```
+newMethod(const CkCallback& cb) {
+       // Do loop over particles
+       contribute(cb);
+       }
+```
+This can be called from a Main method with:
+```
+treeProxy.newMethod(CkCallbackResumeThread());
+```
+which will not return until all TreePieces have performed the loop and called
+`contribute()`.
 
 ### Add a source file
 
