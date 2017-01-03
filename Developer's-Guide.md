@@ -578,7 +578,7 @@ This can be called from a Main method with:
 ```
 
 which will not return until all TreePieces have performed the loop and called
-`contribute()`.
+`contribute()`.  The contribute call can also be used to do a parallel reduction.  See [the charm++ manual](http://charm.cs.illinois.edu/manuals/html/charm++/4.html#SECTION01360000000000000000) for how to use reductions.
 
 ### Add a source file
 
