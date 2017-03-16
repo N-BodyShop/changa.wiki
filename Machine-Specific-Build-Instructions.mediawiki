@@ -142,7 +142,7 @@ Thread layout on the KNL chip may be important for performance.  To divide the c
 
 Hyperthreading may also help.  To use two hyperthreads per core, the command would be:
 
-*:<code>ibrun ./ChaNGa ++ppn 32 setcpuaffinity +commap 0,17,34,51 +pemap 1-16+68,18-33+68,35-50+68,52-67+68 xxx.param</code>
+*:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 0,17,34,51 +pemap 1-16+68,18-33+68,35-50+68,52-67+68 xxx.param</code>
 
 Yes, this is painful.  It is hoped that future versions of Charm++ will make hyperthreading syntax easier.
 
