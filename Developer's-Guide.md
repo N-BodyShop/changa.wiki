@@ -610,10 +610,19 @@ particles only have dust attributes added if I have dust physics turned on.
 
 ### Debugging
 * Turn off parallel processing by:  
- 1) Use one process.  With charmrun, add a +p 1 flag.  
- 2) Use one tree piece.  With ChaNGa, add -p 1 flag.  
-For example: `charmrun +p 1 /path/to/ChaNGa -p 1 paramfile.param``
+    1. Use one process.  With charmrun, add a +p 1 flag.  
+    2. Use one tree piece.  With ChaNGa, add -p 1 flag.  
+    For example: `charmrun +p 1 /path/to/ChaNGa -p 1 paramfile.param``
 * Add gdb debugging.  In the Makefile add -g to the CXXFLAGS then run make.  e.g., change the line `CXXFLAGS += $(OPTS) ...` to `CXXFLAGS += -g $(OPTS) ...`. Note that re-running ./configure will re-make the Makefile.
+* Abort on floating point exceptions.  In `ParallelGravity.cpp` uncomment `#include <fenv.h>` and uncomment line calling `feenableexcept()`. This will catch floating point errors by throwing an error when something calculated with a floating point error is Used.  e.g.:
+    ```c++
+    double a = 2.0;
+    double b;
+    b = a/0.0;
+    b = a * b;
+    ```
+    will throw an error at `b = a * b;`
+But this is dangerous and may break other stuff, in particular vector instructions.
 
 ### Compatibility
 Try to be C++03 compatible.  Many high performance computing clusters use very old compilers and may not be C++11 compatible.  Don't use lambda functions, be careful with templates, don't use auto pointers.
