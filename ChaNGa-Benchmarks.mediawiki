@@ -1,7 +1,6 @@
 Below is a table of tests and benchmarks that have been performed with ChaNGa on a variety of architectures.
 
-Tests are available in subdirectories of the ChaNGa distribution.  Input and parameter files for the benchmarks can be obtained from our [ftp://ftp-hpcc.astro.washington.edu/pub/hpcc/bench/ ftp site.]
-
+Tests are available in subdirectories of the ChaNGa distribution.  Input and parameter files for the benchmarks can be obtained from our [https://drive.google.com/open?id=0B826B9MKlmILTy0xRnlkZHl6dFk google drive site.]
 
 == Benchmark descriptions ==
 
