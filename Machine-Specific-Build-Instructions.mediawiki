@@ -129,7 +129,7 @@ For full loading run changa with 243 threads per node
 
 == Knights Landing cluster (Stampede 2 at TACC) ==
 
-The interconnect on the Stampede 2 KNL cluster uses the Intel OmniPath architecture which does work well with the verbs API.  Use an MPI build instead:
+The interconnect on the Stampede 2 KNL cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
 *:<code>./build CHaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2 -axMIC-AVX512</code>
 The final two flags compiles code for both the Haswell login node (needed for the compile tools) and the KNL.  When configuring ChaNGa, enable AVX2 (<code>--enable-avx</code>) to take advantage of the KNL floating point units.
 
