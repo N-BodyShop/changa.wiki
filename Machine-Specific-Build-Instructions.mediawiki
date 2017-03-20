@@ -133,11 +133,11 @@ The interconnect on the Stampede 2 KNL cluster uses the Intel OmniPath architect
 *:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2 -axMIC-AVX512</code>
 The final two flags compiles code for both the Haswell login node (needed for the compile tools) and the KNL.  When configuring ChaNGa, enable AVX2 (<code>--enable-avx</code>) to take advantage of the KNL floating point units.
 
-Since this is an MPI build, ChaNGa can be executed from within a batch script.  The Omnipath network requires more CPU for communication, so multiple processes/node is helpful.  Four processes/node can be specified in the sbatch command with "-N 4".  E.g. for a job running on 8 nodes, use <code>sbatch -n 32 -N 4 xxx.qsub</code>.  Then in the script, ChaNGa is executed with:
+Since this is an MPI build, ChaNGa can be executed from within a batch script.  The Omnipath network requires more CPU for communication, so multiple processes/node is helpful.  Four processes/node can be specified in the sbatch command with a "-N nnn" argument where "nnn" is the total tasks divided by four.  E.g. for a job running on 8 nodes, use <code>sbatch -n 32 -N 8 xxx.qsub</code>.  Then in the script, ChaNGa is executed with:
 
 *:<code>ibrun ./ChaNGa ++ppn 16 xxx.param</code>
 
-Thread layout on the KNL chip may be important for performance.  To divide the chip into four equal quadrants (this is not quite how the hardware is laid out) add the following options:
+Thread layout on the KNL chip may be important for performance.  To divide the chip into four equal quadrants (this is close to, but not quite how the hardware is laid out) add the following options:
 *:<code>+setcpuaffinity +commap 0,17,34,51 +pemap4 1-16,18-33,35-50,52-67</code>
 
 Hyperthreading may also help.  To use two hyperthreads per core, the command would be:
