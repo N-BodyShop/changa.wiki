@@ -528,6 +528,8 @@ PUPable XXXSmoothParams;
 
 See the [SmoothParams class](http://hpcc.astro.washington.edu/doxygen/changa/html/classSmoothParams.html) for reference.
 
+To use the class, construct an instance of the class, and pass a reference to the instance as the first argument to either `treeProxy.startSmooth()` (to smooth over the nSmooth nearest neighbors) or `treeProxy.startReSmooth()` (to perform a smooth over all particles within a distance specified by a particle's `fBall` attribute.  `treeProxy.startSmooth()` sets the particle's `fBall` attribute based on the distance to the nSmooth'th neighbor.
+
 ### Loop over all particle data
 
 The particle data is contained in the `TreePiece` objects in the `myParticles`
