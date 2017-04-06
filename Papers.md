@@ -12,4 +12,6 @@ Please reference these when using ChaNGa for scientific work.
 * [Ruan, Quinn and Babul, 2013](http://adsabs.harvard.edu/abs/2013MNRAS.432.3508R)
 * [Governato et al 2015](http://adsabs.harvard.edu/abs/2015MNRAS.448..792G)
 * [Fry et al 2015](http://adsabs.harvard.edu/abs/2015MNRAS.452.1468F)
+* [Herpich et al 2015](http://adsabs.harvard.edu/abs/2015MNRAS.448L..99H)
+* [Tremmel et al 2015](http://adsabs.harvard.edu/abs/2015MNRAS.451.1868T)
 * [Kwak et al 2017](http://adsabs.harvard.edu/abs/2017arXiv170310285K)
