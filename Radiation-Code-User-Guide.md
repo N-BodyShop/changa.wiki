@@ -15,7 +15,7 @@ Implementation of Rory Wood's GASOLINE2 radiation code in ChaNGa by McMaster Uni
 * radiation - Most recent stable build
 * radiation_nightly - cronjob that uploads the most current version of the code every night at 11PM eastern
 
-Wiki still a work in progress.
+Current status: Both local and remote walking for optically thin approximation
 
 Compile Time Flags
 ============
@@ -27,7 +27,7 @@ Parameters
 ============
 * bDoRadiation - Turns radiation on
 * dThetaRad - radiation opening angle
-* bOpticallyThin - Enable optically thin assumption (currently no effect as only opt. thin version works)
+* bOpticallyThin - Enable optically thin approximation (currently no effect as only opt. thin version works)
 * dLuminosity - Sets base star luminosity
 * dRadSoft - Sets radiation softening length (Currently has no effect. May be removed)
 * dRadPeriodicity - Enables periodicity for radiation (will immediately crash code till we have solution to olbers paradox)
