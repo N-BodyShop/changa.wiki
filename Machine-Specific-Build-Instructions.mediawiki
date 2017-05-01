@@ -102,11 +102,17 @@ Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell my
 
 === GPU cluster: verbs-linux-x86_64 cuda ===
 
-'''GPU support is still experimental.'''  Also, on many machines the CUDA device can only be accessed by one process on a node.  Hence charm needs to be built with the SMP option so that all cores can use the GPU.
+'''GPU support is still experimental.'''  Also, on many machines the CUDA device can only be accessed by one process on a node.  Hence charm needs to be built with the SMP option so that all cores can use the GPU, and only one charm process is running per node (mpiprocs=1 in the PBS -lselect option, and +p N ++ppn M options such that N/M equals the number of GPU nodes used.)
 
 To build for CUDA on NAS Pleiades:
 
-* ... to be continued ...
+* Load the CUDA development environment with <code>module load cuda</code>
+* If you haven't already load a modern C compiler with <code>module load gcc</code>.  (Intel should also work: <code>module load comp-intel</code>
+* Set the CUDATOOLKIT_HOME environment variable to point at the development environment.  Use <code>which nvcc</code> to find the directory, then, e.g., set the environment variable with <code>setenv CUDATOOLKIT_HOME /nasa/cuda/7.5</code>.
+* In the charm source directory, build charm with <code>build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>.
+* In the changa source directory, configure ChaNGa with <code>./configure --with-cuda=$CUDATOOLKIT_HOME</code>.
+* Compile ChaNGa with "make".
+* On pleiades, the final link step needs to be done on a GPU Node.  Use "qsub -I -q gpu_k40" to get an interactive session.  Be sure to load needed modules once the GPU Node session starts.
 
 To build for CUDA on Maverick or Stampede:
 
@@ -115,7 +121,6 @@ To build for CUDA on Maverick or Stampede:
 * Build charm with <code>build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
-On some systems (e.g. NASA Plieades) the cuda libraries are only installed on the GPU nodes.  In this case the final linking needs to be done in an interactive session on the GPU node.
 
 === Xeon Phi cluster: mpi-linux-x86_64-mic-smp ===
 
