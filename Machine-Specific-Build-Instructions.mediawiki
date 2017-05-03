@@ -154,6 +154,16 @@ Hyperthreading may also help.  To use two hyperthreads per core (note that this 
 
 Yes, this is painful.  It is hoped that future versions of Charm++ will make hyperthreading syntax easier.
 
+Update from Jim Phillips, NAMD developer: It's a bad idea to split tiles across SMP nodes, so the pemaps should start on even PEs.  Furthermore, the comm threads can be anywhere on the chip since they are going to the network anyway.  His preferred map is therefore:
+
+*:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 64-67 +pemap 0-63+68 xxx.param</code>
+
+Furthermore, recalling that the Intel Openfabric network needs a lot of CPU, the following gives more communication processors:
+
+*:<code>ibrun ./ChaNGa ++ppn 20 +setcpuaffinity +commap 60-65 +pemap 0-59+68 xxx.param</code>
+
+In this case there will be 6 mpi tasks per physical KNL node.
+
 == IBM Bluegene/L (frost at NCAR) ==
 
 Use <code>build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
