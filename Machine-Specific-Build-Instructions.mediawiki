@@ -139,7 +139,7 @@ For full loading run changa with 243 threads per node
 
 The interconnect on the Stampede 2 KNL cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
 *:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2 -axMIC-AVX512</code>
-The final two flags compiles code for both the Haswell login node (needed for the compile tools) and the KNL.  When configuring ChaNGa, enable AVX2 (<code>--enable-avx</code>) to take advantage of the KNL floating point units.
+The final two flags compiles code for both the Haswell login node (needed for the compile tools) and the KNL.  When configuring ChaNGa, enable AVX2 (<code>--enable-avx</code>) to take advantage of the KNL floating point units.  Also add <code>-xCORE-AVX2 -axMIC-AVX512</code> to the C/C++ compiler flags in the Makefile.
 
 Since this is an MPI build, ChaNGa can be executed from within a batch script.  The Omnipath network requires more CPU for communication, so multiple processes/node is helpful.  Four processes/node can be specified in the sbatch command with a "-N nnn" argument where "nnn" is the total tasks divided by four.  E.g. for a job running on 8 nodes, use <code>sbatch -n 32 -N 8 xxx.qsub</code>.  Then in the script, ChaNGa is executed with:
 
@@ -148,7 +148,7 @@ Since this is an MPI build, ChaNGa can be executed from within a batch script.  
 Thread layout on the KNL chip may be important for performance.  To divide the chip into four equal quadrants (this is close to, but not quite how the hardware is laid out) add the following options:
 *:<code>+setcpuaffinity +commap 0,17,34,51 +pemap4 1-16,18-33,35-50,52-67</code>
 
-Hyperthreading may also help.  To use two hyperthreads per core, the command would be:
+Hyperthreading may also help.  To use two hyperthreads per core (note that this will have 128 threads total on a node), the command would be:
 
 *:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 0,17,34,51 +pemap 1-16+68,18-33+68,35-50+68,52-67+68 xxx.param</code>
 
