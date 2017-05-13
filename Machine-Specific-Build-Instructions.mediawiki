@@ -6,7 +6,7 @@ In this configuration, Charm uses the UDP protocol for communicating over the ne
 
 Most recent machines are 64 bit.  In this case, build charm with
 <pre>
-build ChaNGa netlrts-linux-x86_64 --with-production
+./build ChaNGa netlrts-linux-x86_64 --with-production
 </pre>
 Then configure and make ChaNGa.  For 32 bit machines, omit the 'x86_64' in the charm build command.
 
@@ -14,11 +14,11 @@ Then configure and make ChaNGa.  For 32 bit machines, omit the 'x86_64' in the c
 
 For a single multicore machine, ChaNGa can be built to utilize all the cores.  In this case build charm with
 <pre>
-build ChaNGa multicore-linux64
+./build ChaNGa multicore-linux64
 </pre>
 or
 <pre>
-build ChaNGa multicore-linux32
+./build ChaNGa multicore-linux32
 </pre>
 depending on whether you are running 64 bit or 32 bit linux.  Then configure and make ChaNGa.
 
@@ -33,7 +33,7 @@ Charm runs natively on the Gemini interconnect used by the XE6/XK7 series. With 
 * Switch to the GNU programming environment: <code>module swap PrgEnv-cray PrgEnv-gnu</code>
 * Load the cray resiliency communication agent (RCA) library with <code>module load rca</code>
 * Load the hugepage module with <code>module load craype-hugepages2M</code>
-* Build charm with <code>build ChaNGa gni-crayxe hugepages smp -j4 --with-production</code>
+* Build charm with <code>./build ChaNGa gni-crayxe hugepages smp -j4 --with-production</code>
 * Configure and make ChaNGa
 
 When running, set the following environment variables in the job script, (assuming BASH) 
@@ -53,7 +53,7 @@ In addition to the above:
 
 * Load the CUDA development environment with <code>module load cudatoolkit</code>
 * Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$CRAY_CUDATOOLKIT_DIR</code>
-* Build charm with <code>build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
+* Build charm with <code>./build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
 The charm build can fail with
 <pre>
 CrayNid.c: In function 'getXTNodeID': CrayNid.c:32:2: error: #error "Cannot get network topology information on a Cray build. 
@@ -73,7 +73,7 @@ On an infiniband cluster there are two options for building ChaNGa.  The higher 
 === mpi-linux-x86_64 ===
 
 Charm should be built with
-<code>build ChaNGa mpi-linux-x86_64 --with-production</code>
+<code>./build ChaNGa mpi-linux-x86_64 --with-production</code>
 
 Then in the changa directory type
 
@@ -85,7 +85,7 @@ wrapper around MPI startup commands.  Instead of using charmrun, ChaNGa can be s
 === verbs-linux-x86_64 ===
 
 Charm has a native infiniband driver that is more efficient than using MPI.  To use it first build charm with
-*:<code>build ChaNGa verbs-linux-x86_64 --with-production</code>
+*:<code>./build ChaNGa verbs-linux-x86_64 --with-production</code>
 Then in the changa directory type
 *:<code>./configure; make</code>
 to create the <code>charmrun</code> and <code>ChaNGa</code> executables.
@@ -110,7 +110,7 @@ To build for CUDA on NAS Pleiades:
 * Load the CUDA development environment with <code>module load cuda</code>
 * If you haven't already load a modern C compiler with <code>module load gcc</code>.  (Intel should also work: <code>module load comp-intel</code>
 * Set the CUDATOOLKIT_HOME environment variable to point at the development environment.  Use <code>which nvcc</code> to find the directory, then, e.g., set the environment variable with <code>setenv CUDATOOLKIT_HOME /nasa/cuda/7.5</code>.
-* In the charm source directory, build charm with <code>build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>.
+* In the charm source directory, build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>.
 * In the changa source directory, configure ChaNGa with <code>./configure --with-cuda=$CUDATOOLKIT_HOME</code>.
 * Compile ChaNGa with "make".
 * On pleiades, the final link step needs to be done on a GPU Node.  Use "qsub -I -q gpu_k40" to get an interactive session.  Be sure to load needed modules once the GPU Node session starts.
@@ -119,7 +119,7 @@ To build for CUDA on Maverick or Stampede:
 
 * Load the CUDA development environment with <code>module load cuda</code>
 * Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$TACC_CUDA_DIR</code>
-* Build charm with <code>build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
+* Build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
 
@@ -167,7 +167,7 @@ In this case there will be 6 mpi tasks per physical KNL node.
 
 == IBM Bluegene/L (frost at NCAR) ==
 
-Use <code>build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
+Use <code>./build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>./build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
 
 This architecture does not come with an XDR library which ChaNGa uses for machine  independent output.  For this machine a compiled version of the XDR library is provided on our distribution site.  Download the file xdr.tgz from the distribution site and unpack it in the ChaNGa directory.  The configure script for ChaNGa will then detect it and link to it appropriately.
 
@@ -223,7 +223,7 @@ The Cray OS (catamount) does not have the xdr library available.  Download it fr
 
 This uses the default pathScale compiler which may give better performance.  However building charm is a little tricky.
 
-* Use <code>build charm++ mpi-crayxt3</code> to build charm.
+* Use <code>./build charm++ mpi-crayxt3</code> to build charm.
 * Change to the <code>tmp</code> directory and edit <code>conv-mach.sh</code> and change the <code>CMK_SEQ_CC</code> and <code>CMK_SEQ_LD</code> definitions to <code>gcc</code>.
 * Type <code>make charm++</code> to rebuild with these changes.
 * Build <code>ChaNGa</code> with the standard <code>configure</code> and <code>make</code> commands.
@@ -238,7 +238,7 @@ If you do not make the changes above, you will get a mysterious <code>alloca()</
 For some reason, at this date (July 2009) the PGI compiler produces code that is an order of magnitude slower (!!!) than code from the GCC compiler.  The procedure is therefore as follows.
 
 * Switch to the GNU programming environment: <code>module swap PrgEnv-pgi PrgEnv-gnu</code>
-* Build charm with <code>build ChaNGa mpi-crayxt -O3</code>.
+* Build charm with <code>./build ChaNGa mpi-crayxt -O3</code>.
 * configure and make ChaNGa
 
 == GPGPU Cluster (forge at NCSA) ==
