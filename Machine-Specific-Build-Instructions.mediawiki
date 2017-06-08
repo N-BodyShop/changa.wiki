@@ -110,7 +110,7 @@ To build for CUDA on NAS Pleiades:
 * Load the CUDA development environment with <code>module load cuda</code>
 * If you haven't already, load a modern C compiler with <code>module load gcc</code>.  (Intel should also work, '''but gcc also needs to be loaded for its libraries''': <code>module load gcc; module load comp-intel</code>)
 * Set the CUDATOOLKIT_HOME environment variable to point at the development environment.  Use <code>which nvcc</code> to find the directory, then, e.g., set the environment variable with <code>setenv CUDATOOLKIT_HOME /nasa/cuda/7.5</code>.
-* In the charm source directory, build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>.  '''Note that built with in this configuration, charm++ can only be used to compile ChaNGa on nodes with the full CUDA development environment.'''
+* In the charm source directory, build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>.  '''Note that built with this configuration, charm++ can only be used to compile ChaNGa on nodes with the full CUDA development environment.'''
 * In the changa source directory, configure ChaNGa with <code>./configure --with-cuda=$CUDATOOLKIT_HOME</code>.
 * Compile ChaNGa with "make".
 * On Pleiades, the final link step (i.e. the last command done by "make" in the changa source directory) needs to be done on a GPU Node.  Use "qsub -I -q gpu_k40" to get an interactive session.  Be sure to load the needed modules (e.g., <code>module load cuda</code>, etc.) once the GPU Node session starts.
