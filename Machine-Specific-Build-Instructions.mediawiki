@@ -164,7 +164,7 @@ Furthermore, recalling that the Intel Openfabric network needs a lot of CPU, the
 
 *:<code>ibrun ./ChaNGa ++ppn 20 +setcpuaffinity +commap 60-65 +pemap 0-59+68 xxx.param</code>
 
-In this case there will be 6 mpi tasks per physical KNL node.
+In this case there will be 6 mpi tasks per physical KNL node, e.g. the sbatch command will be something like <code>sbatch -n 30 -N 5 xxx.job</code>, where "30" is the total number of tasks, and 5 is the number of nodes, each of which is running 6 tasks.
 
 == IBM Bluegene/L (frost at NCAR) ==
 
