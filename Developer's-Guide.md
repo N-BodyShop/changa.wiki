@@ -401,6 +401,8 @@ Let's follow the example of reading in the sound speed.
 
 ### SPH quantity time derivatives.
 Here are a few notes on implementing time derivatives for SPH quantites.
+This assumes you are calculating a quantity which requires a loop over neighbor particles
+and assumes it can be done at the same time as the momentum equation loop.
 Let's say we have a quantity `x` and we have a functional form for its time
 derivative `xDot`.  Here I assume the time derivative can get calculated
 alongside the SPH pressure terms (i.e. the momentum equation)
