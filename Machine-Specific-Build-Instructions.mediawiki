@@ -211,6 +211,9 @@ Updated 06/26/17
 When building on mox, make sure to request an interactive session on a compute node, e.g.:
  srun -t 0 -N 1 -p vsm --pty /bin/bash
 
+Then load the gnu compiler with intel mpi
+ module load gcc_4.8.5-impi_2017
+
 Build charm with mpi linux, without SMP (tested for speed protoplanetary disks).  Mox nodes have 28 cores, so you can use a lot. 
  ./build ChaNGa mpi-linux-x86_64 -j20
 
