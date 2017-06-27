@@ -174,7 +174,62 @@ This architecture does not come with an XDR library which ChaNGa uses for machin
 
 Previous problems with linking in the XDR library have been fixed.
 
+== UW clusters ==
 
+=== hyak ===
+
+=== hyak GPU ===
+
+updated 04/14/17
+
+There are some GPU enabled nodes on hyak.  Currently the vsm group has 1 GPU node.  
+
+Steps:
+
+Download charm++ from github: 
+ git clone https://charm.cs.illinois.edu/gerrit/charm
+As of writing, this works with the current development version of charm++ (the default charm branch).  Request a GPU node by submitting an interactive job to the GPU queue, eg:
+ qsub -IV -q gpu -l walltime=2:00:00
+Load CUDA, find the cuda toolkit directory, and choose the directory corresponding to the cuda version loaded.
+ module load cuda_7
+ ls -d /sw/cuda*
+ export CUDATOOLKIT_HOME=/sw/cudatoolkit-7.0.28
+This will point charm to the right directory. cd into the charm++ directory and build it:
+ ./build ChaNGa mpi-linux-x86_64 cuda -j12
+(-j12 assumes you are on a 12 core hyak node). cd into the ChaNGa directory, configure ChaNGa to use cuda and build it:
+ ./configure --with-cuda=$CUDATOOLKIT_HOME
+ make -j 12
+
+Quick test results for the testcollapse simulation show a factor of 6x speedup:
+ Walltime with cuda: 0m48.023s
+ Walltime without cuda: 4m55.079s
+
+=== mox (hyak 2) ===
+
+Updated 06/26/17
+
+When building on mox, make sure to request an interactive session on a compute node, e.g.:
+ srun -t 0 -N 1 -p vsm --pty /bin/bash
+
+Build charm with mpi linux, without SMP (tested for speed protoplanetary disks).  Mox nodes have 28 cores, so you can use a lot. 
+ ./build ChaNGa mpi-linux-x86_64 -j20
+
+ChaNGa can be built with defaults.
+
+When submitting jobs with sbatch, you should not need to specify the number of tasks, just the number of nodes. 
+ ChaNGa should be run with mpirun.  For a job on 7 nodes for 1 day, your submission script can look like:
+
+```bash
+#!/bin/bash -l
+#SBATCH -N 7
+#SBATCH -J jobname
+#SBATCH -t 24:00:00
+#SBATCH -p vsm
+#SBATCH --mem=500G
+#SBATCH --mail-type=ALL --mail-user=username@uw.edu
+cd path/to/run
+mpirun ChaNGa paramfile.param &> stdoutfile
+```
 
 = Retired Machines =
 
@@ -251,29 +306,3 @@ When building charm++, it needs to know where the CUDA compiler lives.  This can
  ./build ChaNGa net-linux-x86_64 cuda -O2
 
 Once ChaNGa is configured, the Makefile needs to be edited to point CUDA_DIR and NVIDIA_CUDA_SDK at the above directories, but also to uncomment the <code>CUDA = ...</code> line.  Also CUDA does not handle hexadecapole multipole moments, so the <code>HEXADECAPOLE = </code> line needs to be commented out.
-
-== hyak GPU ==
-
-updated 04/14/17
-
-There are some GPU enabled nodes on hyak.  Currently the vsm group has 1 GPU node.  
-
-Steps:
-
-Download charm++ from github: 
- git clone https://charm.cs.illinois.edu/gerrit/charm
-As of writing, this works with the current development version of charm++ (the default charm branch).  Request a GPU node by submitting an interactive job to the GPU queue, eg:
- qsub -IV -q gpu -l walltime=2:00:00
-Load CUDA, find the cuda toolkit directory, and choose the directory corresponding to the cuda version loaded.
- module load cuda_7
- ls -d /sw/cuda*
- export CUDATOOLKIT_HOME=/sw/cudatoolkit-7.0.28
-This will point charm to the right directory. cd into the charm++ directory and build it:
- ./build ChaNGa mpi-linux-x86_64 cuda -j12
-(-j12 assumes you are on a 12 core hyak node). cd into the ChaNGa directory, configure ChaNGa to use cuda and build it:
- ./configure --with-cuda=$CUDATOOLKIT_HOME
- make -j 12
-
-Quick test results for the testcollapse simulation show a factor of 6x speedup:
- Walltime with cuda: 0m48.023s
- Walltime without cuda: 4m55.079s
