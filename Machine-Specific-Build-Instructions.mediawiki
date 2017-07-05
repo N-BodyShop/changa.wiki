@@ -133,7 +133,7 @@ To build for CUDA on NAS Pleiades:
 * In the changa source directory, configure ChaNGa with <code>./configure --with-cuda=$CUDATOOLKIT_HOME</code>.
 * Compile ChaNGa with "make".
 
-Running ChaNGa with this build is the same as a CPU only verbs build see [[Machine Specific Build Instructions#Parallel start without MPI|instructions there]] for an example.
+Running ChaNGa with this build is the same as a CPU only verbs build see [[Machine Specific Build Instructions#parallel-start-without-mpi|instructions there]] for an example.
 
 To build for CUDA on Maverick or Stampede:
 
