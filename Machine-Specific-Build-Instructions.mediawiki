@@ -101,6 +101,24 @@ shift; shift; exec ibrun $*
 </pre>
 Then call charmrun with (e.g.): <code>charmrun +p 36 ++mpiexec ++remote-shell mympiexec ChaNGa -wall 60 +balancer OrbLB Disk_Collapse_1e6.param</code>
 
+==== Parallel start without MPI ====
+
+If the MPI runtime is not available, or you don't wish to use it, <code>charmrun</code> needs a nodelist file to inform it which nodes are available to run on.  An example is:
+<pre>
+group main ++shell /usr/bin/ssh
+host maia0
+host maia1
+</pre>
+Call this file <code>nodelist</code> and have it in the directory from which you run ChaNGa.  The node names can be found from the queueing system.  For example, in the PBS system, one can use the short script:
+<pre>
+#!/bin/bash
+echo 'group main ++shell /usr/bin/ssh' > nodelist
+for i in `cat $PBS_NODEFILE` ; do
+   echo host $i >> nodelist
+done
+</pre>
+to create <code>nodelist</code>.  ChaNGa can then be started with <code>charmrun +p 2 ChaNGa simulation.param</code>
+
 === GPU cluster: verbs-linux-x86_64 cuda ===
 
 '''GPU support is still experimental.'''  Also, on many machines the CUDA device can only be accessed by one process on a node.  Hence charm needs to be built with the SMP option so that all cores can use the GPU, and only one charm process is running per node (mpiprocs=1 in the PBS -lselect option, and +p N ++ppn M options such that N/M equals the number of GPU nodes used.)
