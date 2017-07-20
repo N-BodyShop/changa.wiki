@@ -1,0 +1,31 @@
+# Protocol for New ChaNGa Release
+
+The following for ChaNGa/Charm developers.  It outlines the testing to be done for a new ChaNGa release.  Historically ChaNGa releases have followed Charm releases, so both software distributions are being tested in this process.
+
+## Charm builds
+
+The latest release (or release candidate) version of Charm should be downloaded/pulled.
+
+The `build` command should be executed by `./build ChaNGa COMM-SYSTEM --with-production`, where `COMM-SYSTEM` refers to the communication layer and system being used, e.g. `mpi-linux-x86_64`.  Tests should also be repeated with the `smp` option added to the `build` command.
+
+## ChaNGa builds
+
+The target release or release candidate verion of ChaNGa should be downloaded/pulled.
+
+`configure` should be run 1) with no arguments 2) with `--enable-bigkeys` 3) with `--enable-cooling=cosmo`, with all the tests below repeated in each configuration.
+
+## ChaNGa tests
+
+1. Successful compilation with no errors
+
+2. Basic timestepping/energy conservation: in the `teststep` subdirectory, the Makefile has a `testenergy` target which will run this test, but the command may need to be edited depending on the system.
+
+3. Checkpoint/restart test: also in the `teststep` subdirectory, there is a second target `testrestart` if restarts from a checkpoint can run.
+
+4. Cosmology test: in testcosmo is a small cosmological simulation.  Note that two auxiliary programs `skid` and `so` are needed to verify the results, as well as the IDL (or GDL) package.
+
+5. Gas collapse test: in testcollapse is collapse of a gas halo.  Note that an auxiliary program `tipsy` is need to verify the results.
+
+## Benchmarks
+
+Directions to run, and previous results of 5 gravity benchmarks are given on the [benchmark page](https://github.com/N-BodyShop/changa/wiki/ChaNGa-Benchmarks).
