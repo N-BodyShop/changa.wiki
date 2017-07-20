@@ -22,9 +22,9 @@ The target release or release candidate verion of ChaNGa should be downloaded/pu
 
 3. Checkpoint/restart test: also in the `teststep` subdirectory, there is a second target `testrestart` if restarts from a checkpoint can run.
 
-4. Cosmology test: in testcosmo is a small cosmological simulation.  Note that two auxiliary programs `skid` and `so` are needed to verify the results, as well as the IDL (or GDL) package.
+4. Cosmology test: in testcosmo is a small cosmological simulation.  Note that two auxiliary programs `skid` and `so` are needed to verify the results, as well as the IDL (or GDL) package.  Skid can be download from [the N-bodyShop github](https://github.com/N-BodyShop/skid), SO can also be downloaded from [the N-BodyShop github](https://github.com/N-BodyShop/so)
 
-5. Gas collapse test: in testcollapse is collapse of a gas halo.  Note that an auxiliary program `tipsy` is need to verify the results.
+5. Gas collapse test: in testcollapse is collapse of a gas halo.  Note that an auxiliary program `tipsy` is need to verify the results.  Tipsy can be downloaded from [the N-BodyShop github](https://github.com/N-BodyShop/tipsy)
 
 ## Benchmarks
 
