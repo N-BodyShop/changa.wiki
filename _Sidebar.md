@@ -19,6 +19,8 @@
 
 [[File Formats]]
 
+[[Grackle Cooling]]
+
 [[Issues]]
 
 [[Papers]]
