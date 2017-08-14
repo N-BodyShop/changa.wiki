@@ -53,9 +53,9 @@ Run with charm++ version 6.8.0.
 |gcc 6.2
 --enable-sse2
 |verbs-linux-x86_64 smp
-|  
-|  
-|  
+| +
+| +
+| + 
 | 20:11.3s
 160:1.75s
 | 160:46.5s
