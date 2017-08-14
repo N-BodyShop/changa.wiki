@@ -4,13 +4,69 @@ Tests are available in subdirectories of the ChaNGa distribution.  Input and par
 
 == Benchmark descriptions ==
 
-The nature of the benchmark input files are as follows.  ''lambs'' is a 3 million particle representation of the final state of a cosmological simulation of a volume 70 Mpc in size.  ''Lambb'' is an 80 million particle representation of that same volume.  These simulations were originally used in [http://adsabs.harvard.edu/abs/2003MNRAS.346..565R Reed et al, 2003] to calculate the mass function of dark matter halos in a dark energy dominated universe down to the scale of dwarf galaxies.  ''dwf1'' is a 5 million particle ''zoom-in'' simulation.  It is cosmological, but the particle sampling focuses on a single halo of roughly 1e11 solar masses.  This is a dark matter only version of the DWF1 model studied in [http://adsabs.harvard.edu/abs/2007MNRAS.374.1479G Governato et al, 2007] (see table 3) that demonstrates how disk galaxies can form in a cosmological context. ''dwf1.6144'' is a 50 million particle representation of that same halo.  The ''dwf1.ms'' benchmark uses the same particle set as ''dwf1'', but benchmarks the multistepping capabilities: 64 substeps are taken in the time reported.
+The nature of the benchmark input files are as follows.
+
+''lambs'' ([https://drive.google.com/open?id=0B826B9MKlmILci03bFk0Y2ZDaXM lambs.param]) is a 3 million particle representation of the final state of a cosmological simulation of a volume 70 Mpc in size.
+
+''Lambb'' ([https://drive.google.com/open?id=0B826B9MKlmILZDhSdkoyN091dFk lambb.param]) is an 80 million particle representation of that same volume.  These simulations were originally used in [http://adsabs.harvard.edu/abs/2003MNRAS.346..565R Reed et al, 2003] to calculate the mass function of dark matter halos in a dark energy dominated universe down to the scale of dwarf galaxies.
+
+''dwf1'' ([https://drive.google.com/open?id=0B826B9MKlmILaFdmS2x4bkxFWlk dwf1.2048.param]) is a 5 million particle ''zoom-in'' simulation.  It is cosmological, but the particle sampling focuses on a single halo of roughly 1e11 solar masses.  This is a dark matter only version of the DWF1 model studied in [http://adsabs.harvard.edu/abs/2007MNRAS.374.1479G Governato et al, 2007] (see table 3) that demonstrates how disk galaxies can form in a cosmological context.
+
+''dwf1.6144'' ([https://drive.google.com/open?id=0B826B9MKlmILZl82WW1uVzhwZEE dwf1.6144.param]) is a 50 million particle representation of that same halo.
+
+The ''dwf1.ms'' ([https://drive.google.com/open?id=0B826B9MKlmILeFVTTVVXX0I0UTg dwf1.2048.ms.param]) benchmark uses the same particle set as ''dwf1'', but benchmarks the multistepping capabilities: 64 substeps are taken in the time reported.
 
 == Benchmark methodology ==
 
-The benchmarks are run with load balancing using roughly 1000 particles/treepiece.  The ''OrbLB'' load balancer was used for the single stepping runs, and ''MultistepLB'' was used for the ''dwf.ms'' run.  Times reported are an average over all steps except the first step of the total wall clock taken per step.
+The benchmarks are run with load balancing using roughly 1000 particles/treepiece.  The ''OrbLB'' load balancer was used for the single stepping runs, and ''MultistepLB'' was used for the ''dwf.ms'' run.  Times reported are the median over all steps of the total wall clock taken per step.
 
 == Results ==
+
+=== Version 3.3 ===
+
+Run with charm++ version 6.8.0.
+
+{|border=1
+|-
+!|Machine
+!|Date
+!|Compiler
+!|Charm build
+!colspan="3" | tests
+!colspan="5" | benchmarks (ncores:time)
+|-
+|
+|
+|
+|
+| step
+|cosmo
+|collapse
+|lambs
+|lambb
+|dwf1
+|dwf1.6144
+|dwf1.ms
+|-
+|Pleiades (Ivybridge)
+|8/2017
+|gcc 6.2
+--enable-sse2
+|verbs-linux-x86_64 smp
+|  
+|  
+|  
+| 20:11.3s
+160:1.75s
+| 160:46.5s
+1280:6.44s
+| 20: 17.3s
+160: 2.60s
+| 160:
+1280:
+| 20: 219s
+160:
+|}
 
 === Version 3.2 ===
 
