@@ -66,6 +66,8 @@ This can be fixed by setting the following environment variable before running t
 
 If you run with more than one process per node, set the "CRAY_CUDA_MPS" environment variable to "1" to enable the CUDA multi-process service which allows more than one process to talk to the GPU.
 
+As of v3.3, the GPU build of ChaNGa can run in SMP mode (one process, multiple threads).  To build for this mode, replace the charm build command above with <code>./build ChaNGa gni-crayxe cuda hugepages smp -j4 --with-production</code> before compiling ChaNGa.
+
 == Infiniband Linux cluster (lonestar, stampede at TACC; gordon at SDSC; Pleiades at NAS) ==
 
 On an infiniband cluster there are two options for building ChaNGa.  The higher performance option is to use the verbs-linux-x86_64 build (see below), but depending on the details of the cluster environment, there can be difficulties in getting this running on many nodes using the <code>charmrun</code> command.  If this is the case, a more reliable, but (usually) lower performance option is to use the mpi-linux-x86_64 build, and then ChaNGa can be run like any other MPI program.
