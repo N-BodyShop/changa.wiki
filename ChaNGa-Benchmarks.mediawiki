@@ -8,11 +8,12 @@ The nature of the benchmark input files are as follows.
 
 ''lambs'' ([https://drive.google.com/open?id=0B826B9MKlmILci03bFk0Y2ZDaXM lambs.param]) is a 3 million particle representation of the final state of a cosmological simulation of a volume 70 Mpc in size.
 
-''Lambb'' ([https://drive.google.com/open?id=0B826B9MKlmILZDhSdkoyN091dFk lambb.param]) is an 80 million particle representation of that same volume.  These simulations were originally used in [http://adsabs.harvard.edu/abs/2003MNRAS.346..565R Reed et al, 2003] to calculate the mass function of dark matter halos in a dark energy dominated universe down to the scale of dwarf galaxies.
+''Lambb'' ([https://drive.google.com/open?id=0B826B9MKlmILZDhSdkoyN091dFk lambb.param] and [https://drive.google.com/open?id=0B826B9MKlmILeHlGanJRN0V0MGs lambb.00500]) is an 80 million particle representation of that same volume.  These simulations were originally used in [http://adsabs.harvard.edu/abs/2003MNRAS.346..565R Reed et al, 2003] to calculate the mass function of dark matter halos in a dark energy dominated universe down to the scale of dwarf galaxies.
 
-''dwf1'' ([https://drive.google.com/open?id=0B826B9MKlmILaFdmS2x4bkxFWlk dwf1.2048.param]) is a 5 million particle ''zoom-in'' simulation.  It is cosmological, but the particle sampling focuses on a single halo of roughly 1e11 solar masses.  This is a dark matter only version of the DWF1 model studied in [http://adsabs.harvard.edu/abs/2007MNRAS.374.1479G Governato et al, 2007] (see table 3) that demonstrates how disk galaxies can form in a cosmological context.
+''dwf1'' ([https://drive.google.com/open?id=0B826B9MKlmILaFdmS2x4bkxFWlk dwf1.2048.param] and [https://drive.google.com/open?id=0B826B9MKlmILcldHZ1NUYlZSYnM dwf1.2048.00384]) is a 5 million particle ''zoom-in'' simulation.  It is cosmological, but the particle sampling focuses on a single halo of roughly 1e11 solar masses.  This is a dark matter only version of the DWF1 model studied in [http://adsabs.harvard.edu/abs/2007MNRAS.374.1479G Governato et al, 2007] (see table 3) that demonstrates how disk galaxies can form in a cosmological context.
 
-''dwf1.6144'' ([https://drive.google.com/open?id=0B826B9MKlmILZl82WW1uVzhwZEE dwf1.6144.param]) is a 50 million particle representation of that same halo.
+''dwf1.6144'' ([https://drive.google.com/open?id=0B826B9MKlmILZl82WW1uVzhwZEE dwf1.6144.param]
+and [https://drive.google.com/open?id=0B826B9MKlmILZmlWaUdRQW5XOVU dwf1.6144.01472]) is a 50 million particle representation of that same halo.
 
 The ''dwf1.ms'' ([https://drive.google.com/open?id=0B826B9MKlmILeFVTTVVXX0I0UTg dwf1.2048.ms.param]) benchmark uses the same particle set as ''dwf1'', but benchmarks the multistepping capabilities: 64 substeps are taken in the time reported.
 
@@ -66,6 +67,39 @@ Run with charm++ version 6.8.0.
 1280:4.43s
 | 20: 219s
 160:55.8s
+|-
+|Bluewaters
+|9/2017
+|gcc 4.9.3
+--enable-sse2
+|gni-crayxe hugepages smp
+| +
+| +
+| + 
+| 32:16.3s
+256:2.4s
+| 256:72s
+2048:10.0s
+| 32:24.s
+256:3.5s
+| 256:38.s
+2048:5.9s
+| 32:320.s
+256:82s
+|-
+|Comet
+|9/2017
+|gcc 4.9.3
+--enable-sse2
+|mpi-linux-x86_64 smp
+| +
+| +
+| + 
+|
+|
+|
+|
+|
 |}
 
 === Version 3.2 ===
