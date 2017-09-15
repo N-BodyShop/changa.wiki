@@ -44,6 +44,17 @@ export HUGETLB_MORECORE=no            # this line may give problems on small cor
 </pre>
 
 Note that on Cray architectures, one usually uses <code>aprun</code>, not <code>charmrun</code> to start parallel programs.
+A typical aprun command would look like:
+<pre>
+aprun -n 8 -N 1 -d 32 ./ChaNGa -p 4096 +ppn 31 +setcpuaffinity +pemap 1-31 +commap 0 dwf1.2048.param
+</pre>
+where <code>-n 8</code> starts 8 processes, <code>-N 1</code> puts 1 process
+on each physical node, <code>-d 32</code> reserves 32 threads per process,
+<code>-p 4096</code> divides the simulation into 4096 domains,
+<code>+ppn 31</code> request 31 worker threads per process and
+<code>+setcpuaffinity +pemap 1-31 +commap 0</code> explicitly maps the threads
+to CPU cores with the worker threads going on cores 1 to 31, and the
+communication thread going on core 0.
 
 === gni-crayxe-cuda ===
 
