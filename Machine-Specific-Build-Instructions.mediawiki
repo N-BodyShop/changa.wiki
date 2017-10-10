@@ -73,7 +73,7 @@ Swap current module xt-mpt with xt-mpt/5.0.0 or higher and xt-asyncpe with xt-as
 
 This can be fixed by setting the following environment variable before running the build command:
 <pre>export PE_PKGCONFIG_LIBS=cray-pmi:cray-ugni:$PE_PKGCONFIG_LIBS</pre>
-* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
+* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>, then <code>make</code>.
 
 If you run with more than one process per node, set the "CRAY_CUDA_MPS" environment variable to "1" to enable the CUDA multi-process service which allows more than one process to talk to the GPU.
 
