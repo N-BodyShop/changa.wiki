@@ -82,6 +82,7 @@ For readability, all lines should be less than the 80-character limit.  This is 
 Give your variables names which let us understand what they are wherever possible!  Simple short names like `x` or `y` are fine when referring to actual `x` or `y` positions.  Otherwise, don't shy away from long names.
 
 ### Example of well formatted code (note the curly braces locations)
+We prefer to use a slightly nonstandard formatting that we have inherited from PKDGRAV/GASOLINE: the close brace of a control block remains indented.  This is referred to as Ratliff formatting.
 ```c++
 double calcz(double x, double y, double someVeryLongVariableName, 
            double anotherLongName) {
@@ -92,13 +93,14 @@ double calcz(double x, double y, double someVeryLongVariableName,
         if (z > i) {
             z = (i * someVeryLongVariableName + anotherLongName)\
                 * (someVeryLongVariableName - anotherLongName);
-        }
+            }
         z *= 2;
-    } else {
+        }
+    else {
         z = x + y;
-    }
+        }
     return z;
-}
+    }
 ```
 ## Commenting
 Rules of thumb:
