@@ -48,3 +48,11 @@ Memory use can be an issue in large simulations.  One of the current big uses of
 == Deadlocks ==
 
 Deadlocks are hard to track down.  One common deadlock is that a process gets held up in a lock within malloc() or free().  This will happen if you link with "-memory os" instead of using charm++ default memory allocator and the os malloc is not thread safe.
+
+== CUDA Specific Issues ==
+
+The CUDA implementation is still experimental.
+<code>
+Fatal CUDA Error all CUDA-capable devices are busy or unavailable at cuda-hybrid-api.cu:571.
+</code>
+This means 1) there are no GPUs on the host, or 2) more than one process is trying to access the GPU.  For scenario 2, you might have more than one ChaNGa process on the host competing for the GPU.  Either run in SMP mode with only one process per GPU host, or use the CUDA Multi Process Service (CUDA_MPS) to handle this situation.  For Cray machines, setting the environment variable <code>CRAY_CUDA_MPS=1</code> enables this.  However, many compute clusters do not support this.
