@@ -210,6 +210,8 @@ Previous problems with linking in the XDR library have been fixed.
 
 === hyak ===
 
+<b>The original hyak nodes (ITK) have out-of-date compilers which are unable to compile recent versions of Charm++ and ChaNGa.</b>  If you must use the old hyak nodes, use charm version 6.8.0 or eariler, and ChaNGa version 3.3 or earlier.  However, it is recommend that you move to the new MOX nodes (see below.)
+
 === hyak GPU ===
 
 updated 04/14/17
