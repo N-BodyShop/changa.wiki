@@ -29,17 +29,22 @@ group main
 </pre>
 In order for this to work, you need to be able to ssh into those nodes without a password.  If your cluster is not set up to enable this by default, set up passwordless login using public keys.  If you can interactive access to the compute nodes (e.g. with <code>qsub -I</code>) then a quick way to test this within the interactive session is to execute the command <code>ssh node1 $PWD/ChaNGa</code>.  If ChaNGa starts and gives a help message, then things are set up correctly.  Otherwise the error message can help you diagnose the problem.  Potential problems include: host keys not installed, user public keys not installed, and shared libraries not accessible.
 
-== Runtime Asserts ==
+== Runtime Asserts and Aborts ==
 
-There are many sanity checks within the code using the assert() call.  Here are some common ones with explainations of what has gone wrong.
+There are many sanity checks within the code using the assert() call.  Here are some common ones with explanations of what has gone wrong.
 
-   <code>Assertion "bInBox" failed in file TreePiece.cpp line 622</code>
+   Assertion "bInBox" failed in file TreePiece.cpp line 622
 
 This happens when running with periodic boundary conditions and a particle is '''WAY''' outside the fiducial box.  This is an indication of bad initial conditions or "superluminal" velocities.
 
-   <code>Assertion "numIterations < 1000" failed in file Sorter.cpp line 806.</code>
+   Assertion "numIterations < 1000" failed in file Sorter.cpp line 806.
 
 Here domain decomposition has failed to divide the particles evenly among the domains to within a reasonable tolerance.  This could be due to a pathological particle distribution, such as having all particles on top of each other.  One solution is to loosen the tolerance by increasing the "ddTolerance" constant in ParallelGravity.h and recompile.
+
+    ------------- Processor 0 Exiting: Called CmiAbort ------------
+    Reason: [CkIO] llapi_file_get_stripe error
+
+This is a recent (2019) error on Pleiades with a newer implementation of the Lustre file system.  The "stripe" refers to how a file is split across many disks for high I/O performance.  The work around (until the Charm interface to Lustre catches up with the newer Lustre API) is to explicitly set the striping on the directory in which the snapshots are being written.  An example command is <code>lfs setstripe -S 1048576 -c 4 .</code>  The final "." refers to the current directory, so this command should be run in the directory in which the snapshots are written.
 
 == Out of Memory ==
 
