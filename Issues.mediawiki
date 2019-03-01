@@ -44,7 +44,7 @@ Here domain decomposition has failed to divide the particles evenly among the do
     ------------- Processor 0 Exiting: Called CmiAbort ------------
     Reason: [CkIO] llapi_file_get_stripe error
 
-This is a recent (2019) error on Pleiades with a newer implementation of the Lustre file system.  The "stripe" refers to how a file is split across many disks for high I/O performance.  The work around (until the Charm interface to Lustre catches up with the newer Lustre API) is to explicitly set the striping on the directory in which the snapshots are being written.  An example command is <code>lfs setstripe -S 1048576 -c 4 .</code>  The final "." refers to the current directory, so this command should be run in the directory in which the snapshots are written.
+This is a recent (2019) error on Pleiades with a newer implementation of the Lustre file system.  The "stripe" refers to how a file is split across many disks for high I/O performance.  The work around (until the Charm interface to Lustre catches up with the newer Lustre API) is to explicitly set the striping on the directory in which the snapshots are being written.  An example command is <code>lfs setstripe -S 1048576 -c 4 .</code>  The final "." refers to the current directory, so this command should be run in the directory in which the snapshots are written.  <b>Update: March 1, 2019:</b> this problem is now appearing on Blue Waters and Stampede2.  The same work around is applicable on these systems.  Meanwhile, the charm development team is working on a true fix.
 
 == Out of Memory ==
 
