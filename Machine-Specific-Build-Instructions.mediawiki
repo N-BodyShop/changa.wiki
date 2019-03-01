@@ -24,7 +24,7 @@ depending on whether you are running 64 bit or 32 bit linux.  Then configure and
 
 == Apple Mac ==
 
-The Mac OS is subtly different than linux.  First be sure you have the development tools installed with <code>xcode-select --install</code>.  The charm system can then be built with:
+The Mac OS is subtly different than linux.  First be sure you have the development tools installed with <code>xcode-select --install</code>. Two additional packages need to be installed with homebrew via the command <code>brew install autoconf automake</code>. The charm system can then be built with:
 <pre>
 ./build ChaNGa netlrts-darwin-x86_64 smp --with-production -j4
 </pre>
