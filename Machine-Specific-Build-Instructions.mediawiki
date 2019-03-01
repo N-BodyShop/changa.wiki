@@ -22,6 +22,14 @@ or
 </pre>
 depending on whether you are running 64 bit or 32 bit linux.  Then configure and make ChaNGa.
 
+== Apple Mac ==
+
+The Mac OS is subtly different than linux.  First be sure you have the development tools installed with <code>xcode-select --install</code>.  The charm system can then be built with:
+<pre>
+./build ChaNGa netlrts-darwin-x86_64 smp --with-production -j4
+</pre>
+For older versions of charm (before March, 2019), you may have to add <code>-stdlib=libc++</code> at the end of the above command.  Then you can <code>cd</code> into the <code>ChaNGa</code> source directory and then "configure" and "make".  For older versions of ChaNGa (before November, 2018), "sinks.cpp" will have an undeclared identifier "MAXPATHLEN".  Either upgrade ChaNGa, or change "MAXPATHLEN" to "PATH_MAX" in sinks.cpp.
+
 == Cray XE6/XK6 (Blue Waters at NCSA, fish at ARSC) ==
 
 The Cray XC series is very similar since it uses the same GNI interface to the network.  For XC series, replace <code>gni-crayxe</code> with <code>gni-crayxc</code> below.
