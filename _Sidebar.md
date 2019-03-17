@@ -31,6 +31,8 @@
 
 [[Coding Guidelines]]
 
+[[Documentation Guidelines]]
+
 [[ChaNGa Benchmarks]]
 
 [[Performance Analysis]]
