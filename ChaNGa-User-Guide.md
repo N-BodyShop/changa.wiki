@@ -116,7 +116,7 @@ Download Charm with:
 It is best to make sure you compile the most up-to-date stable release.
 So before you compile, from within the charm directory do:
 
-    git checkout charm-6.7.1
+    git checkout charm-6.8.2
 
 However, if you are looking for the latest/greatest performance enhancements, or you are using the development version of ChaNGa,  you may need to use the development branch.  In this case do:
 
