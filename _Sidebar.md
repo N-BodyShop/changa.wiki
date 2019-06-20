@@ -19,6 +19,8 @@
 
 [[File Formats]]
 
+[[Creating Initial Conditions]]
+
 [[Grackle Cooling]]
 
 [[Issues]]
