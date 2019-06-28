@@ -83,7 +83,8 @@ This should display the clustering of galaxies on a 300 Mpc scale.
 
 === Restarts ===
 
-A simulation can be restarted from a checkpoint using the syntax:
+It is frequently the case that a simulation will take much more wall clock time than a batch queuing system will
+allow.  In this case, <code>ChaNGa</code> can write checkpoints at regular step intervals (<code>iCheckInterval</code>, and the simulation can be restarted in a subsequent batch submission from one of these checkpoints.  A simulation can be restarted from a checkpoint using the syntax:
 
 <code>charmrun +p4 ./ChaNGa +restart cube300.chk0</code>
 
