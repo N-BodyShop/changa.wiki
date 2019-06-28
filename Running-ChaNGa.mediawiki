@@ -87,7 +87,12 @@ A simulation can be restarted from a checkpoint using the syntax:
 
 <code>charmrun +p4 ./ChaNGa +restart cube300.chk0</code>
 
+where <code>cube300.chk0</code> is an example restart directory.  As <code>ChaNGa</code> runs, it produces restart directories with suffixes alternating between <code>.chk0</code> and <code>.chk1</code>.
 All parameters will be restored from the checkpoint directory.  Only a small subset of the run parameters can be changed in a restart, and only by specifying the changes via command line arguments.  These include the base timestep (-dt), the number of timesteps (-n), the wall clock time limit (-wall), the particles/bucket (-b), the output interval (-oi), and the checkpoint interval (-oc).
+
+====Restarting from output files====
+
+If a restart is needed that involves a substantial change in the run (e.g. changing the version of the code), this can be accomplished by restarting from an output file.  In this case the parameter file should be edited such that the parameter <code>achInFile</code> is now the output file from which you wish to restart, and the parameter <code>iStartStep</code> is set to the step number of that file.
 
 === Visualization ===
 
