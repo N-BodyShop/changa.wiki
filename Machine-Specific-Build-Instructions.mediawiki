@@ -10,6 +10,23 @@ Most recent machines are 64 bit.  In this case, build charm with
 </pre>
 Then configure and make ChaNGa.  For 32 bit machines, omit the 'x86_64' in the charm build command.
 
+== SMP (Symmetric Multi-Processing) ==
+
+Almost all modern clusters are built from "nodes", each with many compute cores.  Within a node, the cores can directly access each other's memory, while communication between nodes is done via a message passing protocol (e.g., MPI).
+On these architectures Charm++ and ChaNGa can be compiled in such a way to take advantage of the shared memory within a node to reduce the amount of communication.  This is done at the time charm is built by adding <code>smp</code> to the build command line, e.g.,
+<pre>
+ ./build ChaNGa netlrts-linux-x86_64 smp --with-production
+</pre>
+Then "configure" and "make" ChaNGa the same as a non-SMP build.
+
+Running an SMP build presents a lot of options that will impact performance.  On a given physical node, one can run one or more ChaNGa processes, where each process has one thread for communication and many worker threads.  Furthermore, each thread can be tied to a particular core, which can impact performance based on the core and memory layout of the node.  For example, a node may have two CPU chips in two separate sockets on the motherboard, in which case, better performance may be gotten by having two ChaNGa processes, each running its communication and worker threads on one of the CPU chips.  To be even more specific, consider a two socket Intel Ivy Bridge node with 12 cores on each chip, the command line to run on 4 such nodes would be:
+<pre>
+charmrun +p 88 ChaNGa ++ppn 11 +setcpuaffinity +commap 0,12 +pemap 1-11,13-24 sample.param
+</pre>
+In this case, 8 processes would be created (88/11), with 2 processes on each node.  The first processes on each node will have its communication thread on core "0", and 11 worker threads on cores 1 through 11 (all on the first chip), while the second processes will have its communication thread on core "12", and 11 worker threads on cores 13 through 23 (all on the second chip).
+
+Some architectures can have multiple virtual cores per physical core, referred to as hyperthreading.  ChaNGa generally does not benefit from hyperthreading.
+
 == Multicore Linux ==
 
 For a single multicore machine, ChaNGa can be built to utilize all the cores.  In this case build charm with
