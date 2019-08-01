@@ -223,6 +223,20 @@ Furthermore, recalling that the Intel Openfabric network needs a lot of CPU, the
 
 In this case there will be 6 mpi tasks per physical KNL node, e.g. the sbatch command will be something like <code>sbatch -n 30 -N 5 xxx.job</code>, where "30" is the total number of tasks, and 5 is the number of nodes, each of which is running 6 tasks.
 
+== Skylake cluster (Stampede 2 at TACC) ==
+
+Stampede2 also includes a Skylake partition.  Much of the description for the KNL partition holds here since the interconnect is the same, but details of the processors are quite different.  Build the MPI target of charm with:
+
+*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2</code>
+
+The <code>-xCORE-AVX2</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.
+
+The Skylake nodes have two sockets on each node, so having 2 SMP processes per node helps with performance.  A typical  run command would be:
+
+*:<code>ibrun ./ChaNGa ++ppn 23 +setcpuaffinity +commap 0,24 +pemap 1-23,25-47 xxx.param</code>
+
+In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatch command will be something like <code>sbatch -n 10 -N 5 xxx.job</code>, where "10" is the total number of tasks, and 5 is the number of nodes, each of which is running 2 tasks.
+
 == IBM Bluegene/L (frost at NCAR) ==
 
 Use <code>./build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>./build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
