@@ -25,6 +25,12 @@ charmrun +p 88 ChaNGa ++ppn 11 +setcpuaffinity +commap 0,12 +pemap 1-11,13-24 sa
 </pre>
 In this case, 8 processes would be created (88/11), with 2 processes on each node.  The first processes on each node will have its communication thread on core "0", and 11 worker threads on cores 1 through 11 (all on the first chip), while the second processes will have its communication thread on core "12", and 11 worker threads on cores 13 through 23 (all on the second chip).
 
+When using <code>mpiexec</code> or <code>mpirun</code>, the command line layout is slightly different.  The above example would be:
+<pre>
+mpiexec -np 8 ChaNGa ++ppn 11 +setcpuaffinity +commap 0,12 +pemap 1-11,13-24 sample.param
+</pre>
+Again, 8 processes (or MPI ranks, or "virtual nodes") are created, two on each of 4 hardware nodes, with 11 worker threads per process.
+
 Some architectures can have multiple virtual cores per physical core, referred to as hyperthreading.  ChaNGa generally does not benefit from hyperthreading.
 
 == Multicore Linux ==
