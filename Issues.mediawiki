@@ -1,5 +1,7 @@
 Issues with using [[ChaNGa]] and how to address them are listed here.
 
+If you have issues not addressed here, please report them as an [https://github.com/N-BodyShop/changa/issues issue on the changa github page.]
+
 == Compiler Problems ==
 
 There is an issue with GCC 6.[12].X and Charm++, evidently an over-optimization that results in a crash immediatly after reading in the particles.  To work around this, either use an earlier compiler version, or add <code>-fno-lifetime-dse</code> to the charm build command.  See https://charm.cs.illinois.edu/redmine/issues/1045 for more details.
