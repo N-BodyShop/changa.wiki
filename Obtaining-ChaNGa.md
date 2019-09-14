@@ -1,4 +1,4 @@
-First you need to install [Charm++](http://charm.cs.uiuc.edu/software). Version 6.8.0 or later is required for the version 3.3 release of ChaNGa.  The latest development version of Charm is needed for the latest development version of ChaNGa.
+First you need to install [Charm++](http://charm.cs.uiuc.edu/software). Version 6.9.0 or later is required for the version 3.4 release of ChaNGa.  The latest development version of Charm is needed for the latest development version of ChaNGa.
 
 ChaNGa itself can be downloaded from the [software server](http://hpcc.astro.washington.edu/distribution/changa).  As well as the released version, nightly updates to the most recent development version are available. The most recent version of ChaNGa itself can be obtained from the ''git'' archive.  If you install the development version, you will also need to install the development version of Charm.
 
