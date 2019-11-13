@@ -211,7 +211,7 @@ Since this is an MPI build, ChaNGa can be executed from within a batch script.  
 *:<code>ibrun ./ChaNGa ++ppn 16 xxx.param</code>
 
 Thread layout on the KNL chip may be important for performance.  To divide the chip into four equal quadrants (this is close to, but not quite how the hardware is laid out) add the following options:
-*:<code>+setcpuaffinity +commap 0,17,34,51 +pemap4 1-16,18-33,35-50,52-67</code>
+*:<code>+setcpuaffinity +commap 0,17,34,51 +pemap 1-16,18-33,35-50,52-67</code>
 
 Hyperthreading may also help.  To use two hyperthreads per core (note that this will have 128 threads total on a node), the command would be:
 
