@@ -152,34 +152,20 @@ Then the macro DUSTYGAS will be defined.  Any code such as this will be included
 2. In configure.ac add this:
 ```bash
 # DUSTYGAS
-AC_ARG_ENABLE([dustygas],
-    [AS_HELP_STRING([--enable-dustygas], [Enable dusty gas (yes, no)])],
-    [dustygas=$enableval], [dustygas=no])
-if test "$dustygas" = "yes" ; then
-    echo "DTADJUST selected"
-    FLAG_DUSTYGAS="-DDUSTYGAS"
-else
-    FLAG_DUSTYGAS=""
-fi
-
-AC_SUBST([FLAG_DUSTYGAS])
+ARG_ENABLE([dustygas], [Enable dusty gas]), [FLAG_DUSTYGAS], [-DDUSTYGAS], [no])
 ```
-    
+The arguments to `ARG_ENABLE` are: the name of the option, a description, the Makefile variable, the variable's value if it's enabled, and the default state.
 Make sure to place this in the right section (where all the other such
 definitions are placed).
 
 3. Run autoconf to generate the new configure script by calling autoconf with no arguments.
 > autoconf
 
-4. At the beginning of Makefile.in (after the comment # Flags that can be...)
-add the following line:
+4. In the section of Makefile.in indicated by `Helper Variables`, edit the `defines` assigment to include `@FLAG_DUSTYGAS@`:
 ```bash
-FLAG_DUSTYGAS = @FLAG_DUSTYGAS@
+defines := $(strip ... @FLAG_DUSTYGAS@ ...)
 ```
-And at the end of the line `DEFINE_FLAGS = ...` append `$(FLAG_DUSTYGAS)`:
-```bash
-DEFINE_FLAGS = $(FLAG_PRINT) ... $(FLAG_DUSTYGAS)
-```
+
 These will add the DUSTYGAS flag to the automatically generated Makefile
 
 5. Good to go!  Now re-configure/compile ChaNGa:
