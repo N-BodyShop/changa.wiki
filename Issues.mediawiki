@@ -39,9 +39,15 @@ There are many sanity checks within the code using the assert() call.  Here are 
 
 This happens when running with periodic boundary conditions and a particle is '''WAY''' outside the fiducial box.  This is an indication of bad initial conditions or "superluminal" velocities.
 
-   Assertion "numIterations < 1000" failed in file Sorter.cpp line 806.
+    ------------- Processor 0 Exiting: Called CmiAbort ------------
+    Reason: SFC Domain decomposition has not converged
 
-Here domain decomposition has failed to divide the particles evenly among the domains to within a reasonable tolerance.  This could be due to a pathological particle distribution, such as having all particles on top of each other.  One solution is to loosen the tolerance by increasing the "ddTolerance" constant in ParallelGravity.h and recompile.
+Here domain decomposition has failed to divide the particles evenly among the domains to within a reasonable tolerance.  This could be due to a pathological particle distribution, such as having all particles on top of each other.  One solution is to loosen the tolerance by increasing the "ddTolerance" constant in ParallelGravity.h and recompile.  If the above message is also accompanied with many messages like:
+
+    Truncated tree with 17 particle bucket
+    Truncated tree with 26 particle bucket
+
+then larger sorting keys may be needed.  Try running configure with "--enable-bigkeys", and recompiling.
 
     ------------- Processor 0 Exiting: Called CmiAbort ------------
     Reason: [CkIO] llapi_file_get_stripe error
