@@ -33,6 +33,13 @@ In order for this to work, you need to be able to ssh into those nodes without a
 
 == Runtime Asserts and Aborts ==
 
+Some messages are extraneous.  One example is:
+
+   Warning> Randomization of virtual memory (ASLR) is turned on in the kernel, thread migration may not work!
+ Run 'echo 0 > /proc/sys/kernel/randomize_va_space' as root to disable it, or try running with '+isomalloc_sync'.
+
+You <b>do not</b> need to add +isomalloc_sync to your command line; ChaNGa handles thread migration in another way.
+
 There are many sanity checks within the code using the assert() call.  Here are some common ones with explanations of what has gone wrong.
 
    Assertion "bInBox" failed in file TreePiece.cpp line 622
