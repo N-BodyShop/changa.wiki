@@ -245,11 +245,13 @@ Stampede2 also includes a Skylake partition.  Much of the description for the KN
 
 The <code>-xCORE-AVX2</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.
 
-The Skylake nodes have two sockets on each node, so having 2 SMP processes per node helps with performance.  A typical  run command would be:
+The Skylake nodes have two sockets on each node, so having 2 SMP processes per node helps with performance.  Be aware that the mapping betweens cores and sockets is different than most other machines: all the even numbered cores are on one socket and all the odd numbered cores are on the other.  For good performance all the threads of an SMP process should be on a single core, so a typical  run command would be:
 
-*:<code>ibrun ./ChaNGa ++ppn 23 +setcpuaffinity +commap 0,24 +pemap 1-23,25-47 xxx.param</code>
+*:<code>ibrun ./ChaNGa ++ppn 23 +setcpuaffinity +commap 0,1 +pemap 2-46:2,3-47:2 xxx.param</code>
 
-In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatch command will be something like <code>sbatch -n 10 -N 5 xxx.job</code>, where "10" is the total number of tasks, and 5 is the number of nodes, each of which is running 2 tasks.
+In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatch command will be something like <code>sbatch -n 10 -N 5 xxx.job</code>, where "10" is the total number of tasks, and 5 is the number of nodes, each of which is running 2 tasks.  Within a given node, the first task will use core 0 to communicate, and cores 2, 4, 6, ..., 46 as workers, while the second task will use core 1 to communicate, and cores 3, 5, 7, ..., 47 as workers.  If your simulation has a lot of communication, you might get better performance with more commication threads, which means more tasks.  To run 4 mpi tasks per physical Skylake node, the sbatch command will be something like: <code>sbatch -n 20 -N 5 xxx.job</code>, so there are now 20 total tasks on 5 nodes, and each node will run 4 tasks.  To get an efficient thread layout, the run command would be:
+
+*: <code>ibrun ./ChaNGa ++ppn 11 +setcpuaffinity +commap 0,24,1,25 +pemap 2-22:2,26-46:2,3-23:2,27-47:2 xxx.param</code>
 
 == IBM Bluegene/L (frost at NCAR) ==
 
