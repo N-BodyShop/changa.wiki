@@ -213,3 +213,9 @@ Creating an equilibrium galaxy sometimes involves adiabatically growing one comp
 * <code>dGrowDeltaM</code> : the total growth in mass per particle.  The command line option is <code>-gmdm</code>.
 * <code>dGrowStartT</code> : simulation time at which to start growing the particle mass.  The command line option is <code>-gmst</code>.
 * <code>dGrowEndT</code> : simulation time at which to stop growing the particle mass.  The command line option is <code>-gmet</code>.
+
+== Gasoline Compatibility Options ==
+
+Some options are there so that Gasoline parameter files can be used without (or with very little) modification.
+
+*<code>dExtraStore</code> : This was a performance option in Gasoline.  Here it just specifies how much extra space each TreePiece has to store newly created particles (e.g. stars).  There is usually no need to change it from its default value of 0.01.
