@@ -613,6 +613,10 @@ particles only have dust attributes added if I have dust physics turned on.
     ```
     will throw an error at `b = a * b;`
 But this is dangerous and may break other stuff, in particular vector instructions.
+* To print out quantities stored in a particle's `extraData` struct, you just need to cast it as the appropriate pointer type.  For example, a gas particle uses `extraSPHData` for that struct, so to print all of the additional gas properties, you simply use the gdb command
+```
+p (extraSphData)(p->extraData)
+```
 
 ### Compatibility
 Try to be C++03 compatible.  Many high performance computing clusters use very old compilers and may not be C++11 compatible.  Don't use lambda functions, be careful with templates, don't use auto pointers.
