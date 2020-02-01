@@ -120,7 +120,15 @@ The mvapich2_ib MPI implementation seems to be the most performant.  To use this
 
 === NASA Pleiades ===
 
-The mpi-sgi/mpt MPI implementation works well on this machine.  To use this, load the <code>mpi-sgi/mpt</code> module, then follow the directions for mpi-linux-x86_64 below.
+The mpi-sgi/mpt MPI implementation works well on this machine.  To use this, load the <code>mpi-sgi/mpt</code> module, then follow the directions for mpi-linux-x86_64 below.  For jobs on larger node counts, the <code>smp</code> can be used (see <a href="https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#smp-symmetric-multi-processing">above</a>).  For SMP with MPI, care must be taken with the PBS options.  For example, to run ChaNGa on 24 "Ivy" nodes where each node has two Intel Ivybridge sockets with 10 cores each, one uses the PBS line
+<pre>
+#PBS -lselect=24:ncpus=20:mpiprocs=2:model=ivy
+</pre>
+The <code>mpiprocs</code> option is saying to run only two MPI processes per node.  The corresponding command to start ChaNGa is:
+<pre>
+mpiexec $PWD/ChaNGa ++ppn 9 +setcpuaffinity +commap 0,10 +pemap 1-9,11-19 XXX.param
+</pre>
+which puts one MPI process with 9 worker threads and 1 communication thread on each socket.
 
 === mpi-linux-x86_64 ===
 
