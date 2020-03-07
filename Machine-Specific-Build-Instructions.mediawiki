@@ -203,6 +203,13 @@ To build for CUDA on Maverick or Stampede:
 * Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
 * Compile ChaNGa with "make"
 
+To build for CUDA on SDSC comet:
+
+* Load the CUDA development environment with <code>module load cuda</code>
+* Build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
+* Configure ChaNGa with <code>./configure --with-cuda</code>
+* Compile ChaNGa with "make"
+
 === Xeon Phi cluster: mpi-linux-x86_64-mic-smp ===
 
 Intel MPI library is required to compile for MIC<br>
