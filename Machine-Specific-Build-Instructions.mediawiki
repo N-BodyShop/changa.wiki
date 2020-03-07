@@ -183,6 +183,8 @@ to create <code>nodelist</code>.  ChaNGa can then be started with <code>charmrun
 
 '''GPU support is still experimental.'''  Also, on many machines the CUDA device can only be accessed by one process on a node.  Hence charm needs to be built with the SMP option so that all cores can use the GPU, and only one charm process is running per node (mpiprocs=1 in the PBS -lselect option, and +p N ++ppn M options such that N/M equals the number of GPU nodes used.)
 
+For any of the machines below that have GPUs more advanced than Kepler, special compile flags need to be passed to the NVidia compiler that depend on the machine architecture.  We don't have an automatic way of detecting the GPU architecture (particularly when you are compiling on a different host), so an appropriate <code>cuda-level</code> needs to be added to the ChaNGa configure command.  For Pascal GPUs, add <code>--with-cuda-level=60</code> to the configure line.
+
 To build for CUDA on NAS Pleiades:
 
 * As of June 2017, the build steps need to be done on one of the GPU nodes. Use "qsub -I -q gpu_k40" to get an interactive session.
