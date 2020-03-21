@@ -3,7 +3,7 @@ The dependence of grackle cooling on a couple of libraries (grackle and HDF) mak
 # Obtain the libraries
 
 ## Grackle
-The ChaNGa grackle cooling module was developed with grackle v2.1.  There are likely API changes in the grackle library before or after this version.
+The ChaNGa grackle cooling module was updated to grackle v3.1.1.  There are likely API changes in the grackle library before or after this version.
 See the [Grackle documentation](http://grackle.readthedocs.io) for details.
 
 ## HDF5
@@ -27,3 +27,15 @@ HDF5 and grackle may build shared libraries, in which case the runtime linker al
 `LD_LIBRARY_PATH=$HOME/lib:$HOME/local/lib ./ChaNGa`
 
 to link in the HDF5 and grackle libraries.  Be aware that setting this up in a batch submission script can require some care.
+
+## Options
+
+The grackle cooling module adds a few time options to ChaNGa that get passed to the grackle library. See the [Grackle parameter documentation](https://grackle.readthedocs.io/en/grackle-3.1/Parameters.html) for more details.  They include:
+* `grackle_data_file` (command line `-grackle_data_file`): file name of the HDF5 data file containing the cooling data.  The default value is: `CloudyData_UVB=HM2012.h5`.  The file path should be accessible from the directory in which ChaNGa is being run.
+* `grackle_verbose` (command line: `+grackle_verbose`: boolean to make the grackle code verbose.  Default is 0 (off).
+* `use_grackle` (command line `+use_grackle`): Turn on the grackle machinery.  Default is 1 (on).
+* `with_radiative_cooling` (command line `+with_radiative_cooling`): See the grackle documentation.  Default is 1 (on).
+* `primordial_chemistry` (command line `-primordial_chemistry`): See the grackle documentation.  Default is 0.
+* `metal_cooling` (command line `+metal_cooling`): See the grackle documentation.  Default is 1.
+* `UVbackground` (command line `+UVbackground`): See the grackle documentation.  Default is 1.
+
