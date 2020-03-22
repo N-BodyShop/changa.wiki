@@ -30,7 +30,7 @@ to link in the HDF5 and grackle libraries.  Be aware that setting this up in a b
 
 ## Options
 
-The grackle cooling module adds a few time options to ChaNGa that get passed to the grackle library. See the [Grackle parameter documentation](https://grackle.readthedocs.io/en/grackle-3.1/Parameters.html) for more details.  They include:
+The grackle cooling module adds a few run-time options to ChaNGa that get passed to the grackle library. See the [Grackle parameter documentation](https://grackle.readthedocs.io/en/grackle-3.1/Parameters.html) for more details.  They include:
 * `grackle_data_file` (command line `-grackle_data_file`): file name of the HDF5 data file containing the cooling data.  The default value is: `CloudyData_UVB=HM2012.h5`.  The file path should be accessible from the directory in which ChaNGa is being run.
 * `grackle_verbose` (command line: `+grackle_verbose`: boolean to make the grackle code verbose.  Default is 0 (off).
 * `use_grackle` (command line `+use_grackle`): Turn on the grackle machinery.  Default is 1 (on).
