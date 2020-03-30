@@ -4,10 +4,10 @@ ChaNGa itself can be downloaded from the [software server](http://hpcc.astro.was
 
 For the latest development version, you will need the ''changa'' module and the ''utility'' module in the ''git'' repository:
 
-<pre>git clone https://charm.cs.illinois.edu/gerrit/cosmo/changa.git
-git clone https://charm.cs.illinois.edu/gerrit/cosmo/utility.git</pre>
+<pre>git clone https://github.com/N-BodyShop/changa.git
+git clone https://github.com/N-BodyShop/utility.git</pre>
 
 **Again, if you use the latest git version of ChaNGa, use the latest development version of Charm++.**
 
-These repositories are also mirrored on the [N-BodyShop github site](https://github.com/N-BodyShop).
+There is also related software on the [N-BodyShop github site](https://github.com/N-BodyShop).
 
