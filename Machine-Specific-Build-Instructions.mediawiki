@@ -132,18 +132,13 @@ which puts one MPI process with 9 worker threads and 1 communication thread on e
 
 === Compute Canada Niagara ===
 The intel compilers and MPI distribution seems to work best, gcc and openmpi can run into issues with hanging.
-
-<code>
+<pre>
 module load intel intelmpi autotools
-</code>
-
-Charm can then be built with
-<code>
-./build ChaNGa mpi-linux-x86_64 --with-production mpicxx
-</code>
+</pre>
+Charm can then be built with<code> ./build ChaNGa mpi-linux-x86_64 --with-production mpicxx</code>
 
 A basic submission script looks like this:
-<code>
+<pre>
 #!/bin/bash
 #SBATCH --nodes=8
 #SBATCH --ntasks-per-node=40
@@ -156,7 +151,7 @@ cd $SLURM_SUBMIT_DIR
 module load intel intelmpi
 
 charmrun ++mpiexec ++remote-shell mpirun +p 320 ChaNGa +balancer MultistepLB_notopo BLAH.param
-</code>
+</pre>
 which can then be run with <code>sbatch</code>
 === mpi-linux-x86_64 ===
 
