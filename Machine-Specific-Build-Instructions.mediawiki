@@ -130,6 +130,34 @@ mpiexec $PWD/ChaNGa ++ppn 9 +setcpuaffinity +commap 0,10 +pemap 1-9,11-19 XXX.pa
 </pre>
 which puts one MPI process with 9 worker threads and 1 communication thread on each socket.
 
+=== Compute Canada Niagara ===
+The intel compilers and MPI distribution seems to work best, gcc and openmpi can run into issues with hanging.
+
+<code>
+module load intel intelmpi autotools
+</code>
+
+Charm can then be built with
+<code>
+./build ChaNGa mpi-linux-x86_64 --with-production mpicxx
+</code>
+
+A basic submission script looks like this:
+<code>
+#!/bin/bash
+#SBATCH --nodes=8
+#SBATCH --ntasks-per-node=40
+#SBATCH --time=4:00:00
+#SBATCH --job-name=mychangajob
+#SBATCH --output=%x.%j_%A.out
+ 
+cd $SLURM_SUBMIT_DIR
+
+module load intel intelmpi
+
+charmrun ++mpiexec ++remote-shell mpirun +p 320 ChaNGa +balancer MultistepLB_notopo BLAH.param
+</code>
+which can then be run with <code>sbatch</code>
 === mpi-linux-x86_64 ===
 
 Charm should be built with
