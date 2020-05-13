@@ -10,16 +10,16 @@ Parameters can be set (or overwritten) by command line switches as well.
 One of the big differences between PKDGRAV and ChaNGa is its use of the CHARM load balancing system for parallel performance. The CHARM strategy is overdecomposition, i.e. divide the work into many more pieces than you have processors and let the runtime system load balance by appropriately assigning pieces to real processors. Options that control this process are the following:
 
  
-* <code>nTreePieces</code>: the total number of pieces into which the computation should be split. A rule of thumb is that CHARM needs 8 to 16 times more pieces than processors to do reasonable load balancing, e.g. 512 pieces for a 64 processor run. However, fewer than 1000 particles per piece will result in too much bookkeeping overhead for good performance. The command line version of this is <code>-p &lt;Npieces&gt;</code>.
+* <code>nTreePieces</code>: the total number of pieces into which the computation should be split. A rule of thumb is that CHARM needs 8 to 16 times more pieces than processors to do reasonable load balancing, e.g. 512 pieces for a 64 processor run. However, fewer than 1000 particles per piece will result in too much bookkeeping overhead for good performance. The command line version of this is <code>-p <Npieces></code>.
 
-*  <code>nDomainDecompose</code>: strategy for breaking computation into pieces. The command line version of this is <code>-D &lt;nDomain&gt;</code>.  Options are
+*  <code>nDomainDecompose</code>: strategy for breaking computation into pieces. The command line version of this is <code>-D <nDomain></code>.  Options are
 ** 0: Space Filling Curve (SFC). Morton order the particles and split evenly among pieces.
 ** 1: Oct tree. Divide along cubical boundaries.
 ** 2: Orthogonal Recursive Bisection (ORB). (DEPRECATED.  It gave poor performance.)
 ** 3: Peano-Hilbert Space Filling Curve.  Otherwise similar to 0.
 ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC generates more communication but is easier to load balance. Oct might need more pieces for good load balancing.
 
-*  <code>+balancer &lt;balancer&gt;</code>: specify load balancing scheme. See the [http://charm.cs.uiuc.edu/manuals/html/charm++ CHARM manual] for all the possibilities. Reasonable choices are below, but among them <code>MultistepLB_notopo</code> is a good choice for a typical simulation.
+*  <code>+balancer <balancer></code>: specify load balancing scheme. See the [http://charm.cs.uiuc.edu/manuals/html/charm++ CHARM manual] for all the possibilities. Reasonable choices are below, but among them <code>MultistepLB_notopo</code> is a good choice for a typical simulation.
 ** <code>GreedyLB</code>: use the Greedy algorithm to assign pieces to processors. It works OK with Oct domain decomposition, but generates a lot of communication with SFC.
 ** <code>OrbLB</code>: Use an ORB tree to assign pieces to processors. It works OK with SFC (-D 0 or 3) domain decomposition.  In the case of SFC domain decomposition, the ORB is one dimensional: the curve is recursively bisected at points to equally split the work among the processors, and pieces that are adjacent on the SFC will be on the same processor.  It generally needs more pieces per processor than RefineLB to get good performance, but it should have the least communication overhead.  Testing with 3M particle simulations indicates that around 500-1000 particles/treepiece gives optimum performance.
 ** <code>RefineLB</code>: Move objects away from the most overloaded processors to reach average. It limits the number of objects migrated.  Testing with 3M particle simulations indicates that 1000-2000 particles per treepiece gives optimum performance.
@@ -35,7 +35,7 @@ ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC g
 
 * <code>bPrefetch</code>: turn on cache prefetching. The command line version of this is <code>+f</code>. ChaNGa will do a preliminary tree walk to preload the cache before doing the gravity calculation.  We suggest that this should always be set.
 
-* <code>nCacheDepth</code>: depth of tree to fetch upon a cache miss.  I.e., if a node is fetched, fetch its children (with a value of 1) or grandchildren (2) etc. 4 seems to be a good compromise.  The command line version of this is <code>-d &lt;depth&gt;</code>.
+* <code>nCacheDepth</code>: depth of tree to fetch upon a cache miss.  I.e., if a node is fetched, fetch its children (with a value of 1) or grandchildren (2) etc. 4 seems to be a good compromise.  The command line version of this is <code>-d <depth></code>.
 
 * <code>nBucket</code>: Maximum number of particles in the leaves of the tree. This is <code>-b</code> in the command line.  This is a time space trade-off. Raise this number and you will save space because the tree is smaller, but gravity calculations will be more expensive. Lower this number and gravity calculations will be faster.  If the number is too low, gravity can slow down again due to less processor pipelining.
 
@@ -104,7 +104,7 @@ The timestep this algorithm picks is <math>\eta \sqrt{\epsilon/a}</math> where &
 * <code>dSoft</code> : Set the gravitational softening of all the particles.  The command line option is <code>-e</code>.  The default is to read in the softenings from the input file.
 * <code>bPhysicalSoft</code> : For cosmology simulations, use physical rather than comoving softenings.  The command line option is <code>+PhysSoft</code>.  This only has an effect if ChaNGa is compiled with the <code>-DCHANGESOFT</code> define.
 * <code>dSoftMax</code> : Maximum comoving softening when using the <code>bPhysicalSoft</code> parameter.  The command line option is <code>eMax</code>.
-* <code>bSoftMaxMul</code> : Specify that <code>dSoftMax</code> is a multiplier rather than an absolute maximum.  The command option is <code>+SMM</code>.  If set, the maximum softening is softening times <code>dSoftMax</code>.  That is, the softening becomes comoving for <code>1 + z &gt; dSoftMax</code>.
+* <code>bSoftMaxMul</code> : Specify that <code>dSoftMax</code> is a multiplier rather than an absolute maximum.  The command option is <code>+SMM</code>.  If set, the maximum softening is softening times <code>dSoftMax</code>.  That is, the softening becomes comoving for <code>1 + z > dSoftMax</code>.
 
 == Smooth Particle Hydrodynamics options ==
  
