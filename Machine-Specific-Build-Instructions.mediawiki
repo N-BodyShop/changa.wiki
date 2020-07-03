@@ -33,6 +33,8 @@ Again, 8 processes (or MPI ranks, or "virtual nodes") are created, two on each o
 
 Some architectures can have multiple virtual cores per physical core, referred to as hyperthreading.  ChaNGa generally does not benefit from hyperthreading.
 
+See [https://charm.readthedocs.io/en/latest/charm++/manual.html#smp-options the Charm++ SMP documentation] for other ways to specify layout of processes and threads.
+
 == Multicore Linux ==
 
 For a single multicore machine, ChaNGa can be built to utilize all the cores.  In this case build charm with
