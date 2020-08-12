@@ -145,6 +145,8 @@ The time unit is determined from the above units under the assumption that G = 1
  
 * <code>dGasConst</code> : Boltzmann gas constant in system units.  If <code>dMassUnit</code> and <code>dKpcUnit</code> this is calculated from them.  Otherwise the default value is 1.0.  The command line option is <code>-gcnst</code>.
 
+* <code>dResolveJeans</code> : Apply a pressure floor to prevent the Jeans length from becoming smaller than the resolved length scales.  By default the resolution scale is set by the SPH smoothing length.  If ChaNGa is compiled with <code>-DJEANSSOFTONLY</code>, the resolution scale will be set by the gravitational softening length.  The default value is "0.0" (i.e., not used).  A value of "3.06" matches what is done in other codes (see the AGORA paper Kim et al 2016).  The command line option is <code>-resjeans</code>.
+
 === SPH Time stepping ===
  
 * <code>bSphStep</code> : enable SPH based timestep criteria.  The command line option is <code>+ss</code>.
