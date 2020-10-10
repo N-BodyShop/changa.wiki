@@ -68,5 +68,19 @@ byte stored first).
 These files can be written in either binary or ascii format (selected as an input parameter). Although some of these quantities are not relevant for every type of particle, they are written anyway, in the order gas, dm, star.  They contain the following information:
 
 `coolontime`: 
+
 `ESNRate`:
-`FeMassFrac`: the mass fraction of Fe in each particle
+
+`FeMassFrac`: the fraction of the particle mass in Fe for each particle
+
+`H2`: the fraction of the particle mass in molecular hydrogen
+
+`HeI`: the fraction of the particle mass in neutral He
+
+`HeII`: the fraction of the particle mass in singly ionized He
+
+`HI`: the fraction of the particle mass in neutral H
+
+`igasorder`: for star particles, the `iord` value of the parent gas particle
+
+`iord`: the order of the particle in the list.  Gas particles are listed first, from 1 to N_gas.  DM are listed next, from N_gas+1 to N_gas+N_DM.  Stars are listed next, from N_gas+N_DM+1 to N.  Note that gas particles can be deleted, and their iord values disappear from the list.
