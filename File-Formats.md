@@ -66,6 +66,7 @@ byte stored first).
 ## Auxiliary Files
 
 These files can be written in either binary or ascii format (selected as an input parameter). Although some of these quantities are not relevant for every type of particle, they are written anyway, in the order gas, dm, star.  They contain the following information:
-    `coolontime`: 
-    `ESNRate`:
-    `FeMassFrac`: the mass fraction of Fe in each particle
+
+`coolontime`: 
+`ESNRate`:
+`FeMassFrac`: the mass fraction of Fe in each particle
