@@ -62,3 +62,10 @@ where `mass`, `pos` and `vel` are obvious, `metals` is the stellar metalicity, `
 
 Different systems can have different binary representations of the above structures.  In order to ease portability of the tipsy files between systems, a _standard tipsy_ format was introduced based on the [XDR](https://en.wikipedia.org/wiki/External_Data_Representation) format.  This standard differs from the binary format of most Intel based processors in that it is big-endian (most significant
 byte stored first).
+
+## Auxiliary Files
+
+These files can be written in either binary or ascii format (selected as an input parameter). Although some of these quantities are not relevant for every type of particle, they are written anyway, in the order gas, dm, star.  They contain the following information:
+    `coolontime`: 
+    `ESNRate`:
+    `FeMassFrac`: the mass fraction of Fe in each particle
