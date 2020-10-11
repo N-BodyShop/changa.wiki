@@ -71,20 +71,20 @@ These files can be written in either binary or ascii format (selected as an inpu
 
 `ESNRate`: For gas, this is the rate at which the gas is heated due to nearby supernovae. For stars, this is the rate at which the star particle is producing energy from supernovae. These are in simulation units.
 
-`FeMassFrac`: the fraction of the particle mass in iron for each particle
+`FeMassFrac`: The fraction of the particle mass in iron for each particle
 
-`H2`: the fraction of the particle mass in molecular hydrogen
+`H2`: The fraction of the particle mass in molecular hydrogen
 
-`HeI`: the fraction of the particle mass in neutral He
+`HeI`: The fraction of the particle mass in neutral He
 
-`HeII`: the fraction of the particle mass in singly ionized He
+`HeII`: The fraction of the particle mass in singly ionized He
 
-`HI`: the fraction of the particle mass in neutral H
+`HI`: The fraction of the particle mass in neutral H
 
-`igasorder`: for star particles, the `iord` value of the parent gas particle
+`igasorder`: For star particles, the `iord` value of the parent gas particle
 
-`iord`: the order of the particle in the list.  Gas particles are listed first, from 1 to N_gas.  DM are listed next, from N_gas+1 to N_gas+N_DM.  Stars are listed next, from N_gas+N_DM+1 to N.  Note that gas particles can be deleted, and their iord values disappear from the list when they are deleted.
+`iord`: The order of the particle in the list.  Gas particles are listed first, from 1 to N_gas.  DM are listed next, from N_gas+1 to N_gas+N_DM.  Stars are listed next, from N_gas+N_DM+1 to N.  Note that gas particles can be deleted, and their iord values disappear from the list when they are deleted.
 
 `lw`: For gas particles, the base 10 logarithm of the Lyman-Werner flux.  For stars, the base 10 logarithm of the Lyman Werner luminosity.
 
-`OxMassFrac`: the fraction of the particle mass in oxygen
+`OxMassFrac`: The fraction of the particle mass in oxygen
