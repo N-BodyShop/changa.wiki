@@ -71,7 +71,7 @@ These files can be written in either binary or ascii format (selected as an inpu
 
 `ESNRate`:
 
-`FeMassFrac`: the fraction of the particle mass in Fe for each particle
+`FeMassFrac`: the fraction of the particle mass in iron for each particle
 
 `H2`: the fraction of the particle mass in molecular hydrogen
 
@@ -83,4 +83,8 @@ These files can be written in either binary or ascii format (selected as an inpu
 
 `igasorder`: for star particles, the `iord` value of the parent gas particle
 
-`iord`: the order of the particle in the list.  Gas particles are listed first, from 1 to N_gas.  DM are listed next, from N_gas+1 to N_gas+N_DM.  Stars are listed next, from N_gas+N_DM+1 to N.  Note that gas particles can be deleted, and their iord values disappear from the list.
+`iord`: the order of the particle in the list.  Gas particles are listed first, from 1 to N_gas.  DM are listed next, from N_gas+1 to N_gas+N_DM.  Stars are listed next, from N_gas+N_DM+1 to N.  Note that gas particles can be deleted, and their iord values disappear from the list when they are deleted.
+
+`lw`:
+
+`OxMassFrac`: the fraction of the particle mass in oxygen
