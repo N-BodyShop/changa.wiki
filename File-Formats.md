@@ -67,9 +67,9 @@ byte stored first).
 
 These files can be written in either binary or ascii format (selected as an input parameter). Although some of these quantities are not relevant for every type of particle, they are written anyway, in the order gas, dm, star.  They contain the following information:
 
-`coolontime`: 
+`coolontime`: For gas experiencing blastwave feedback, the time at which cooling is re-enabled, in simulation units.
 
-`ESNRate`:
+`ESNRate`: For gas, this is the rate at which the gas is heated due to nearby supernovae. For stars, this is the rate at which the star particle is producing energy from supernovae. These are in simulation units.
 
 `FeMassFrac`: the fraction of the particle mass in iron for each particle
 
@@ -85,6 +85,6 @@ These files can be written in either binary or ascii format (selected as an inpu
 
 `iord`: the order of the particle in the list.  Gas particles are listed first, from 1 to N_gas.  DM are listed next, from N_gas+1 to N_gas+N_DM.  Stars are listed next, from N_gas+N_DM+1 to N.  Note that gas particles can be deleted, and their iord values disappear from the list when they are deleted.
 
-`lw`:
+`lw`: For gas particles, the base 10 logarithm of the Lyman-Werner flux.  For stars, the base 10 logarithm of the Lyman Werner luminosity.
 
 `OxMassFrac`: the fraction of the particle mass in oxygen
