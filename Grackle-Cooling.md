@@ -10,7 +10,7 @@ See the [Grackle documentation](http://grackle.readthedocs.io) for details.
 See the [Grackle documentation](http://grackle.readthedocs.io) for HDF requirements, download and build instructions.
 
 # Build Grackle
-This should be a straightforward `configure` in the grackle main directory and a `make` in src/clib. See the [Grackle documentation](http://grackle.readthedocs.io).
+This should be a straightforward `configure` in the grackle main directory then in src/clib a `make machine-XXX` where XXX is the appropriate machine name (e.g. "linux-gnu" for a generic linux cluster) and then `make`. See the [Grackle documentation](http://grackle.readthedocs.io).
 
 # Build ChaNGa
 
