@@ -112,7 +112,7 @@ Rules of thumb:
 
 Comment your code!  It's always better to over-comment code than under-comment.  Commenting *is* boring, but it really doesn't take long and can save future generations hours and hours and hours of time.  Most scientific code is horribly under-commented, do not follow this trap!  You should have short comments within the code to describe what is going on and you should comment your functions, methods, and classes.
 
-ChaNGa uses [doxygen](http://www.stack.nl/~dimitri/doxygen/) to generated documentation from comments in the code.  When commenting functions/methods you should have a description of what the function does and a description of the what the function parameters/returns are.  Function comments should be placed directly above the function definition.  Doxygen comments are marked either by three backslashes: `\\\` or a double asterisk: `\**` at the beginning of the comment.  Here is an example (slightly modified from the code with a return, for illustration):
+ChaNGa uses [doxygen](http://www.stack.nl/~dimitri/doxygen/) to generated documentation from comments in the code.  When commenting functions/methods you should have a description of what the function does and a description of the what the function parameters/returns are.  Function comments should be placed directly above the function definition.  Doxygen comments are marked either by three slashes: `///` or a double asterisk: `/**` at the beginning of the comment.  Here is an example (slightly modified from the code with a return, for illustration):
 ```c++
 /**
  * @brief updateParticle is used to update particle attributes during the 
