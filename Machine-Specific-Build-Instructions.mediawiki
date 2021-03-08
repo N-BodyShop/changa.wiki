@@ -120,6 +120,36 @@ On an infiniband cluster there are two options for building ChaNGa.  The most st
 
 The mvapich2_ib MPI implementation seems to be the most performant.  To use this, load the <code>intel</code> module and the <code>mvapich2_ib</code> model, then follow the directions for mpi-linux-x86_64 below.
 
+=== PSC Bridges-2 ===
+
+Bridges 2 has 128 CPU cores per node.  ChaNGa running on this many cores generates a lot of messages and cause problems with the MPI implementations.  As of March 2021, the charm verbs build seems to be the only machine layer that works and scales well, and that with some code patches.  The prodecure at the moment is:
+* Checkout version v6.11.0-beta1 of charm
+* Apply the following patch (the signicance of which is to increase the number of available message buffers):
+<pre>
+diff --git a/src/arch/verbs/machine-ibverbs.C b/src/arch/verbs/machine-ibverbs.C
+index 26fbf8169..647e0ba22 100644
+--- a/src/arch/verbs/machine-ibverbs.C
++++ b/src/arch/verbs/machine-ibverbs.C
+@@ -722,8 +722,8 @@ static void CmiMachineInit(char** argv)
+   blockAllocRatio = 16;
+   blockThreshold = 8;
+ #endif
+-  blockAllocRatio = 128;
+-  blockThreshold = 9;
++  blockAllocRatio = 1024;
++  blockThreshold = 11;
+ 
+ #if !THREAD_MULTI_POOL
+</pre>
+* load the "mvapich2/2.3.5-gcc8.3.1" and the "python/2.7" modules.  The "mpi" module is just to get at an "mpiexec" for the sbatch submission.
+* build charm with <pre> ./buildold ChaNGa verbs-linux-x86_64 smp -j8 --with-production</pre>
+* build ChaNGa with the usual configure and make.
+* The run line in your sbatch script should look like (e.g. for running on 4 nodes):
+<nowiki>
+./charmrun.smp +p 504 ++mpiexec ./ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 XXX.param
+</nowiki>
+This runs 2 SMP processes on each node, one per socket.
+
 === NASA Pleiades ===
 
 The mpi-sgi/mpt MPI implementation works well on this machine.  To use this, load the <code>mpi-sgi/mpt</code> module, then follow the directions for mpi-linux-x86_64 below.  For jobs on larger node counts, the <code>smp</code> can be used (see <a href="https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#smp-symmetric-multi-processing">above</a>).  For SMP with MPI, care must be taken with the PBS options.  For example, to run ChaNGa on 24 "Ivy" nodes where each node has two Intel Ivybridge sockets with 10 cores each, one uses the PBS line
