@@ -112,13 +112,10 @@ If you run with more than one process per node, set the "CRAY_CUDA_MPS" environm
 
 As of v3.3, the GPU build of ChaNGa can run in SMP mode (one process, multiple threads).  To build for this mode, replace the charm build command above with <code>./build ChaNGa gni-crayxe cuda hugepages smp -j4 --with-production</code> before compiling ChaNGa.
 
-== Infiniband Linux cluster (comet at SDSC; Pleiades at NAS) ==
+== Infiniband Linux cluster (Pleiades at NAS, Expanse at SDSC, Bridges-2 at PSC) ==
 
 On an infiniband cluster there are two options for building ChaNGa.  The most straightforward option is using MPI (the mpi-linux-x86_64 build below), but occasionally the verbs-linux-x86_64 build may work better.
 
-=== SDSC comet ===
-
-The mvapich2_ib MPI implementation seems to be the most performant.  To use this, load the <code>intel</code> module and the <code>mvapich2_ib</code> model, then follow the directions for mpi-linux-x86_64 below.
 
 === PSC Bridges-2 ===
 
@@ -396,6 +393,10 @@ mpirun ChaNGa paramfile.param &> stdoutfile
 ```
 
 = Retired Machines =
+
+== SDSC comet ==
+
+The mvapich2_ib MPI implementation seems to be the most performant.  To use this, load the <code>intel</code> module and the <code>mvapich2_ib</code> model, then follow the directions for mpi-linux-x86_64 below.
 
 == IBM Power5 (BluePrint at NCSA) ==
 
