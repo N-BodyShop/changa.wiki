@@ -147,6 +147,20 @@ index 26fbf8169..647e0ba22 100644
 </nowiki>
 This runs 2 SMP processes on each node, one per socket.
 
+*Update 7/1/21*: with Charm++ 7.0.0 (release candidate) there are command line options that set the above numbers without having to patch the code.  They are <pre>+IBVBlockAllocRatio</pre> and <pre>+IBVBlockThreshold</pre>.  E.g. instead of the above patch use <pre>+IBVBlockAllocRatio 1024 +IBVBlockAllocThreshold 11</pre>.
+
+=== SDSC Expanse ===
+
+This machine is very similar to Bridges-2: 128 cores per node.  See the Bridges-2 instructions
+
+=== TACC Frontera ===
+
+This is another Infiniband machine with lots of cores per node, in this case 56.  See the instructions for Bridges-2, but now the run command would be
+<nowiki>
+./charmrun.smp +p 216 ++mpiexec ./ChaNGa.smp ++ppn 27 +setcpuaffinity +commap 0,28 +pemap 1-27,29-55 XXX.param
+</nowiki>
+to run 2 SMP (one on each socket) per node on 4 nodes.
+
 === NASA Pleiades ===
 
 The mpi-sgi/mpt MPI implementation works well on this machine.  To use this, load the <code>mpi-sgi/mpt</code> module, then follow the directions for mpi-linux-x86_64 below.  For jobs on larger node counts, the <code>smp</code> can be used (see <a href="https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#smp-symmetric-multi-processing">above</a>).  For SMP with MPI, care must be taken with the PBS options.  For example, to run ChaNGa on 24 "Ivy" nodes where each node has two Intel Ivybridge sockets with 10 cores each, one uses the PBS line
