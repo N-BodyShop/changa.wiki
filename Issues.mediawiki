@@ -61,6 +61,13 @@ then larger sorting keys may be needed.  Try running configure with "--enable-bi
 
 This is a recent (2019) error on Pleiades with a newer implementation of the Lustre file system.  The "stripe" refers to how a file is split across many disks for high I/O performance.  The work around (until the Charm interface to Lustre catches up with the newer Lustre API) is to explicitly set the striping on the directory in which the snapshots are being written.  An example command is <code>lfs setstripe -S 1048576 -c 4 .</code>  The final "." refers to the current directory, so this command should be run in the directory in which the snapshots are written.  <b>Update: March 1, 2019:</b> this problem is now appearing on Blue Waters and Stampede2.  The same work around is applicable on these systems.  Meanwhile, the charm development team is working on a true fix.
 
+    ------------- Processor 0 Exiting: Called CmiAbort ------------
+    Reason: starlog file format mismatch
+
+The starlog file starts with a number that is the size of each starlog event.  ChaNGa checks this number against what it thinks the starlog event size is and issues this complaint if they don't match.  The two obvious reasons for a mismatch are: 1) the starlog file is corrupt or 2) ChaNGa has been recompiled with a different configuration (e.g. H2 cooling vs no H2 cooling) in the middle of a run.
+
+In either case the quickest way to get going again is to move the starlog file out of the way, and restart from an output.
+
 == Out of Memory ==
 
 Memory use can be an issue in large simulations.  One of the current big uses of memory in ChaNGa is the caching of off-processor data.  This can be lowered by decreasing the depth of the cache "lines" with "-d" or "nCacheDepth".  The default is 4, and size of a line scales as 2^d.  Higher values mean more remote data is fetched at once, reducing latency costs at the price of higher memory use.
