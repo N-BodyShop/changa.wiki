@@ -359,7 +359,7 @@ There are some GPU enabled nodes on hyak.  Currently the vsm group has 1 GPU nod
 Steps:
 
 Download charm++ from github: 
- git clone https://charm.cs.illinois.edu/gerrit/charm
+ git clone https://github.com/UIUC-PPL/charm
 As of writing, this works with the current development version of charm++ (the default charm branch).  Request a GPU node by submitting an interactive job to the GPU queue, eg:
  qsub -IV -q gpu -l walltime=2:00:00
 Load CUDA, find the cuda toolkit directory, and choose the directory corresponding to the cuda version loaded.
