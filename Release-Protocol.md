@@ -38,3 +38,4 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 | OLCF Summit | 10/27/2021 | `pamilrts-linux-ppc64le-smp` | O | | | |
 | PSC Bridges-2 | | | | | | |
 | SDSC Expanse | | | | | | |
+| Stampede2 | 10/28/2021 | `mpi-linux-x86_64 smp` | O | O | O | O |
