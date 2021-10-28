@@ -33,8 +33,8 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 ## Test Results
 
 ### Version 3.4 (Charm++ v7.0.0)
-| Machine | Date | Charm++ Build | Compilation |
-| --- | --- | --- | --- |
-| OLCF Summit | | | |
-| PSC Bridges-2 | | | |
-| SDSC Expanse | | | |
+| Machine | Date | Charm++ Build | Compilation | teststep | testcosmo | testcollapse |
+| --- | --- | --- | --- | --- | --- | --- |
+| OLCF Summit | | | | | | |
+| PSC Bridges-2 | | | | | | |
+| SDSC Expanse | | | | | | |
