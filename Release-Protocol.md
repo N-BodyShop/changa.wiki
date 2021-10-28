@@ -35,6 +35,6 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 ### Version 3.4 (Charm++ v7.0.0)
 | Machine | Date | Charm++ Build | Compilation | teststep | testcosmo | testcollapse |
 | --- | --- | --- | --- | --- | --- | --- |
-| OLCF Summit | | | | | | |
+| OLCF Summit | 10/27/2021 | pamilrts-linux-ppc64le-smp | O | | | |
 | PSC Bridges-2 | | | | | | |
 | SDSC Expanse | | | | | | |
