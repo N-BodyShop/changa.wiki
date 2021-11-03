@@ -35,7 +35,7 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 ### Version 3.4 (Charm++ v7.0.0)
 | Machine | Date | Charm++ Build | Compilation | `teststep` | `testcosmo` | `testcollapse` |
 | --- | --- | --- | --- | --- | --- | --- |
-| OLCF Summit | 10/27/2021 | `pamilrts-linux-ppc64le-smp` | O | X (`testrestart` hangs with 2 processes each with 2 PEs) | | |
+| OLCF Summit | 10/27/2021 | `pamilrts-linux-ppc64le-smp` | O | X (`testrestart` hangs with 2 processes each with 2 PEs) | | X (can't bulid tipsy due to missing X11/Xaw/Scrollbar.h) |
 | PSC Bridges-2 | 11/3/2021 | `ucx-linux-x86_64-smp` | O | O | | O |
 | SDSC Expanse | | | | | | |
 | TACC Stampede2 | 10/28/2021 | `mpi-linux-x86_64 smp` | O | O | O | O |
