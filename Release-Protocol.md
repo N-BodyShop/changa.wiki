@@ -1,6 +1,6 @@
 # Protocol for New ChaNGa Release
 
-The following for ChaNGa/Charm developers.  It outlines the testing to be done for a new ChaNGa release.  Historically ChaNGa releases have followed Charm releases, so both software distributions are being tested in this process.
+The following is for ChaNGa/Charm developers.  It outlines the testing to be done for a new ChaNGa release.  Historically ChaNGa releases have followed Charm releases, so both software distributions are being tested in this process.
 
 ## Charm builds
 
