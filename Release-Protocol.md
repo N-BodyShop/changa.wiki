@@ -36,6 +36,6 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 | Machine | Date | Charm++ Build | Compilation | `teststep` | `testcosmo` | `testcollapse` |
 | --- | --- | --- | --- | --- | --- | --- |
 | OLCF Summit | 10/27/2021 | `pamilrts-linux-ppc64le-smp` | O | | | |
-| PSC Bridges-2 | 11/3/2021 | `ucx-linux-x86_64-smp` | O | | | |
+| PSC Bridges-2 | 11/3/2021 | `ucx-linux-x86_64-smp` | O | O | | |
 | SDSC Expanse | | | | | | |
 | TACC Stampede2 | 10/28/2021 | `mpi-linux-x86_64 smp` | O | O | O | O |
