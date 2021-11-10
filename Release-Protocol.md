@@ -39,4 +39,4 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 | PSC Bridges-2 | 11/3/2021 | `ucx-linux-x86_64-smp` | O | O | X (missing IDL/GDL) | O |
 | SDSC Expanse | | | | | | |
 | TACC Stampede2 | 10/28/2021 | `mpi-linux-x86_64 smp` | O | O | O | O |
-| NERSC Cori | 11/10/2021 | `gni-crayxc` | O | O | - | O |
+| NERSC Cori | 11/10/2021 | `gni-crayxc` | O | O | O | O |
