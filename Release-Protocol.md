@@ -12,7 +12,7 @@ The `build` command should be executed by `./build ChaNGa COMM-SYSTEM --with-pro
 
 The target release or release candidate verion of ChaNGa should be downloaded/pulled.
 
-`configure` should be run 1) with no arguments 2) with `--enable-bigkeys` 3) with `--enable-cooling=cosmo`, with all the tests below repeated in each configuration.
+`configure` should be run 1) with no arguments 2) with `--enable-bigkeys` 3) with `--enable-cooling=cosmo`, with all the tests below (except for the moving-mesh test) repeated in each configuration.
 
 ## ChaNGa tests
 
@@ -25,6 +25,9 @@ The target release or release candidate verion of ChaNGa should be downloaded/pu
 4. Cosmology test: in testcosmo is a small cosmological simulation.  Note that two auxiliary programs `skid` and `so` are needed to verify the results, as well as the IDL (or GDL) package.  Skid can be download from [the N-bodyShop github](https://github.com/N-BodyShop/skid), SO can also be downloaded from [the N-BodyShop github](https://github.com/N-BodyShop/so)
 
 5. Gas collapse test: in testcollapse is collapse of a gas halo.  Note that an auxiliary program `tipsy` is need to verify the results.  Tipsy can be downloaded from [the N-BodyShop github](https://github.com/N-BodyShop/tipsy)
+
+6. Moving mesh test: in moving-mesh-ICs/test-cases/cee-test. ChaNGa must be compiled in moving-mesh mode, which uses 
+`configure --enable-moving-mesh --enable-cooling=ad`.  Note that we do not use `--enable-bigkeys` and `--enable-cooling=cosmo` here.
 
 ## Benchmarks
 
