@@ -27,7 +27,7 @@ The target release or release candidate verion of ChaNGa should be downloaded/pu
 5. Gas collapse test: in testcollapse is collapse of a gas halo.  Note that an auxiliary program `tipsy` is need to verify the results.  Tipsy can be downloaded from [the N-BodyShop github](https://github.com/N-BodyShop/tipsy)
 
 6. Moving mesh test: in moving-mesh-ICs/test-cases/cee-test. ChaNGa must be compiled in moving-mesh mode, which uses 
-`configure --enable-moving-mesh --enable-cooling=ad`.  Note that we do not use `--enable-bigkeys` and `--enable-cooling=cosmo` here.
+`configure --enable-moving-mesh --enable-cooling=ad`.  Note that we do not use `--enable-bigkeys` and `--enable-cooling=cosmo` here. Run the testing program orbit.py via `python orbit.py`.  Be sure that [yt](https://yt-project.org/) is installed. Easiest method is getting the [Anaconda python distribution](https://www.anaconda.com/products/individual) and using conda to [install yt](https://yt-project.org/#getyt).
 
 ## Benchmarks
 
