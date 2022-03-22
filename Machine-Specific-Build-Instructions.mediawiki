@@ -171,7 +171,8 @@ to run 2 SMP (one on each socket) per node on 4 nodes.
 
 === NASA Pleiades ===
 
-The mpi-sgi/mpt MPI implementation works well on this machine.  To use this, load the <code>mpi-sgi/mpt</code> module, then follow the directions for mpi-linux-x86_64 below.  For jobs on larger node counts, the <code>smp</code> can be used (see <a href="https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#smp-symmetric-multi-processing">above</a>).  For SMP with MPI, care must be taken with the PBS options.  For example, to run ChaNGa on 24 "Ivy" nodes where each node has two Intel Ivybridge sockets with 10 cores each, one uses the PBS line
+With the Fall 2021 "upgrade" of the operating system on Pleiades, the default MPI implementation (mpi-hpe/mpt) no longer works.  However, the Intel MPI implementation is installed, and it seems to work well.
+To use this, load the <code>mpi-intel</code> module, then follow the directions for mpi-linux-x86_64 below.  For jobs on larger node counts, the <code>smp</code> can be used (see <a href="https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#smp-symmetric-multi-processing">above</a>).  For SMP with MPI, care must be taken with the PBS options.  For example, to run ChaNGa on 24 "Ivy" nodes where each node has two Intel Ivybridge sockets with 10 cores each, one uses the PBS line
 <pre>
 #PBS -lselect=24:ncpus=20:mpiprocs=2:model=ivy
 </pre>
