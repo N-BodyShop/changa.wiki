@@ -171,7 +171,7 @@ to run 2 SMP (one on each socket) per node on 4 nodes.
 
 === NASA Pleiades ===
 
-With the Fall 2021 "upgrade" of the operating system on Pleiades, the default MPI implementation (mpi-hpe/mpt) no longer works.  However, the Intel MPI implementation is installed, and it seems to work.  <b>Update 5/2/22:</b> The Intel MPI implementation is also based on UCX, which has know problems with large numbers of messages.  While the following works for most jobs, more network intense jobs (e.g. toward the end of a zoom simulation) will fail with UCX errors.  In that case, use the verbs build as described under PSC Bridges-2 above.
+With the Fall 2021 "upgrade" of the operating system on Pleiades, the default MPI implementation (mpi-hpe/mpt) no longer works.  However, the Intel MPI implementation is installed, and it seems to work.  <b>Update 5/2/22:</b> The Intel MPI implementation is also based on UCX, which has known problems with large numbers of messages.  While the following works for most jobs, more network intense jobs (e.g. toward the end of a zoom simulation) will fail with UCX errors.  In that case, use the verbs build as described under PSC Bridges-2 above.
 
 To use Intel MPI, load the <code>mpi-intel</code> module, then follow the directions for mpi-linux-x86_64 below.  For jobs on larger node counts, the <code>smp</code> can be used (see <a href="https://github.com/N-BodyShop/changa/wiki/Machine-Specific-Build-Instructions#smp-symmetric-multi-processing">above</a>).  For SMP with MPI, care must be taken with the PBS options.  For example, to run ChaNGa on 24 "Ivy" nodes where each node has two Intel Ivybridge sockets with 10 cores each, one uses the PBS line
 <pre>
