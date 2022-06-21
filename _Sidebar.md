@@ -27,6 +27,8 @@
 
 [[MANGA User Guide]]
 
+[[MANGA Parameters]]
+
 [[Papers]]
 
 # For Developers
