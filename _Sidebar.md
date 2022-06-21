@@ -25,6 +25,8 @@
 
 [[Issues]]
 
+[[MANGA User Guide]]
+
 [[Papers]]
 
 # For Developers
