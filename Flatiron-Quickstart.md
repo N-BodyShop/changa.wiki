@@ -17,7 +17,7 @@ $ cd charm
 
 To obtain the current stable release, 7.0.0, checkout the v7.0.0 tag:
 <pre>
-    $ git checkout v7.0.0
+$ git checkout v7.0.0
 </pre>
 
 And now build Charm with the netlrts-linux machine layer:
