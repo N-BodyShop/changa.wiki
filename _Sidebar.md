@@ -1,4 +1,7 @@
 # Quick Start
+
+[[Flatiron Quickstart]]
+
 [[Obtaining ChaNGa]]
 
 [[Building ChaNGa]]
