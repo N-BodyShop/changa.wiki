@@ -40,9 +40,10 @@ This will create a directories named changa and utility. Move to the changa dire
 $ cd changa
 </pre>
 
-Now configure ChaNGa for the science you are simulating, for the AGORA disk, we will choose our cosmological cooling module, superbubble feedback, and the Wendland smoothing kernel:
+Now configure ChaNGa for the science you are simulating, for the AGORA disk, we will choose GASOLINE2 SPH (hydrodynamics), the cosmological cooling module, superbubble feedback, and the Wendland smoothing kernel:
 <pre>
-./configure --enable-cooling=cosmo --enable-superbubble --enable-wendland
+./configure --enable-cooling=cosmo --enable-superbubble --enable-wendland --enable-diffusion --enable-dtadjust --enable-gdforce
+
 </pre>
 A summary of the compile flags will be displayed when configure is finished.  Look out for ''WARNING''s which usually indicate a mis-typed option.  Now compile:
 <pre>
