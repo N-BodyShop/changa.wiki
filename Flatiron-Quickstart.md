@@ -40,7 +40,7 @@ This will create a directories named changa and utility. Move to the changa dire
 $ cd changa
 </pre>
 
-Now configure ChaNGa for the science you are simulating, for the AGORA disk, we will choose GASOLINE2 SPH (hydrodynamics Geometric Density Force, Diffusion, dt Adjusting and the Wendland kernel), the cosmological cooling module and superbubble feedback
+Now configure ChaNGa for the science you are simulating, for the AGORA disk, we will choose GASOLINE2 SPH (hydrodynamics): Geometric Density Force, Diffusion, dt Adjusting and the Wendland kernel, the cosmological cooling module and superbubble feedback
 <pre>
 ./configure --enable-cooling=cosmo --enable-superbubble --enable-wendland --enable-diffusion --enable-dtadjust --enable-gdforce
 
