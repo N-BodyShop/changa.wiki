@@ -19,6 +19,8 @@ One of the big differences between PKDGRAV and ChaNGa is its use of the CHARM lo
 ** 3: Peano-Hilbert Space Filling Curve.  Otherwise similar to 0.
 ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC generates more communication but is easier to load balance. Oct might need more pieces for good load balancing.
 
+* <code>dFracNoDomainDecomp</code> : fraction of active particles needed for redetermining domain decomposition boundaries.  The default is 0, i.e., domain boundaries are determined every step.
+
 *  <code>+balancer <balancer></code>: specify load balancing scheme. See the [http://charm.cs.uiuc.edu/manuals/html/charm++ CHARM manual] for all the possibilities. Reasonable choices are below, but among them <code>MultistepLB_notopo</code> is a good choice for a typical simulation.
 ** <code>GreedyLB</code>: use the Greedy algorithm to assign pieces to processors. It works OK with Oct domain decomposition, but generates a lot of communication with SFC.
 ** <code>OrbLB</code>: Use an ORB tree to assign pieces to processors. It works OK with SFC (-D 0 or 3) domain decomposition.  In the case of SFC domain decomposition, the ORB is one dimensional: the curve is recursively bisected at points to equally split the work among the processors, and pieces that are adjacent on the SFC will be on the same processor.  It generally needs more pieces per processor than RefineLB to get good performance, but it should have the least communication overhead.  Testing with 3M particle simulations indicates that around 500-1000 particles/treepiece gives optimum performance.
@@ -223,4 +225,5 @@ Some options are there so that Gasoline parameter files can be used without (or 
 
 *<code>bCannonical</code> : For comoving coordinates, use the cannonical momenta conjugate to the comoving coordinates.  For ChaNGa, this option is ignored, and the integration is always done in cannonical coordinates.
 
+* <code>bGeometrice</code> : use Katz-Hernquist style geometric mean for force averaging.  This is recognized but ignored in ChaNGa.
 
