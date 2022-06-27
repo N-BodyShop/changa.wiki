@@ -31,7 +31,7 @@ ORB is generally a bad choice. Ironically this is the method PKDGRAV uses. SFC g
 ** <code>+LBObjOnly</code>: only load balance migratable objects, and ignore others when making migration decisions.
 ** <code>+LBPeriod time</code>: Set minimum time between load balance steps.  The default is .5 seconds.  If gravity calculations are taking less than a second, then this needs to be made shorter.  "0.0" is a good value.
 
-'''The load balancer can significantly impact performance.''' See [[PerformanceAnalysis]] for further information on understanding what it does.
+'''The load balancer can significantly impact performance.''' See [[Performance-Analysis]] for further information on understanding what it does.
 
 * <code>bPrefetch</code>: turn on cache prefetching. The command line version of this is <code>+f</code>. ChaNGa will do a preliminary tree walk to preload the cache before doing the gravity calculation.  We suggest that this should always be set.
 
