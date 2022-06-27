@@ -167,6 +167,8 @@ The time unit is determined from the above units under the assumption that G = 1
 * <code>iOutInterval</code> : This determines how often to write an output of the simulation. The command line version of this is <code>-oi</code>.  An output file will be written every <code>iOutInterval</code> timesteps, and will have the name <code>achOutFile.current_timestep_padded_to_six_digits</code>.  Output files are in tipsy standard format.
 * <code>iLogInterval</code> : This determines how often an entry will be made into the log file, which has the filename <code>achOutFile.log</code>.  You can learn about the contents of the log files on [[Log-File-Contents]] page. The command line version of this is <code>-ol</code>.
 * <code>bDoDensity</code> : Output a file of mass densities after writing a simulation output.  The command line version is <code>+den</code>.  Note that this differs from densities in gas particle output in that this is total mass, as opposed to gas mass.  The default is on.
+* <code>bParaRead</code> : Read input in parallel.  The default is on.
+* <code>bParaWrite</code> : Write output in parallel.  The default is on.
 * <code>nIOProcessor</code> : number of processors to use for I/O when reading/writing in parallel.  By default ChaNGa uses all processors for parallel I/O, but this can overwhelm file systems.  A recommended value to use in this case is the number of physical nodes being run on.  The command line version of this is <code>-npio</code>.
 
 == Checkpoint/Restart options ==
