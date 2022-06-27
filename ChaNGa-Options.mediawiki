@@ -225,5 +225,6 @@ Some options are there so that Gasoline parameter files can be used without (or 
 
 *<code>bCannonical</code> : For comoving coordinates, use the cannonical momenta conjugate to the comoving coordinates.  For ChaNGa, this option is ignored, and the integration is always done in cannonical coordinates.
 
-* <code>bGeometrice</code> : use Katz-Hernquist style geometric mean for force averaging.  This is recognized but ignored in ChaNGa.
+* <code>bGeometric</code> : use Katz-Hernquist style geometric mean for SPH force averaging.  This is recognized but ignored in ChaNGa.
 
+* <code>bBulkViscosity</code> : use bulk viscosity in SPH.  This is default off.  In ChaNGa it is recognized but ignored.
