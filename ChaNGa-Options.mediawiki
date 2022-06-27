@@ -216,3 +216,6 @@ Creating an equilibrium galaxy sometimes involves adiabatically growing one comp
 Some options are there so that Gasoline parameter files can be used without (or with very little) modification.
 
 *<code>dExtraStore</code> : This was a performance option in Gasoline.  Here it just specifies how much extra space each TreePiece has to store newly created particles (e.g. stars).  There is usually no need to change it from its default value of 0.01.
+
+*<code>bKDK</code> : Use the Kick-Drift-Kick leapfrog time integration scheme, see Quinn et al 1997.  This is always set in ChaNGa, so the parameter is recognized but ignored.
+
