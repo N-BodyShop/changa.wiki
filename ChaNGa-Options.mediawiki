@@ -86,7 +86,7 @@ See [[Performance Analysis]] to evaluate how these options effect the parallel p
 * <code>killAt</code> : Stop the simulation after this timestep.  The command line option for this is <code>-killat</code>.  This is used for benchmarking or testing the initial part of a simulation.
 * <code>bStaticTest</code> : don't move the particle between gravity calculations.  This is for a static test of performance.  The command line option is <code>+st</code>.
 * <code>dEta</code> : The eta parameter is a dimensionless prefix that controls the scale of the timestep picking criterion. That is, to pick smaller, more conservative timesteps, use a smaller eta. The command line version of this is <code>-eta</code>.
-* <code>bEpsAccStep</code>: This is the default timestep picking criteria.
+* <code>bEpsAccStep</code>: This is the default timestep picking criteria.  The timestep is proportional to sqrt(eps/a), where eps is the gravitational softening and a is the magnitude of the acceleration.
 
 The timestep this algorithm picks is <math>\eta \sqrt{\epsilon/a}</math> where &epsilon; is the particle's softening length and a is the particle's acceleration.
 
@@ -162,7 +162,7 @@ The time unit is determined from the above units under the assumption that G = 1
 * <code>bBenchmark</code> : Benchmark only mode: no output or checkpoints are written.  The command line version of this is <code>+bench</code>.  Default is off.
 
 * <code>achInFile</code> : The filename of the initial conditions (in tipsy format). The command line version of this is <code>-I</code>.
-* <code>bStandard</code> : The input file is in "standard" (i.e., "big endian") format.  This is in contrast to "little endian" which is default on Intel architectures.  The command line version of this is <code>+std</code>.
+* <code>bStandard</code> : The output file is writen in "standard" (i.e., "big endian") format.  This is in contrast to "little endian" which is default on Intel architectures.  The command line version of this is <code>+std</code>.  In ChaNGa, this option is ignored and the output is always in "standard" format.
 * <code>achOutFile</code> : The prefix of the output filenames. The command live version of this is <code>-o</code>. The actual outputs will be tipsy standard format files, with filenames of this prefix and a suffix of six digits (left zero-padded) of the timestep for that output.  The log file is also prepended with this name.
 * <code>iOutInterval</code> : This determines how often to write an output of the simulation. The command line version of this is <code>-oi</code>.  An output file will be written every <code>iOutInterval</code> timesteps, and will have the name <code>achOutFile.current_timestep_padded_to_six_digits</code>.  Output files are in tipsy standard format.
 * <code>iLogInterval</code> : This determines how often an entry will be made into the log file, which has the filename <code>achOutFile.log</code>.  You can learn about the contents of the log files on the [[Research:ChaNGa LogFile Contents]] page. The command line version of this is <code>-ol</code>.
@@ -218,4 +218,7 @@ Some options are there so that Gasoline parameter files can be used without (or 
 *<code>dExtraStore</code> : This was a performance option in Gasoline.  Here it just specifies how much extra space each TreePiece has to store newly created particles (e.g. stars).  There is usually no need to change it from its default value of 0.01.
 
 *<code>bKDK</code> : Use the Kick-Drift-Kick leapfrog time integration scheme, see Quinn et al 1997.  This is always set in ChaNGa, so the parameter is recognized but ignored.
+
+*<code>bCannonical</code> : For comoving coordinates, use the cannonical momenta conjugate to the comoving coordinates.  For ChaNGa, this option is ignored, and the integration is always done in cannonical coordinates.
+
 
