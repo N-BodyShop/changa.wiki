@@ -165,6 +165,17 @@ python plot_cosmo16.py
 
 Note that the param file specifies outputs every 16 steps (~ 200 Myr) which is along time at high redshift.  Specifying a .red file with the same name as the output files (AchOutName), i.e. cosmo16.red allows you to indicate redshifts you also want outputs for.  ChaNGa/Gasoline will make a best effort to use outputs close to these redshifts.  They are also listed in the .log file at runtime.
 
-## Other tests
+## Other Hydro tests
+
+blob              ----   test3 of Wengen (Agertz et al. 2007) cold blob in wind tunnel (low res)
+
+sod_shocktube     ----   relaxed glass sod shock tube (cf. Gasoline2 paper and others)
+
+AGORA             ----   Low resolution AGORA galaxy IC with step 100 (100 Myr) output (Kim et al. 2016)
+
+The blob and the AGORA test are more expensive to run (on a laptop at least, not really on any decent multi-core system).
+Outputs are provided that you can look at with tipsy or otherwise.   The AGORA output can be compared 
+
+
 
 
