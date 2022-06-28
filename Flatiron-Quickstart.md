@@ -99,3 +99,14 @@ $ tipsy
 <yes, Tom>
 </pre>
 Use the left mouse button to zoom in and the center mouse button to zoom out.
+
+# Get Hydro tests
+<pre>
+git clone https://github.com/N-BodyShop/flatiron-tests.git
+</pre>
+
+Suggested first test is evrardcollapse.    cd into the evrardcollapse directory and run using the ChaNGA executable you build previously:
+<pre>
+../charmrun +p 4 ++local ../ChaNGa evrardcollapse >& screen &
+</pre>
+Using the screen output option saves the output for later viewing.   This is typically done automatically on supercomputer systems.
