@@ -105,7 +105,7 @@ Use the left mouse button to zoom in and the center mouse button to zoom out.
 git clone https://github.com/N-BodyShop/flatiron-tests.git
 </pre>
 
-Suggested first test is evrardcollapse.    cd into the evrardcollapse directory and run using the ChaNGA executable you build previously:
+Suggested first test is evrardcollapse.    cd into the evrardcollapse directory and run using the ChaNGA executable you built previously:
 <pre>
 cd evrardcollapse
 path/charmrun +p 4 ++local path/ChaNGa evrardcollapse >& screen &
@@ -113,6 +113,17 @@ path/charmrun +p 4 ++local path/ChaNGa evrardcollapse >& screen &
 Note that <i>path</i>  is the path to wherever you put ChaNGa.
 
 Using the screen output option saves the output for later viewing.   This is typically done automatically on supercomputer systems.
+
+You can see a radial profile of the collapse final output (step 30) using 
+<pre>
+python plot_collapse.py
+</pre>
+If you have pynbody successfully installed.  Typically this can be added to your python3 install with
+<pre>
+pip install pynbody
+</pre>
+
+You can also look at this output with tipsy and spin it around.
 
 ## Analysis of Tipsy format outputs from ChaNGa/Gasoline
 
@@ -122,10 +133,38 @@ It can be compiled with
 cd printtipsy
 gcc printtipsy.c -lm -o printtipsy
 </pre>
-It autodetects the format and provides a brief summary of the file contents.   It is useful for checking ICs (e.g. ones you make yourself).
+printtipsy autodetects the format and provides a brief summary of the file contents.   It is useful for checking ICs (e.g. ones you make yourself).
 
-pytipsy is a module that reads and writes tipsy format files (and autodetects the format).  It is useful for making ICs yourself.  If you have pytipsy.py (also provided in the above reposity) in your PYTHONPATH (e.g. the current directory or a place you keep modules) it can be used automatically.  You can try it out with the cosmo16 example.
+pytipsy is a module that reads and writes tipsy format files (and autodetects the format).  It is useful for making ICs yourself.  If you have pytipsy.py (also provided in the above reposity) in your PYTHONPATH (e.g. the current directory or a place you keep modules) it can be used automatically.  You can try it out with the cosmo16 example.   You will need to have python working to do this.
 
+<pre>
+cd cosmo16
+python make16cubed.py
+</pre>
 
+This creates a 16x16x16 particle dark matter plus gas IC in tipsy format that obeys the units rules for Gasoline/ChaNGA. It is just a simple grid created in python and saved using pytipsy.
+
+Have a look at it with printtipsy
+<pre>
+printtipsy -prop cosmo16cubed.std
+
+printtipsy -g -prop cosmo16cubed.std
+
+printtipsy -d -prop cosmo16cubed.std
+</pre>
+The total mass in the box is Omega matter following the units rules.  The -g gives the gas mass (Omega_gas) and -d the dark mass (Omega_DM).  Since we did not perturb the positions no structure develops so this box evolves like a piece of the IGM when simulated.
+
+<pre>
+path/charmrun +p 4 ++local path/ChaNGa cosmo16.param >& screen &
+</pre>
+
+This parameter file is set-up to run cosmo16cubed.std for the age of the universe with 1024 steps.  The gas heats and ionizes in response to the cosmic UV background (Haardt + Madau 2012).  You can view the behaviour with a python script:
+<pre>
+python plot_cosmo16.py
+</pre>
+
+Note that the param file specifies outputs every 16 steps (~ 200 Myr) which is along time at high redshift.  Specifying a .red file with the same name as the output files (AchOutName), i.e. cosmo16.red allows you to indicate redshifts you also want outputs for.  ChaNGa/Gasoline will make a best effort to use outputs close to these redshifts.  They are also listed in the .log file at runtime.
+
+## Other tests
 
 
