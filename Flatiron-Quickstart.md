@@ -100,13 +100,32 @@ $ tipsy
 </pre>
 Use the left mouse button to zoom in and the center mouse button to zoom out.
 
-# Get Hydro tests
+# Hydro tests
 <pre>
 git clone https://github.com/N-BodyShop/flatiron-tests.git
 </pre>
 
 Suggested first test is evrardcollapse.    cd into the evrardcollapse directory and run using the ChaNGA executable you build previously:
 <pre>
-../charmrun +p 4 ++local ../ChaNGa evrardcollapse >& screen &
+cd evrardcollapse
+path/charmrun +p 4 ++local path/ChaNGa evrardcollapse >& screen &
 </pre>
+Note that <i>path</i>  is the path to wherever you put ChaNGa.
+
 Using the screen output option saves the output for later viewing.   This is typically done automatically on supercomputer systems.
+
+## Analysis of Tipsy format outputs from ChaNGa/Gasoline
+
+A quick tool to examine outputs at the command line is printtipsy which is provided in the flatiron-tests repository.
+It can be compiled with
+<pre>
+cd printtipsy
+gcc printtipsy.c -lm -o printtipsy
+</pre>
+It autodetects the format and provides a brief summary of the file contents.   It is useful for checking ICs (e.g. ones you make yourself).
+
+pytipsy is a module that reads and writes tipsy format files (and autodetects the format).  It is useful for making ICs yourself.  If you have pytipsy.py (also provided in the above reposity) in your PYTHONPATH (e.g. the current directory or a place you keep modules) it can be used automatically.  You can try it out with the cosmo16 example.
+
+
+
+
