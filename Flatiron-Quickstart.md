@@ -1,4 +1,4 @@
-This is a Quick Start guide to support the Gasoline/ChaNGa tutoral on June 22, 2022 at the NBSE workshop at the Flatiron Institute.  It assumes that you are running on the VM supplied and [documented](https://docs.google.com/document/d/1nrh5rTHknhEgeUJsKhrxSFft9eR6h-yRe1DxEA_5lxA/) by Phil Chang.
+This is a Quick Start guide to support the Gasoline/ChaNGa tutoral on June 28, 2022 at the NBSE workshop at the Flatiron Institute.  It assumes that you are running on the VM supplied and [documented](https://docs.google.com/document/d/1nrh5rTHknhEgeUJsKhrxSFft9eR6h-yRe1DxEA_5lxA/) by Phil Chang.
 
 # Obtaining and Building Charm++
 
