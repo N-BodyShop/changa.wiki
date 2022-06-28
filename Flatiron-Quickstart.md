@@ -163,11 +163,13 @@ This parameter file is set-up to run cosmo16cubed.std for the age of the univers
 python plot_cosmo16.py
 </pre>
 
-Note that the param file specifies outputs every 16 steps (~ 200 Myr) which is along time at high redshift.  Specifying a .red file with the same name as the output files (AchOutName), i.e. cosmo16.red allows you to indicate redshifts you also want outputs for.  ChaNGa/Gasoline will make a best effort to use outputs close to these redshifts.  They are also listed in the .log file at runtime.
+Note that the param file specifies outputs every 16 steps (~ 200 Myr) which is a long time at high redshift.  Specifying a .red file with the same name as the output files (AchOutName = cosmo16) like cosmo16.red allows you to indicate redshifts you also want outputs for.  ChaNGa/Gasoline will make a best effort to use outputs close to these redshifts.  They are also listed in the .log file at runtime.
 
 ## Other Hydro tests
 
 sod_shocktube     ----   relaxed glass sod shock tube (cf. Gasoline2 paper and others)
+
+glass16           ----   example script to make glass ICs
 
 blob              ----   test3 of Wengen (Agertz et al. 2007) cold blob in wind tunnel (low res)
 
