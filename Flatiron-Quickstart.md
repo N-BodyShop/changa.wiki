@@ -65,6 +65,11 @@ and running changa in parallel, in this example on 4 processors.
 </pre>
 The ''++local'' flag tells charmrun to run all 4 processes on the local machine.  Otherwise it will attempt to ssh to machines, including the localhost, to start the parallel processes.
 
+<pre>
+cd ../testcosmo
+../charmrun +p 4 ++local ../ChaNGa cube300.param
+</pre>
+
 # Basic Visualization: Building Tipsy
 
 Tipsy is a program that can be used to quickly visualize ChaNGa/Gasoline output.  To build it, additional development libraries are needed.  Install them with the following:
