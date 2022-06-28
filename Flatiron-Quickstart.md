@@ -179,6 +179,13 @@ The blob and the AGORA test are more expensive to run (on a laptop at least, not
 Outputs are provided that you can look at with tipsy or otherwise.   The AGORA output can be compared to the results from Kim et al. 2016
 which use an ineffective feedback (Thermal energy dumps or no feedback).
 
+You can look at step 100 from AGORA with
+<pre>
+python plot_galaxy.py
+</pre>
+Note that for superbubble, we plot 'Tinc' not 'temp' to see the average temperature of the hot and cold phases.  'temp' is just the cold phase temperature for two phase particles (or temperature for single phase).   See the colormap in the first figure.
+The galaxy is only partially relaxed at this time after an initial burst of star formation (see second figure).  Note that the last point in the histogram is low due to binning.
+
 
 
 
