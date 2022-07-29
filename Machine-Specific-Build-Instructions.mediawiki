@@ -119,35 +119,16 @@ On an infiniband cluster there are two options for building ChaNGa.  The most st
 
 === PSC Bridges-2 ===
 
-Bridges 2 has 128 CPU cores per node.  ChaNGa running on this many cores generates a lot of messages and cause problems with the MPI implementations.  As of March 2021, the charm verbs build seems to be the only machine layer that works and scales well, and that with some code patches.  The procedure at the moment is:
-* Checkout version v6.11.0-beta1 of charm
-* Apply the following patch (the signicance of which is to increase the number of available message buffers):
-<pre>
-diff --git a/src/arch/verbs/machine-ibverbs.C b/src/arch/verbs/machine-ibverbs.C
-index 26fbf8169..647e0ba22 100644
---- a/src/arch/verbs/machine-ibverbs.C
-+++ b/src/arch/verbs/machine-ibverbs.C
-@@ -722,8 +722,8 @@ static void CmiMachineInit(char** argv)
-   blockAllocRatio = 16;
-   blockThreshold = 8;
- #endif
--  blockAllocRatio = 128;
--  blockThreshold = 9;
-+  blockAllocRatio = 1024;
-+  blockThreshold = 11;
- 
- #if !THREAD_MULTI_POOL
-</pre>
+Bridges 2 has 128 CPU cores per node.  ChaNGa running on this many cores generates a lot of messages and cause problems with the MPI implementations.  As of March 2021, the charm verbs build seems to be the only machine layer that works and scales well, and that with a more recent version of charm++.  The procedure at the moment is:
+* Checkout version v7.0.0 of charm
 * load the "mvapich2/2.3.5-gcc8.3.1" and the "python/2.7" modules.  The "mpi" module is just to get at an "mpiexec" for the sbatch submission.
 * build charm with <pre> ./buildold ChaNGa verbs-linux-x86_64 smp -j8 --with-production</pre>
 * build ChaNGa with the usual configure and make.
 * The run line in your sbatch script should look like (e.g. for running on 4 nodes):
 <nowiki>
-./charmrun.smp +p 504 ++mpiexec ./ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 XXX.param
+./charmrun.smp +p 504 ++mpiexec ./ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 +IBVBlockAllocRatio 1024 +IBVBlockThreshold 11 XXX.param
 </nowiki>
-This runs 2 SMP processes on each node, one per socket.
-
-<b>Update 7/1/21</b>: with Charm++ 7.0.0 there are command line options that set the above numbers without having to patch the code.  They are <nowiki>+IBVBlockAllocRatio</nowiki> and <nowiki>+IBVBlockThreshold</nowiki>.  E.g. instead of the above patch use <pre>+IBVBlockAllocRatio 1024 +IBVBlockThreshold 11</pre>.
+This runs 2 SMP processes on each node, one per socket.  The IBVBlock flags allocate bigger chunks of pinned memory for the Infiniband card.
 
 === SDSC Expanse ===
 
