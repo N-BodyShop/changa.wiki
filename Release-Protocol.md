@@ -43,6 +43,7 @@ Directions to run, and previous results of 5 gravity benchmarks are given on the
 | SDSC Expanse | 8/13/2022 | `verbs-linux-x86_64 smp | O | O | O | O |
 | TACC Stampede2 | 10/28/2021 | `mpi-linux-x86_64 smp` | O | O | O | O |
 | TACC Frontera | 8/5/2022 | `mpi-linux-x86_64 smp`    | O | O  | O  | O |
+| TACC Longhorn | 8/18/2022 | `mpi-linux-ppc64le smp cuda | O | O | O | |
 | NERSC Cori | 11/10/2021 | `gni-crayxc` | O | O | O | O |
 | NASA Pleiades | 8/12/2022 | `verbs-linux-x86_64 smp` | O | O | O | O |
 | NASA Pleiades GPU | 8/17/2022 | `verbs-linux-x86_64 cuda smp` | O | O | O | O |
