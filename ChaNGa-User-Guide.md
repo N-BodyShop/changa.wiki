@@ -92,9 +92,9 @@ Getting started
 Downloading ChaNGa 
 -------------------
 
-First you need to install Charm. Version 6.9.0 or later
+First you need to install Charm. Version 7.0.0 or later
 is required
-for the version 3.4 release of ChaNGa. The latest development version
+for the version 3.5 release of ChaNGa. The latest development version
 of Charm is needed for the latest development version of ChaNGa.
 
 ChaNGa itself can be downloaded from the [N-body shop site](http://hpcc.astro.washington.edu/distribution/changa/) or from [github](https://github.com/N-BodyShop/changa/releases).  The most recent version of ChaNGa can be
@@ -116,7 +116,7 @@ Download the latest Charm with:
 It is best to make sure you compile the most up-to-date stable release.
 So before you compile, from within the charm directory do:
 
-    git checkout charm-6.9.0
+    git checkout v7.0.0
 
 However, if you are looking for the latest/greatest performance enhancements, or you are using the development version of ChaNGa,  you may need to use the development branch.  In this case do:
 
