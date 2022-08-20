@@ -18,7 +18,7 @@ Download and build Charm++ the same way for regular ChaNGa.
 
 In the changa directory, checkout the proper branch
 
-`git checkout public-moving-mesh`
+`git checkout moving-mesh`
 
 Enable moving mesh with the configure command:
 
