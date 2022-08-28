@@ -331,7 +331,7 @@ In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatc
 
 Use <code>./build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>./build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
 
-This architecture does not come with an XDR library which ChaNGa uses for machine  independent output.  For this machine a compiled version of the XDR library is provided on our distribution site.  Download the file xdr.tgz from the distribution site and unpack it in the ChaNGa directory.  The configure script for ChaNGa will then detect it and link to it appropriately.
+This architecture does not come with an XDR library which ChaNGa uses for machine  independent output.  For this machine a compiled version of the XDR library is provided on our distribution site.  Download the file xdr.tgz from the distribution site [http://faculty.washington.edu/trq/hpcc/distribution/changa/] and unpack it in the ChaNGa directory.  The configure script for ChaNGa will then detect it and link to it appropriately.
 
 Previous problems with linking in the XDR library have been fixed.
 
@@ -435,7 +435,7 @@ Builds and runs out of the box.
 
 == Cray XT3 (Bigben at PSC) ==
 
-The Cray OS (catamount) does not have the xdr library available.  Download it from our [http://software.astro.washington.edu/nchilada/distrib/xdr.tgz distribution site], and compile it with "gcc" before building ChaNGa.
+The Cray OS (catamount) does not have the xdr library available.  Download it from our [http://faculty.washington.edu/trq/hpcc/distribution/changa/xdr.tgz distribution site], and compile it with "gcc" before building ChaNGa.
 
 === mpi-crayxt3-gcc4 ===
 
