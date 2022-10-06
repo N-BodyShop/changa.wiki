@@ -15,6 +15,22 @@ Here is a more complicated example:
 
 <code>++local</code> means run all processes locally and ignore the network.  <code>-wall 60</code> means run for 60 minutes before checkpointing and stopping.  <code>+balancer MultistepLB_notopo</code> is specifying a load balancer.
 
+===SMP Architectures===
+
+SMP refers to Symmetric Multi-Processing, which means many cores on each compute node have access to the same memory space.  The charm run time can take advantage of this access and use fewer messages, but the start command needs to be modified to tell ChaNGa about the processor configuration.
+
+If charm is build with the <code>smp</code> option to take advantage of SMP, then when ChaNGa is compiled the executables <code>charmrun.smp</code> and <code>ChaNGa.smp</code> are produced to indicate that SMP execution is compiled in.  An example command line to run on 2 nodes with 48 SMP cores each will now look like:
+
+<code>charmrun.smp +p 94 ChaNGa.smp ++ppn 47 +setcpuaffinity +commap 0 +pemap 1-47 test.param</code>
+
+Although, in this example, there are a total of 96 cores available, each node needs one core for communication, so only 94 cores (the <code>+p 94</code> argument) are available as "workers", 47 per node (the <code>++ppn 47</code> argument).  Frequently, specifying the layout of the communication threads and worker threads on the cores help performance.  Here the <code>+setcpuaffinity +commap 0 +pemap 1-47</code> arguments specify a layout with a communication thread on core "0" and worker threads on cores 1 to 47.
+
+Sometimes more than one communication thread is needed per node.  In the following example, each of two nodes has two sockets, with each socket containing 64 cores.  With this many cores, more than one communication thread is likely to be needed so the command would be:
+
+<code>charmrun.smp +p 252 ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 test.param</code>
+
+In this case, a total of 4 threads (2 per node) are being used for communication so only 252 of the 256 cores are available for computing.  The <code>++ppn 63</code> indicates there will be 63 workers for each communication thread, and they will be laid out such that communication threads will be on cores 0 and 64 while the rest of the cores will be used for workers.  Laying them out in this order allows each socket to have a communication thread and 63 associated workers.  Note that the numbering of cores across sockets can vary by machine so check documentation for the best layout.
+
 ===netlrts-linux Architectures===
 
 The "net" version of charm starts multiple processes by invoking <code>ssh</code>; therefore an ssh server needs to be installed on the target machine.  For example, on Redhat/Fedora machines the <code>openssh-server</code> package needs to be installed.  <code>yum install openssh-server</code> will accomplish this.  If you are using the "net" version to run on a single machine with multiple cores, the use of <code>ssh</code> can be avoided by using the <code>++local</code> charmrun option.  Also by default, <code>ssh</code> requires you to enter your password.  This can be avoided by setting up your ssh keys correctly.  See the [http://sshkeychain.sourceforge.net/mirrors/SSH-with-Keys-HOWTO SSH with keys HOWTO] for information on how to do this.
