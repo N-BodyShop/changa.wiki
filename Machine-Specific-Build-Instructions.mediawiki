@@ -397,6 +397,18 @@ cd path/to/run
 mpirun ChaNGa paramfile.param &> stdoutfile
 ```
 
+== klone (hyak 3) ==
+
+Updated 01/10/23
+
+Building ChaNGa on Klone is very similar to the build on Mox. To get an interactive node on Klone (in this case, using the stf partition), run the command
+
+salloc -A stf -p compute -N 1 --time=00:30:00
+
+The main difference is that the intel mpi compiler must be loaded with a slightly differently
+
+module load stf/mpich/4.0a2
+
 = Retired Machines =
 
 == SDSC comet ==
