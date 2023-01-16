@@ -236,6 +236,15 @@ done
 </pre>
 to create <code>nodelist</code>.  ChaNGa can then be started with <code>charmrun +p 2 ChaNGa simulation.param</code>
 
+For SLURM systems the above <code>nodelist</code> generation script can be written as:
+<pre>
+#!/bin/bash
+echo 'group main ++shell /usr/bin/ssh' > nodelist
+for i in `scontrol show hostnames` ; do
+  echo host $i >> nodelist
+done
+</pre>
+
 === GPU cluster: verbs-linux-x86_64 cuda ===
 
 '''GPU support is still experimental.'''  Also, on many machines the CUDA device can only be accessed by one process on a node.  Hence charm needs to be built with the SMP option so that all cores can use the GPU, and only one charm process is running per node (mpiprocs=1 in the PBS -lselect option, and +p N ++ppn M options such that N/M equals the number of GPU nodes used.)
