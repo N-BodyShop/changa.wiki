@@ -278,6 +278,19 @@ To build for CUDA on SDSC comet:
 * Configure ChaNGa with <code>./configure --with-cuda</code>
 * Compile ChaNGa with "make"
 
+To build for CUDA on SDSC Expanse:
+
+* You must compile in an interactive environment on a GPU node.  Use
+<pre>
+srun --partition=gpu-debug --pty --account=<<project>> --nt</asks-per-node=10 \
+    --nodes=1 --mem=96G --gpus=1 -t 00:30:00 --wait=0 --export=ALL /bin/bash
+</pre>
+to get an interactive session.
+* Get the modules reset: <code> module purge; module restore; module load cuda</code>.  Do NOT load the gcc module.
+* Build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
+* Configure ChaNGa with <code>./configure --with-cuda --with-cuda-level=70</code>.  The 70 level is for the V100 GPU.
+* Compile ChaNGa with <code>make</code>.
+
 === Xeon Phi cluster: mpi-linux-x86_64-mic-smp ===
 
 Intel MPI library is required to compile for MIC<br>
