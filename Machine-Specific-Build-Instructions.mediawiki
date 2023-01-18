@@ -130,7 +130,7 @@ Bridges 2 has 128 CPU cores per node.  ChaNGa running on this many cores generat
 </pre>
 This runs 2 SMP processes on each node, one per socket.  The IBVBlock flags allocate bigger chunks of pinned memory for the Infiniband card.
 
-If you are having trouble running with mpiexec, you can generate a nodelist and use ssh for the spinup.  An example param file would look like this:
+If you are having trouble running with mpiexec, you can generate a nodelist and use ssh for the spinup.  An example SLURM run script would look like this:
 
 <pre>
 cd $SLURM_SUBMIT_DIR
