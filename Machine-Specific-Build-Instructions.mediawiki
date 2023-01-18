@@ -125,10 +125,26 @@ Bridges 2 has 128 CPU cores per node.  ChaNGa running on this many cores generat
 * build charm with <pre> ./buildold ChaNGa verbs-linux-x86_64 smp -j8 --with-production</pre>
 * build ChaNGa with the usual configure and make.
 * The run line in your sbatch script should look like (e.g. for running on 4 nodes):
-<nowiki>
+<pre>
 ./charmrun.smp +p 504 ++mpiexec ./ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 +IBVBlockAllocRatio 1024 +IBVBlockThreshold 11 XXX.param
-</nowiki>
+</pre>
 This runs 2 SMP processes on each node, one per socket.  The IBVBlock flags allocate bigger chunks of pinned memory for the Infiniband card.
+
+If you are having trouble running with mpiexec, you can generate a nodelist and use ssh for the spinup.  An example param file would look like this:
+
+<pre>
+cd $SLURM_SUBMIT_DIR
+
+# Generate node list
+echo "group main ++shell /usr/bin/ssh ++cpus $SLURM_CPUS_ON_NODE" > nodelist
+for i in `scontrol show hostnames $SLURM_NODELIST`
+do
+        echo host $i >> nodelist
+done
+
+./charmrun.smp +p 504 ./ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 +IBVBlockAllocRatio 1024 +IBVBlockThreshold 11 XXX.param
+
+</pre>
 
 === SDSC Expanse ===
 
