@@ -353,8 +353,11 @@ In this case there will be 6 mpi tasks per physical KNL node, e.g. the sbatch co
 
 Stampede2 also includes a Skylake partition.  Much of the description for the KNL partition holds here since the interconnect is the same, but details of the processors are quite different.  Build the MPI target of charm with:
 
-*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2</code>
+*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production</code>
 
+*: configure ChaNGa with the <code>--enable-avx</code> flag.
+
+After configuring ChaNGa, edit the Makefile to add <code>-xCORE-AVX2</code> flag to the <code>opt_flag</code> line.
 The <code>-xCORE-AVX2</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.
 
 The Skylake nodes have two sockets on each node, so having 2 SMP processes per node helps with performance.  Be aware that the mapping betweens cores and sockets is different than most other machines: all the even numbered cores are on one socket and all the odd numbered cores are on the other.  For good performance all the threads of an SMP process should be on a single core, so a typical  run command would be:
