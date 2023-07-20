@@ -150,7 +150,7 @@ done
 
 This machine is very similar to Bridges-2: 128 cores per node.  See the Bridges-2 instructions.
 
-While the OpenMPI implementation on this machine tends to fail, Intel MPI is also installed, and that implementation works well.  The modules that need to be loaded include: slurm/expanse/current cpu/0.15.4  gcc/10.2.0 intel-mpi/2019.8.254.  Note that the intel-mpi module has to be loaded after the slurm module.  A typical run command with 2 SMP processes per node would be:
+While the OpenMPI implementation on this machine tends to fail, Intel MPI is also installed, and that implementation works well.  The modules that need to be loaded include: slurm/expanse/current cpu/0.15.4  gcc/10.2.0 intel-mpi/2019.8.254.  Note that the intel-mpi module has to be loaded after the slurm module.  To run with mpi (rather than verbs) a typical run command with 2 SMP processes per node would be the following (follow Bridges-2 directions above if running with verbs):
 <pre>
 #SBATCH --nodes=8
 #SBATCH --ntasks-per-node=2
