@@ -31,7 +31,11 @@ Note that cooling modules are needed to be specified.  In the above example `ad`
 
 `ad` is the usual preference and works with other modules including radiation (`--enable-radiation`) and GR (`--enable-gr`). Please note that GR is not yet publicly available. 
 
-`make -jN` where _N_ is the number of jobs will now build a moving mesh version of ChaNGa.  The first build will usually fail as there is a dependency that is not yet fixed in the Makefile.  Just do another make and you will be fine.
+Now make it
+
+`make -jN` 
+
+where _N_ is the number of jobs will now build a moving mesh version of ChaNGa.  The first build will usually fail as there is a dependency that is not yet fixed in the Makefile.  Just do another make and you will be fine.
 
 ## Running a simple common envelope or tidal disruption problem
 
