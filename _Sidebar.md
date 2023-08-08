@@ -2,6 +2,8 @@
 
 [[Flatiron Quickstart]]
 
+[[Flatiron MANGA Quickstart]]
+
 [[Obtaining ChaNGa]]
 
 [[Building ChaNGa]]
