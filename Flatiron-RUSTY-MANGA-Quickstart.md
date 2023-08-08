@@ -1,3 +1,10 @@
+# Make a directories for codes
+
+<pre>
+    $ mkdir Codes
+    $ cd Codes
+</pre>
+
 # Obtaining and Building Charm++
 
 ChaNGa is built on the 
