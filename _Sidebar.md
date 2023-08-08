@@ -2,7 +2,7 @@
 
 [[Flatiron Quickstart]]
 
-[[Flatiron MANGA Quickstart]]
+[[Flatiron Rusty MANGA Quickstart]]
 
 [[Obtaining ChaNGa]]
 
