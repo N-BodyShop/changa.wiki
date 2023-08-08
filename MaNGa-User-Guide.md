@@ -53,6 +53,10 @@ copy everything in ''cee-test'' or ''tde-test'' to this directory.  Create a lin
 $ ln -s (changa-directory)/ChaNGa .
 </pre>
 
+Now you are ready to run.
+<pre>
+./ChaNGa +ppn (num_of_tasks) tde.param or cee.param
+</pre>
 
 
 ## Generate initial conditions for Sedov problem
