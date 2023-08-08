@@ -2,7 +2,7 @@
 
 [[Flatiron Quickstart]]
 
-[[Flatiron CFD‐summer school-Moving-mesh/MANGA Quickstart]]
+[[Flatiron CFD‐summer school-Moving-mesh MANGA Quickstart]]
 
 [[Obtaining ChaNGa]]
 
