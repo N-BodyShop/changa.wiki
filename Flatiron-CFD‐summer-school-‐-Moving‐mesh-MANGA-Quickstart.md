@@ -3,7 +3,8 @@
 [Simple 2-D Python Moving-mesh Code - template](https://colab.research.google.com/drive/1mJt519VTboxt-S1bJItKFhWWx9tphy0C?usp=sharing)
 
 [Simple 2-D Python Moving-mesh Code - solution](https://colab.research.google.com/drive/11oGLHbYtX7aWmtG5bg_NvgSU49vaRPnL?usp=sharing)
-# Make a directories for codes
+
+# Make a directories for ChaNGa/MANGA codes
 
 <pre>
     $ mkdir Codes
