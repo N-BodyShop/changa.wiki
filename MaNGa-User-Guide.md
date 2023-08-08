@@ -40,13 +40,13 @@ To generate the initial conditions for common envelope requires an installation 
 Create a work directory somewhere 
 
 <pre>
-$ cd <scratch-directory>/<test-case>
+$ cd \<scratch-directory\>/\<test-case\>
 </pre>
 
 copy everything in ''cee-test'' or ''tde-test'' to this directory.  Create a link to or copy ChaNGa there.
 
 <pre>
-$ ln -s <changa-directory>/ChaNGa .
+$ ln -s \<changa-directory\>/ChaNGa .
 </pre>
 
 
