@@ -25,15 +25,20 @@ To obtain the current stable release, 7.0.0, checkout the v7.0.0 tag:
 $ git checkout v7.0.0
 </pre>
 
-And now build Charm with the netlrts-linux machine layer:
+We need to use a rational compiler for this
 <pre>
-$ ./build ChaNGa multicore-linux-x86_64 --with-production "-j8"
+$ module load gcc
 </pre>
-Note: the ''ChaNGa'' argument in the above build script is an instruction to build all the charm++ libraries on which ChaNGa depends.  ChaNGa itself is built in the next step.  C++ is compute intensive to compile; appending a ''-jN'' where N is the number of cores on your system can significantly speed up the build process by compiling in parallel.
+
+And now build Charm with the multicore-linux machine layer:
+<pre>
+$ ./build ChaNGa multicore-linux-x86_64 "-j8"
+</pre>
+Note: the ''ChaNGa'' argument in the above build script is an instruction to build all the charm++ libraries on which ChaNGa depends.  ChaNGa itself is built in the next step.  C++ is compute intensive to compile; appending a ''-jN'' where N is the number of cores on your system can significantly speed up the build process by compiling in parallel. Usually most machines benefit from using the ''--with-production'' flag, but for some reason this does not work on rusty.
 
 # Obtaining and Building ChaNGa
 
-ChaNGa itself can also be downloaded from the N-Body Shop source archive using ''git''.  ChaNGa depends on a utility module which also needs to be downloaded.
+ChaNGa itself can also be downloaded from the N-Body Shop source archive using ''git''.  ChaNGa depends on a utility module which also needs to be downloaded.  This is the public branch, but you should contact the main developer to get access to the latest updates.
 
 <pre>
 git clone https://github.com/N-BodyShop/changa.git
