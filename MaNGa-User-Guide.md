@@ -59,6 +59,15 @@ Now you are ready to run.
 </pre>
 
 
+## Erratum
+
+For those who are running cee.param, you need to edit cee.param to disable bDoublePos and bDoubleVel if you want to use yt below
+
+<pre>
+#bDoublePos      = 1
+#bDoubleVel      = 1
+</pre>
+
 ## Generate initial conditions for Sedov problem
 
 in test-moving-mesh/ic-generator, make the initial conditions using
