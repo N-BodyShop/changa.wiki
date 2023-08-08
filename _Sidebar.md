@@ -2,7 +2,7 @@
 
 [[Flatiron Quickstart]]
 
-[[Flatiron Rusty MANGA Quickstart]]
+[[Flatiron CFD-summer school MANGA Quickstart]]
 
 [[Obtaining ChaNGa]]
 
