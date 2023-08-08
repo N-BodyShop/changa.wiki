@@ -27,7 +27,7 @@ $ git checkout v7.0.0
 
 And now build Charm with the netlrts-linux machine layer:
 <pre>
-$ ./build ChaNGa netlrts-linux-x86_64 --with-production
+$ ./build ChaNGa multicore-linux-x86_64 --with-production "-j8"
 </pre>
 Note: the ''ChaNGa'' argument in the above build script is an instruction to build all the charm++ libraries on which ChaNGa depends.  ChaNGa itself is built in the next step.  C++ is compute intensive to compile; appending a ''-jN'' where N is the number of cores on your system can significantly speed up the build process by compiling in parallel.
 
