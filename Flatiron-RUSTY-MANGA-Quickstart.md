@@ -45,14 +45,4 @@ This will create a directories named changa and utility. Move to the changa dire
 $ cd changa
 </pre>
 
-Now configure ChaNGa for the science you are simulating.  ChaNGa is always able to do simpler cases (e.g. dark matter only cosmology) based on the .param (parameter file) used to start the job.   We will additionally enable the galaxy formation code that would be suitable for cosmological galaxies and/or the AGORA isolated galaxy disk and use single executable for all tests.  We use GASOLINE2 SPH (hydrodynamics): Geometric Density Force, Diffusion, dt Adjusting and the Wendland kernel, the metal cooling module and superbubble feedback (note that Geometric Densisty Forces, Diffusion, and dt Adjusting are enabled by default, you do not need to use --enable-diffusion --enable-dtadjust --enable-gdforce )
-<pre>
-./configure --enable-cooling=metal --enable-superbubble --enable-wendland 
-
-</pre>
-A summary of the compile flags will be displayed when configure is finished.  Look out for ''WARNING''s which usually indicate a mis-typed option.  Now compile:
-<pre>
-make
-</pre>
-Again, a ''-j'' option will rung the compile in parallel.  The result will be two executables: ''charmrun'' and ''ChaNGa''.  ''charmrun'' is a helper program to start all parallel instances of ''ChaNGa'' and start them communicating with each other.
-
+Now configure ChaNGa for the science you are simulating.  Up to now you have done everything to run ChaNGa, but to use the moving mesh version go to the [MANGA Users Guide](https://github.com/N-BodyShop/changa/wiki/MaNGa-User-Guide).
