@@ -33,6 +33,24 @@ Note that cooling modules are needed to be specified.  In the above example `ad`
 
 `make -jN` where _N_ is the number of jobs will now build a moving mesh version of ChaNGa.  The first build will usually fail as there is a dependency that is not yet fixed in the Makefile.  Just do another make and you will be fine.
 
+## Running a simple common envelope or tidal disruption problem
+
+To generate the initial conditions for common envelope requires an installation of MESA, which is a pain.  Fortunately, we have two test cases in ''moving-mesh-ICs/test-cases'' in ''cee-test'' and ''tde-test''.  
+
+Create a work directory somewhere 
+
+<pre>
+$ cd <scratch-directory>/<test-case>
+</pre>
+
+copy everything in ''cee-test'' or ''tde-test'' to this directory.  Create a link to or copy ChaNGa there.
+
+<pre>
+$ ln -s <changa-directory>/ChaNGa .
+</pre>
+
+
+
 ## Generate initial conditions for Sedov problem
 
 in test-moving-mesh/ic-generator, make the initial conditions using
