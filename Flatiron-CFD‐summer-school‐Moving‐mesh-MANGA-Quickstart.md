@@ -1,10 +1,15 @@
 # 2-d Simple Python Code
 
+A simple 2-d python moving-mesh code to teach you the basics.  The [template](https://colab.research.google.com/drive/1mJt519VTboxt-S1bJItKFhWWx9tphy0C?usp=sharing) is the code with the exercises that you have to implement.  It already contains all the nuts and bolt of the voronoi tessellation done.  The [solution](https://colab.research.google.com/drive/11oGLHbYtX7aWmtG5bg_NvgSU49vaRPnL?usp=sharing) contains the same code, but now solved so that you can compare your work against mine.  
+
 [Simple 2-D Python Moving-mesh Code - template](https://colab.research.google.com/drive/1mJt519VTboxt-S1bJItKFhWWx9tphy0C?usp=sharing)
 
 [Simple 2-D Python Moving-mesh Code - solution](https://colab.research.google.com/drive/11oGLHbYtX7aWmtG5bg_NvgSU49vaRPnL?usp=sharing)
 
-# Make a directories for ChaNGa/MANGA codes
+# Building ChaNGa/MANGA from start to finish get stuff quickly running
+
+##Make a directories for ChaNGa/MANGA codes
+This step is optionally, but I do like puts all my codes in one directory off my home directory.
 
 <pre>
     $ mkdir Codes
@@ -31,7 +36,7 @@ To obtain the current stable release, 7.0.0, checkout the v7.0.0 tag:
 $ git checkout v7.0.0
 </pre>
 
-We need to use a rational compiler for this
+We need to use a rational compiler for this.  Sometimes you can use the default compiler, but on most hpc systems, you must run something like.
 <pre>
 $ module load gcc
 </pre>
@@ -40,7 +45,7 @@ And now build Charm with the multicore-linux machine layer:
 <pre>
 $ ./build ChaNGa multicore-linux-x86_64 "-j8"
 </pre>
-Note: the ''ChaNGa'' argument in the above build script is an instruction to build all the charm++ libraries on which ChaNGa depends.  ChaNGa itself is built in the next step.  C++ is compute intensive to compile; appending a ''-jN'' where N is the number of cores on your system can significantly speed up the build process by compiling in parallel. Usually most machines benefit from using the ''--with-production'' flag, but for some reason this does not work on rusty.
+Note: the ''ChaNGa'' argument in the above build script is an instruction to build all the charm++ libraries on which ChaNGa depends.  Please note that most machines will benefit from adding ''--with-production'' before "-j8", but it doesn't always work (cough, flatiron rusty, cough).  C++ is compute intensive to compile; appending a ''-jN'' where N is the number of cores on your system can significantly speed up the build process by compiling in parallel. Usually most machines benefit from using the ''--with-production'' flag, but for some reason this does not work on rusty.
 
 Now be sure to specific where the charm directory is
 
@@ -62,4 +67,4 @@ This will create a directories named changa and utility. Move to the changa dire
 $ cd changa
 </pre>
 
-Now configure ChaNGa for the science you are simulating.  Up to now you have done everything to run ChaNGa, but to use the moving mesh version go to the [MANGA Users Guide](https://github.com/N-BodyShop/changa/wiki/MaNGa-User-Guide).
+Now configure ChaNGa for the science you are simulating.  Up to now you have done everything to run ChaNGa, but to use the moving mesh version you can use the [MANGA Users Guide](https://github.com/N-BodyShop/changa/wiki/MaNGa-User-Guide). Or continue with the quickstart below.
