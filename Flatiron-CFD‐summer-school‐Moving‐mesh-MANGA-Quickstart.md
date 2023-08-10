@@ -125,7 +125,11 @@ For those who are running cee.param, you need to edit cee.param to disable bDoub
 ## Plotting and Analysis
 
 [YT](https://yt-project.org) has been the analysis framework that is useful for analyzing and visualizing simulation outputs. See the yt webpage for information on how to install it. For the case of flatiron rusty, loading python using
-'''
+<pre>
 module load python
-'''
-loads yt
+</pre>
+loads yt as well.  Both ''cee-test'' and ''tde-test'' has a file called ''plot.py'' to plot things.  Just run it using
+<pre>
+python plot.py
+</pre>
+Look in the [MANGA users guide](https://github.com/N-BodyShop/changa/wiki/MaNGa-User-Guide) for more details.
