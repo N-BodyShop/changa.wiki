@@ -1,3 +1,13 @@
+Table of Contents
+=================
+* [2-D simple python code](#python)
+* [Building Charm++](#Preliminaries)
+* [Building ChaNGa/MANGA](#compile)
+* [Running a Test Problem](#running)
+* [Plotting](#plotting)
+
+
+
 # 2-d Simple Python Code
 
 A simple 2-d python moving-mesh code to teach you the basics.  The [template](https://colab.research.google.com/drive/1mJt519VTboxt-S1bJItKFhWWx9tphy0C?usp=sharing) is the code with the exercises that you have to implement.  It already contains all the nuts and bolt of the voronoi tessellation done.  The [solution](https://colab.research.google.com/drive/11oGLHbYtX7aWmtG5bg_NvgSU49vaRPnL?usp=sharing) contains the same code, but now solved so that you can compare your work against mine.  
