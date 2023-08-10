@@ -122,3 +122,10 @@ For those who are running cee.param, you need to edit cee.param to disable bDoub
 #bDoubleVel      = 1
 </pre>
 
+## Plotting and Analysis
+
+[YT](https://yt-project.org) has been the analysis framework that is useful for analyzing and visualizing simulation outputs. See the yt webpage for information on how to install it. For the case of flatiron rusty, loading python using
+'''
+module load python
+'''
+loads yt
