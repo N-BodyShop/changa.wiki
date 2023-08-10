@@ -16,7 +16,7 @@ This step is optionally, but I do like puts all my codes in one directory off my
     $ cd Codes
 </pre>
 
-# Obtaining and Building Charm++
+## Obtaining and Building Charm++
 
 ChaNGa is built on the 
 [Charm++](http://charm.cs.uiuc.edu/software) parallel library and runtime system. Version 7.0.0 is assumed for this workshop.  It can be downloaded directly from the Charm group's source archive using the Git version control system.
@@ -53,7 +53,9 @@ Now be sure to specific where the charm directory is
 $ export CHARM_DIR=$HOME/Codes/charm
 </pre>
 
-# Obtaining and Building ChaNGa
+## Building and Running ChaNGa
+
+### Obtaining and Building ChaNGa
 
 ChaNGa itself can also be downloaded from the N-Body Shop source archive using ''git''.  ChaNGa depends on a utility module which also needs to be downloaded.  This is the public branch, but you should contact the main developer to get access to the latest updates.
 
@@ -68,3 +70,55 @@ $ cd changa
 </pre>
 
 Now configure ChaNGa for the science you are simulating.  Up to now you have done everything to run ChaNGa, but to use the moving mesh version you can use the [MANGA Users Guide](https://github.com/N-BodyShop/changa/wiki/MaNGa-User-Guide). Or continue with the quickstart below.
+
+### Compiling ChaNGa/MANGA
+
+In the changa directory, checkout the proper branch
+
+`git checkout moving-mesh`
+
+Enable moving mesh with the configure command:
+
+`./configure --enable-moving-mesh --enable-cooling=ad`
+
+Note that cooling modules are needed to be specified.  In the above example `ad` specifies _adiabatic_ cooling.
+
+`ad` is the usual preference and works with other modules including radiation (`--enable-radiation`) and GR (`--enable-gr`). Please note that GR is not yet publicly available. 
+
+Now make it
+
+`make -jN` 
+
+where _N_ is the number of jobs will now build a moving mesh version of ChaNGa.  The first build will usually fail as there is a dependency that is not yet fixed in the Makefile.  Just do another make and you will be fine.
+
+## Running a simple common envelope or tidal disruption problem
+
+To generate the initial conditions for common envelope requires an installation of MESA, which is a pain.  Fortunately, we have two test cases in ''moving-mesh-ICs/test-cases'' in ''cee-test'' and ''tde-test''.  
+
+Create a work directory somewhere 
+
+<pre>
+$ cd (scratch-directory)/(test-case)
+</pre>
+
+copy everything in ''cee-test'' or ''tde-test'' to this directory.  Create a link to or copy ChaNGa there.
+
+<pre>
+$ ln -s (changa-directory)/ChaNGa .
+</pre>
+
+Now you are ready to run.
+<pre>
+./ChaNGa +ppn (num_of_tasks) tde.param or cee.param
+</pre>
+
+
+## Erratum
+
+For those who are running cee.param, you need to edit cee.param to disable bDoublePos and bDoubleVel if you want to use yt below
+
+<pre>
+#bDoublePos      = 1
+#bDoubleVel      = 1
+</pre>
+
