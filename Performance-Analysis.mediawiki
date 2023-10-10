@@ -1,8 +1,8 @@
-The Charm++ runtime system has tools to help analyze parallel performance. The main tool is ''Projections''. The start of a [http://charm.cs.uiuc.edu/tutorial/Projections.htm Projections tutorial] is on the Charm++ site, but it is very minimal. Therefore, I'm including more extensive notes here. As of 4/17/09, the scalability of the visualization tool limits one to less than about 8,000 processors. Further scalability is work in progress.
+The Charm++ runtime system has tools to help analyze parallel performance. The main tool is ''Projections''. The use of projections is described in [https://charm.readthedocs.io/en/latest/projections/manual.html the Charm++ manual].  A key step for getting projections data is adding the "--enable-tracing" flag to the charm build command
 
 == Compiling for Projections ==
  
-Actually this is just linking. Uncomment the "-tracemode projections" on the LDFLAGS line in the Makefile and relink to create an executable that will generate performance information. Adding "-tracemode summary" will generate summary performance information.
+The "configure" script has an "--enable-projections" option which adds link options to enable ChaNGa to produce projections data when it is run.
 
 == Running for Projections ==
  
