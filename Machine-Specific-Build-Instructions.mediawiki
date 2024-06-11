@@ -321,61 +321,24 @@ Before running <code>./configure</code> and <code>make</code> to build ChaNGa it
 <br>
 For full loading run changa with 243 threads per node
 
-== Knights Landing cluster (Stampede 2 at TACC) ==
+== Omni-Path/Intel cluster (Stampede 3 at TACC) ==
 
-The interconnect on the Stampede 2 KNL cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
-*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2 -axMIC-AVX512</code>
-The final two flags compiles code for both the Haswell login node (needed for the compile tools) and the KNL.  When configuring ChaNGa, enable AVX2 (<code>--enable-avx</code>) to take advantage of the KNL floating point units.  Also add <code>-xCORE-AVX2 -axMIC-AVX512</code> to the C/C++ compiler flags in the Makefile.
+The interconnect on the Stampede 3 cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
 
-Since this is an MPI build, ChaNGa can be executed from within a batch script.  The Omnipath network requires more CPU for communication, so multiple processes/node is helpful.  Four processes/node can be specified in the sbatch command with a "-N nnn" argument where "nnn" is the total tasks divided by four.  E.g. for a job running on 8 nodes, use <code>sbatch -n 32 -N 8 xxx.qsub</code>.  Then in the script, ChaNGa is executed with:
-
-*:<code>ibrun ./ChaNGa ++ppn 16 xxx.param</code>
-
-Thread layout on the KNL chip may be important for performance.  To divide the chip into four equal quadrants (this is close to, but not quite how the hardware is laid out) add the following options:
-*:<code>+setcpuaffinity +commap 0,17,34,51 +pemap 1-16,18-33,35-50,52-67</code>
-
-Hyperthreading may also help.  To use two hyperthreads per core (note that this will have 128 threads total on a node), the command would be:
-
-*:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 0,17,34,51 +pemap 1-16+68,18-33+68,35-50+68,52-67+68 xxx.param</code>
-
-Yes, this is painful.  It is hoped that future versions of Charm++ will make hyperthreading syntax easier.
-
-Update from Jim Phillips, NAMD developer: It's a bad idea to split tiles across SMP nodes, so the pemaps should start on even PEs.  Furthermore, the comm threads can be anywhere on the chip since they are going to the network anyway.  His preferred map is therefore:
-
-*:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 64-67 +pemap 0-63+68 xxx.param</code>
-
-Furthermore, recalling that the Intel Openfabric network needs a lot of CPU, the following gives more communication processors:
-
-*:<code>ibrun ./ChaNGa ++ppn 20 +setcpuaffinity +commap 60-65 +pemap 0-59+68 xxx.param</code>
-
-In this case there will be 6 mpi tasks per physical KNL node, e.g. the sbatch command will be something like <code>sbatch -n 30 -N 5 xxx.job</code>, where "30" is the total number of tasks, and 5 is the number of nodes, each of which is running 6 tasks.
-
-== Skylake cluster (Stampede 2 at TACC) ==
-
-Stampede2 also includes a Skylake partition.  Much of the description for the KNL partition holds here since the interconnect is the same, but details of the processors are quite different.  Build the MPI target of charm with:
-
-*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production</code>
+*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production --march=skylake</code>
 
 *: configure ChaNGa with the <code>--enable-avx</code> flag.
 
-After configuring ChaNGa, edit the Makefile to add <code>-xCORE-AVX2</code> flag to the <code>opt_flag</code> line.
-The <code>-xCORE-AVX2</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.
+After configuring ChaNGa, edit the Makefile to add <code>-march=skylake</code> flag to the <code>opt_flag</code> line.
+The <code>-march=skylake</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.  The Skylakes (SKX) are the lowest common denominator on the Stampede 3 system.  If you are going to be running exclusively on the Icelake (ICX) or Sapphire Rapids (SPR) nodes, the <code>-march</code> flag can be changed accordingly.
 
-The Skylake nodes have two sockets on each node, so having 2 SMP processes per node helps with performance.  Be aware that the mapping betweens cores and sockets is different than most other machines: all the even numbered cores are on one socket and all the odd numbered cores are on the other.  For good performance all the threads of an SMP process should be on a single core, so a typical  run command would be:
+All the compute nodes have two sockets on each node, so having at least 2 SMP processes per node helps with performance.  Be aware that the mapping betweens cores and sockets is different than most other machines: all the even numbered cores are on one socket and all the odd numbered cores are on the other.  For good performance all the threads of an SMP process should be on a single core, so a typical run command (on a Skylake (spx) partition) would be:
 
 *:<code>ibrun ./ChaNGa ++ppn 23 +setcpuaffinity +commap 0,1 +pemap 2-46:2,3-47:2 xxx.param</code>
 
 In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatch command will be something like <code>sbatch -n 10 -N 5 xxx.job</code>, where "10" is the total number of tasks, and 5 is the number of nodes, each of which is running 2 tasks.  Within a given node, the first task will use core 0 to communicate, and cores 2, 4, 6, ..., 46 as workers, while the second task will use core 1 to communicate, and cores 3, 5, 7, ..., 47 as workers.  If your simulation has a lot of communication, you might get better performance with more commication threads, which means more tasks.  To run 4 mpi tasks per physical Skylake node, the sbatch command will be something like: <code>sbatch -n 20 -N 5 xxx.job</code>, so there are now 20 total tasks on 5 nodes, and each node will run 4 tasks.  To get an efficient thread layout, the run command would be:
 
 *: <code>ibrun ./ChaNGa ++ppn 11 +setcpuaffinity +commap 0,24,1,25 +pemap 2-22:2,26-46:2,3-23:2,27-47:2 xxx.param</code>
-
-== IBM Bluegene/L (frost at NCAR) ==
-
-Use <code>./build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>./build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
-
-This architecture does not come with an XDR library which ChaNGa uses for machine  independent output.  For this machine a compiled version of the XDR library is provided on our distribution site.  Download the file xdr.tgz from the distribution site [http://faculty.washington.edu/trq/hpcc/distribution/changa/] and unpack it in the ChaNGa directory.  The configure script for ChaNGa will then detect it and link to it appropriately.
-
-Previous problems with linking in the XDR library have been fixed.
 
 == UW clusters ==
 
@@ -452,6 +415,62 @@ The main difference is that the intel mpi compiler must be loaded with a slightl
 module load stf/mpich/4.0a2
 
 = Retired Machines =
+
+== Knights Landing cluster (Stampede 2 at TACC) ==
+
+The interconnect on the Stampede 2 KNL cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
+*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -xCORE-AVX2 -axMIC-AVX512</code>
+The final two flags compiles code for both the Haswell login node (needed for the compile tools) and the KNL.  When configuring ChaNGa, enable AVX2 (<code>--enable-avx</code>) to take advantage of the KNL floating point units.  Also add <code>-xCORE-AVX2 -axMIC-AVX512</code> to the C/C++ compiler flags in the Makefile.
+
+Since this is an MPI build, ChaNGa can be executed from within a batch script.  The Omnipath network requires more CPU for communication, so multiple processes/node is helpful.  Four processes/node can be specified in the sbatch command with a "-N nnn" argument where "nnn" is the total tasks divided by four.  E.g. for a job running on 8 nodes, use <code>sbatch -n 32 -N 8 xxx.qsub</code>.  Then in the script, ChaNGa is executed with:
+
+*:<code>ibrun ./ChaNGa ++ppn 16 xxx.param</code>
+
+Thread layout on the KNL chip may be important for performance.  To divide the chip into four equal quadrants (this is close to, but not quite how the hardware is laid out) add the following options:
+*:<code>+setcpuaffinity +commap 0,17,34,51 +pemap 1-16,18-33,35-50,52-67</code>
+
+Hyperthreading may also help.  To use two hyperthreads per core (note that this will have 128 threads total on a node), the command would be:
+
+*:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 0,17,34,51 +pemap 1-16+68,18-33+68,35-50+68,52-67+68 xxx.param</code>
+
+Yes, this is painful.  It is hoped that future versions of Charm++ will make hyperthreading syntax easier.
+
+Update from Jim Phillips, NAMD developer: It's a bad idea to split tiles across SMP nodes, so the pemaps should start on even PEs.  Furthermore, the comm threads can be anywhere on the chip since they are going to the network anyway.  His preferred map is therefore:
+
+*:<code>ibrun ./ChaNGa ++ppn 32 +setcpuaffinity +commap 64-67 +pemap 0-63+68 xxx.param</code>
+
+Furthermore, recalling that the Intel Openfabric network needs a lot of CPU, the following gives more communication processors:
+
+*:<code>ibrun ./ChaNGa ++ppn 20 +setcpuaffinity +commap 60-65 +pemap 0-59+68 xxx.param</code>
+
+In this case there will be 6 mpi tasks per physical KNL node, e.g. the sbatch command will be something like <code>sbatch -n 30 -N 5 xxx.job</code>, where "30" is the total number of tasks, and 5 is the number of nodes, each of which is running 6 tasks.
+
+== Skylake cluster (Stampede 2 at TACC) ==
+
+Stampede2 also includes a Skylake partition.  Much of the description for the KNL partition holds here since the interconnect is the same, but details of the processors are quite different.  Build the MPI target of charm with:
+
+*:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production</code>
+
+*: configure ChaNGa with the <code>--enable-avx</code> flag.
+
+After configuring ChaNGa, edit the Makefile to add <code>-xCORE-AVX2</code> flag to the <code>opt_flag</code> line.
+The <code>-xCORE-AVX2</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.
+
+The Skylake nodes have two sockets on each node, so having 2 SMP processes per node helps with performance.  Be aware that the mapping betweens cores and sockets is different than most other machines: all the even numbered cores are on one socket and all the odd numbered cores are on the other.  For good performance all the threads of an SMP process should be on a single core, so a typical  run command would be:
+
+*:<code>ibrun ./ChaNGa ++ppn 23 +setcpuaffinity +commap 0,1 +pemap 2-46:2,3-47:2 xxx.param</code>
+
+In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatch command will be something like <code>sbatch -n 10 -N 5 xxx.job</code>, where "10" is the total number of tasks, and 5 is the number of nodes, each of which is running 2 tasks.  Within a given node, the first task will use core 0 to communicate, and cores 2, 4, 6, ..., 46 as workers, while the second task will use core 1 to communicate, and cores 3, 5, 7, ..., 47 as workers.  If your simulation has a lot of communication, you might get better performance with more commication threads, which means more tasks.  To run 4 mpi tasks per physical Skylake node, the sbatch command will be something like: <code>sbatch -n 20 -N 5 xxx.job</code>, so there are now 20 total tasks on 5 nodes, and each node will run 4 tasks.  To get an efficient thread layout, the run command would be:
+
+*: <code>ibrun ./ChaNGa ++ppn 11 +setcpuaffinity +commap 0,24,1,25 +pemap 2-22:2,26-46:2,3-23:2,27-47:2 xxx.param</code>
+
+== IBM Bluegene/L (frost at NCAR) ==
+
+Use <code>./build ChaNGa mpi-bluegenel -O3</code> to compile charm++ with the GCC compiler and bluegene specific communication library, or <code>./build ChaNGa mpi-bluegenel xlc</code> to compile charm++ with the IBM C compiler and a bluegene specific communication library.  The IBM C compiler (v. 9) introduces bugs at high optimizations, so beware.
+
+This architecture does not come with an XDR library which ChaNGa uses for machine  independent output.  For this machine a compiled version of the XDR library is provided on our distribution site.  Download the file xdr.tgz from the distribution site [http://faculty.washington.edu/trq/hpcc/distribution/changa/] and unpack it in the ChaNGa directory.  The configure script for ChaNGa will then detect it and link to it appropriately.
+
+Previous problems with linking in the XDR library have been fixed.
 
 == SDSC comet ==
 
