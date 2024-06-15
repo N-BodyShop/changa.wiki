@@ -308,19 +308,6 @@ to get an interactive session.
 * Configure ChaNGa with <code>./configure --with-cuda --with-cuda-level=70</code>.  The 70 level is for the V100 GPU.
 * Compile ChaNGa with <code>make</code>.
 
-=== Xeon Phi cluster: mpi-linux-x86_64-mic-smp ===
-
-Intel MPI library is required to compile for MIC<br>
-Load it up with:
-*:<code>module load impi</code>
-
-Then build:
-*:<code>./build ChaNGa mpi-linux-x86_64 smp mic --with-production</code>
-<br>
-Before running <code>./configure</code> and <code>make</code> to build ChaNGa itself make sure to be on a node with coprocessor access.
-<br>
-For full loading run changa with 243 threads per node
-
 == Omni-Path/Intel cluster (Stampede 3 at TACC) ==
 
 The interconnect on the Stampede 3 cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
