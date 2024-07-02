@@ -39,11 +39,11 @@ See [https://charm.readthedocs.io/en/latest/charm++/manual.html#smp-options the 
 
 For a single multicore machine, ChaNGa can be built to utilize all the cores.  In this case build charm with
 <pre>
-./build ChaNGa multicore-linux64
+./build ChaNGa multicore-linux-x86_64
 </pre>
 or
 <pre>
-./build ChaNGa multicore-linux32
+./build ChaNGa multicore-linux-i386
 </pre>
 depending on whether you are running 64 bit or 32 bit linux.  Then configure and make ChaNGa.
 
