@@ -152,7 +152,7 @@ Then the macro DUSTYGAS will be defined.  Any code such as this will be included
 2. In configure.ac add this:
 ```bash
 # DUSTYGAS
-ARG_ENABLE([dustygas], [Enable dusty gas]), [FLAG_DUSTYGAS], [-DDUSTYGAS], [no])
+ARG_ENABLE([dustygas], [Enable dusty gas], [FLAG_DUSTYGAS], [-DDUSTYGAS], [no])
 ```
 The arguments to `ARG_ENABLE` are: the name of the option, a description, the Makefile variable, the variable's value if it's enabled, and the default state.
 Make sure to place this in the right section (where all the other such
