@@ -144,7 +144,7 @@ do
         echo host $i >> nodelist
 done
 
-./charmrun.smp +p 504 ./ChaNGa.smp ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 +IBVBlockAllocRatio 1024 +IBVBlockThreshold 11 XXX.param
+./charmrun.smp +p 504 ./ChaNGa.smp +nodelist ./nodelist ++ppn 63 +setcpuaffinity +commap 0,64 +pemap 1-63,65-127 +IBVBlockAllocRatio 1024 +IBVBlockThreshold 11 XXX.param
 
 </pre>
 
@@ -255,7 +255,7 @@ for i in `cat $PBS_NODEFILE` ; do
    echo host $i >> nodelist
 done
 </pre>
-to create <code>nodelist</code>.  ChaNGa can then be started with <code>charmrun +p 2 ChaNGa simulation.param</code>
+to create <code>nodelist</code>.  ChaNGa can then be started with <code>charmrun +p 2 ChaNGa +nodelist ./nodelist simulation.param</code>
 
 For SLURM systems the above <code>nodelist</code> generation script can be written as:
 <pre>
