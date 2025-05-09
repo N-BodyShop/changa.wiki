@@ -330,6 +330,9 @@ done
 </pre>
 where wproc is the number of worker processors and the "SMP flags" are the flags needed for thread number and placement described above.
 
+Vista jobs can be run on the UCX layer (but see caveats about UCX above.) In this case, build charm with <code>/build ChaNGa ucx-linux-arm8 cuda smp -j8 --with-production</code>.
+To run with UCX, use the <code>charmrun.smp</code> utility, similar to verbs, but there is no need to construct a nodelist or use the <code>++nodelist</code> option.
+
 == Omni-Path/Intel cluster (Stampede 3 at TACC) ==
 
 The interconnect on the Stampede 3 cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
