@@ -312,6 +312,24 @@ to get an interactive session.
 * Configure ChaNGa with <code>./configure --with-cuda --with-cuda-level=70</code>.  The 70 level is for the V100 GPU.
 * Compile ChaNGa with <code>make</code>.
 
+=== TACC Vista ===
+
+This is an infiniband machine with NVidia "grace-hopper" nodes.  "grace" is a 72 core ARM CPU chip, and "hopper" is a CUDA level 9.0 GPU.
+To compile the verbs layer in charm:
+* Checkout the "main" branch that has the ARM8 verbs port (added October, 2024).
+* Build charm with <code>./build ChaNGa verbs-linux-arm8 cuda smp -j8 --with-production</code>
+* Configure ChaNGa with <code>./configure --with-cuda --with-cuda-level=90 --enable-gpu-local-tree-walk CPPFLAGS="-march=native"</code>
+* Compile ChaNGa with <code>make</code>
+
+ChaNGa can be run with the <code>charmrun.smp</code> script.  In the job file use the following shell commands:
+<pre>
+for n in `echo $SLURM_NODELIST | scontrol show hostnames`; do
+    echo "host $n cpus 144" >> nodelist.$SLURM_JOBID
+done
+./charmrun.smp +p $wproc ++nodelist nodelist.$SLURM_JOBID ./ChaNGa.smp <SMP flags> xxx.param
+</pre>
+where wproc is the number of worker processors and the "SMP flags" are the flags needed for thread number and placement described above.
+
 == Omni-Path/Intel cluster (Stampede 3 at TACC) ==
 
 The interconnect on the Stampede 3 cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
