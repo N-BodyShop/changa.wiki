@@ -5,7 +5,7 @@ Start with the [overview](https://github.com/N-BodyShop/changa/wiki/ChaNGa) or r
 
 Please report issues using [the ChaNGa github issue page.](https://github.com/N-BodyShop/changa/issues)
 
-Also see the [internal code documentation](http://www-hpcc.astro.washington.edu/doxygen/changa/html).
+Also see the [internal code documentation](http://hpcc.astro.washington.edu/doxygen/changa/html).
 
 ## Developing ChaNGa
 For some tutorials and information on developing/editing ChaNGa, go to our [Developer's Guide](https://github.com/N-BodyShop/changa/wiki/Developer's-Guide).
