@@ -113,10 +113,11 @@ Download the latest Charm with:
 
     git clone http://github.com/UIUC-PPL/charm.git
 
-It is best to make sure you compile the most up-to-date stable release.  (**As of July, 2025 this is NOT recommended: an important bug fix was applied, so you should use the main development branch as shown below**)
-So before you compile, from within the charm directory do:
+It is best to make sure you compile the most up-to-date stable release.  So before you compile, from within the charm directory do:
+(**As of July, 2025 this is NOT recommended: an important bug fix was applied, so you should use the main development branch as shown below**)
 
-    git checkout v7.0.0
+
+    (** DON'T USE **) git checkout v7.0.0
 
 However, if you are looking for the latest/greatest performance enhancements, or you are using the development version of ChaNGa,  you may need to use the development branch.  In this case do:
 
