@@ -39,3 +39,44 @@ The grackle cooling module adds a few run-time options to ChaNGa that get passed
 * `metal_cooling` (command line `+metal_cooling`): See the grackle documentation.  Default is 1.
 * `UVbackground` (command line `+UVbackground`): See the grackle documentation.  Default is 1.
 
+# Machine Specific Grackle Instructions
+
+## PSC Bridges-2
+
+Begin by loading the following modules:
+	`phdf5/1.12.1-mvapich2-2.3.5-gcc8.3.1`
+	`mvapich2/2.3.5-gcc8.3.1`
+	`python/2.7`
+	`gcc8.3.1`
+	
+In the grackle directory, build grackle with the command:
+<pre>
+cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=. -DBUILD_SHARED_LIBS=ON -B build
+</pre>
+with appropriate changes to the desired install directory (.) and build directory (build). Then run 
+<pre>
+cmake --build build\
+cmake --install build\
+</pre>
+again replacing "build" with the chosen build directory. 
+
+Next, in the charm++ directory, build charm with:
+<pre>
+./buildold ChaNGa verbs-linux-x86_64 smp -j8 --with-production
+</pre>
+	 
+Finally, in the ChaNGa directory, configure ChaNGa with:
+<pre>
+CPPFLAGS="-I (path to grackle "include" directory)" 
+LDFLAGS="-L(path to the grackle "lib64" directory) -L/opt/packages/phdf5/1.12.1-mvapich2-2.3.5-gcc8.3.1/lib" 
+./configure --enable-cooling=grackle
+</pre>
+and any other desired ChaNGa options. The path to 1.12.1-mvapich2-2.3.5-gcc8.3.1/lib is very important, as ChaNGa will link to a different version of hdf5 and produce errors at runtime if this is not specified. Finally:
+<pre>
+make
+</pre>	
+In the slurm script, be sure to load phdf5/1.12.1-mvapich2-2.3.5-gcc8.3.1 and mvapich2/2.3.5-gcc8.3.1, and include the line:
+<pre>
+LD_LIBRARY_PATH=$LD_LIBRARY_PATH:"(path to the grackle "lib64" directory)"
+</pre>
+before calling ChaNGa.
