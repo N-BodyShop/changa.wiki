@@ -47,7 +47,6 @@ Begin by loading the following modules:
 	`phdf5/1.12.1-mvapich2-2.3.5-gcc8.3.1`
 	`mvapich2/2.3.5-gcc8.3.1`
 	`python/2.7`
-	`gcc8.3.1`
 	
 In the grackle directory, build grackle with the command:
 <pre>
