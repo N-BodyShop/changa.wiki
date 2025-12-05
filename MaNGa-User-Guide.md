@@ -86,7 +86,7 @@ This will only take a few minutes.
 
 # Compiling with MESA
 
-MANGA works well with the equations of state and nuclear burnning networks from the MESA code (release 15140). It may work with later releases, but at some point the API was modified and so the latest release will probably not work. 
+MANGA works well with the equations of state and nuclear burnning networks from the MESA code (release [15140](https://zenodo.org/records/4311514)). It may work with later releases, but at some point the API was modified and so the latest release will probably not work. 
 
 To get it work, download MESA r15140 and the associated mesasdk.  Compile MESA with the mesasdk.  Then compile charm++ with the architecture multicore-linux-x86_64. Use this charm++ to compile changa as described below. 
 
