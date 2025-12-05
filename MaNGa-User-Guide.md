@@ -90,6 +90,8 @@ MANGA works well with the equations of state and nuclear burnning networks from 
 
 To get it work, download MESA r15140 and the associated [mesasdk](http://user.astro.wisc.edu/~townsend/static.php?ref=mesasdk).  The version of the mesasdk is [20.12.1](http://user.astro.wisc.edu/~townsend/resource/download/mesasdk/mesasdk-x86_64-linux-20.12.1.tar.gz). Compile MESA with the mesasdk.  Then compile charm++ with the architecture multicore-linux-x86_64. Use this charm++ to compile changa as described below. 
 
+Please note that by doing so, you may only run in single node mode -- to run in multinode mode, you need to compile MESA with the appropriate mpi compiler -- this has never worked completely for me.
+
 To enable mesa in ChaNGa be sure to set `MESA_DIR`
 
 `export MESA_DIR=<mesa directory>`
