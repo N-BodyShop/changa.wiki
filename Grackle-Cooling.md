@@ -66,8 +66,8 @@ Next, in the charm++ directory, build charm with:
 	 
 Finally, in the ChaNGa directory, configure ChaNGa with:
 <pre>
-CPPFLAGS="-I (path to grackle "include" directory)" 
-LDFLAGS="-L(path to the grackle "lib64" directory) -L/opt/packages/phdf5/1.12.1-mvapich2-2.3.5-gcc8.3.1/lib" 
+export CPPFLAGS="-I (path to grackle "include" directory)" 
+export LDFLAGS="-L(path to the grackle "lib64" directory) -L/opt/packages/phdf5/1.12.1-mvapich2-2.3.5-gcc8.3.1/lib" 
 ./configure --enable-cooling=grackle
 </pre>
 and any other desired ChaNGa options. The path to 1.12.1-mvapich2-2.3.5-gcc8.3.1/lib is very important, as ChaNGa will link to a different version of hdf5 and produce errors at runtime if this is not specified. Finally:
