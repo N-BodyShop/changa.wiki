@@ -335,14 +335,15 @@ To run with UCX, use the <code>charmrun.smp</code> utility, similar to verbs, bu
 
 == Omni-Path/Intel cluster (Stampede 3 at TACC) ==
 
-The interconnect on the Stampede 3 cluster uses the Intel OmniPath architecture which does not work well with the verbs API.  Use an MPI build instead:
+<b>2026 update:</b>  It appears the best MPI implementation on Stampede3 for ChaNGa is the OpenMPI implementation. Access it by loading the correct modules: <code>module load gcc/15.1.0</code> and <code>module load openmpi/5.0.8</code> 
+
+The interconnect on the Stampede 3 cluster uses the Intel OmniPath architecture which does not work with the verbs API.  Use an MPI build instead:
 
 *:<code>./build ChaNGa mpi-linux-x86_64 smp mpicxx --with-production -march=skylake</code>
 
-*: configure ChaNGa with the <code>--enable-avx</code> flag.
+*: configure ChaNGa with the <code>--enable-avx</code> flag and with <code>CPPFLAGS="-march=skylake -mtune=skylake"</code>.
 
-After configuring ChaNGa, edit the Makefile to add <code>-march=skylake</code> flag to the <code>opt_flag</code> line.
-The <code>-march=skylake</code> flag allows ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.  The Skylakes (SKX) are the lowest common denominator on the Stampede 3 system.  If you are going to be running exclusively on the Icelake (ICX) or Sapphire Rapids (SPR) nodes, the <code>-march</code> flag can be changed accordingly.
+These flags allow ChaNGa to take advantage of the AVX2 vector instructions to calculate gravity.  The Skylakes (SKX) are the lowest common denominator on the Stampede 3 system.  If you are going to be running exclusively on the Icelake (ICX) or Sapphire Rapids (SPR) nodes, the <code>-march</code> flag can be changed accordingly.
 
 All the compute nodes have two sockets on each node, so having at least 2 SMP processes per node helps with performance.  Be aware that the mapping betweens cores and sockets is different than most other machines: all the even numbered cores are on one socket and all the odd numbered cores are on the other.  For good performance all the threads of an SMP process should be on a single core, so a typical run command (on a Skylake (spx) partition) would be:
 
