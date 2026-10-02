@@ -123,15 +123,15 @@ In September, 2026 the charm++ group has released (currently in "beta") a versio
 Since this is still experimental, the build process is a litte more complicated.  First you need to clone the charm repository from github:
 <code>git clone --recurse-submodules https://github.com/charmplusplus/charm</code>
 and checkout the experimental branch:
-<code>git checkout reviewed-with-reconverse</code>
+<pre>git checkout reviewed-with-reconverse</pre>
 Generally no special modules are needed other than a C compiler, but if the "libfabric" module is available, load it.  Build the charm++ compiler with the command:
-<code>./build charm++ reconverse-linux-x86_64 --with-production --enable-lbuserdata</code>
+<pre>./build charm++ reconverse-linux-x86_64 --with-production --enable-lbuserdata</pre>
 Note that the "ChaNGa" special target is not yet available in this version, so some extra steps are needed.  While still in the charm directory, build the extra libraries that ChaNGa needs with:
-<code>cd src/libs/ck-libs/cache; make clean; make; cd ../liveViz; make clean; make</code>
+<pre>cd src/libs/ck-libs/cache; make clean; make; cd ../liveViz; make clean; make</pre>
 Now you can configure and make ChaNGa as usual.  Note that no "charmrun" script is produced (which currently means you might get an error about symbolic links, this can be ignored.)
 
 The resulting <code>ChaNGa.smp</code> executable can be run as a single process, but is usually run inside a batch script with the system's jobs launcher.  On SLURM systems (most of the machines below; the example here is from PSC Bridges) a launch command inside your slurm script will look like:
-<code>srun -N 2 -n 4 --mpi=pmi2 ./ChaNGa.smp +ppn 63 +setcpuaffinity +pemap 1-63,65-127 XXX.param</code>
+<pre>srun -N 2 -n 4 --mpi=pmi2 ./ChaNGa.smp +ppn 63 +setcpuaffinity +pemap 1-63,65-127 XXX.param</pre>
 Bridges2 has 128 cores per host with 64 cores per CPU socket.  This command runs on 2 hosts with 2 processes per host (one process per socket) for a total of 4 processes.  The <code>--mpi</code> argument points to a library that does the process start up, and this can change from machine to machine.  <code>srun --mpi=list</code> can tell you what startup libraries are available on a given machine.  Note that the <code>+ppn</code> now uses just one "+" not two.  There is no "+commap" argument, however I have left one core unused on each socket.  The unused core can handle system processes, so leaving it free generally helps performance.
 
 === PSC Bridges-2 ===
