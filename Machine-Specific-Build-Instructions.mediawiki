@@ -1,4 +1,4 @@
-Specific instructions for [[ChaNGa]] builds on various parallel architectures are documented below.  Preferred Charm++ build options are noted.  If the machine corresponds to a NSF XSEDE or other national facility, the particular machine will be noted.
+Specific instructions for [[ChaNGa]] builds on various parallel architectures are documented below.  Preferred Charm++ build options are noted.  If the machine corresponds to a NSF ACCESS or other national facility, the particular machine will be noted.
 
 == x86_64 Linux Workstation Cluster ==
 
@@ -116,6 +116,23 @@ As of v3.3, the GPU build of ChaNGa can run in SMP mode (one process, multiple t
 
 On an infiniband cluster there are two options for building ChaNGa.  The most straightforward option is using MPI (the mpi-linux-x86_64 build below), but occasionally the verbs-linux-x86_64 build may work better.
 
+=== Experimental: reconverse machine layer
+
+In September, 2026 the charm++ group has released (currently in "beta") a version with a rewrite of its message passing layer with 1) better maintainability (less lines of code) and 2) better support for messaging on wide SMP machines.  It has been shown to perform well on Infinband machines (most machines available to us) and Cray Slingshot machines (NCSA Delta and ORNL Frontier).  Experiments on Frontera at the 2000 core scale show a 10-30% performance improvement.  At least part of this improvement is the elimination of the "comm" thread since all threads can now send messages.  Elimination of the "comm" thread bottleneck also means that the code performs well with "wider" processes, i.e., more threads per process and fewer process per host.  For more information see: https://github.com/charmplusplus/reconverse/wiki/How-to-run-Charm-with-reconverse
+
+Since this is still experimental, the build process is a litte more complicated.  First you need to clone the charm repository from github:
+<code>git clone --recurse-submodules https://github.com/charmplusplus/charm</code>
+and checkout the experimental branch:
+<code>git checkout reviewed-with-reconverse</code>
+Generally no special modules are needed other than a C compiler, but if the "libfabric" module is available, load it.  Build the charm++ compiler with the command:
+<code>./build charm++ reconverse-linux-x86_64 --with-production --enable-lbuserdata</code>
+Note that the "ChaNGa" special target is not yet available in this version, so some extra steps are needed.  While still in the charm directory, build the extra libraries that ChaNGa needs with:
+<code>cd src/libs/ck-libs/cache; make clean; make; cd ../liveViz; make clean; make</code>
+Now you can configure and make ChaNGa as usual.  Note that no "charmrun" script is produced (which currently means you might get an error about symbolic links, this can be ignored.)
+
+The resulting <code>ChaNGa.smp</code> executable can be run as a single process, but is usually run inside a batch script with the system's jobs launcher.  On SLURM systems (most of the machines below; the example here is from PSC Bridges) a launch command inside your slurm script will look like:
+<code>srun -N 2 -n 4 --mpi=pmi2 ./ChaNGa.smp +ppn 63 +setcpuaffinity +pemap 1-63,65-127 XXX.param</code>
+Bridges2 has 128 cores per host with 64 cores per CPU socket.  This command runs on 2 hosts with 2 processes per host (one process per socket) for a total of 4 processes.  The <code>--mpi</code> argument points to a library that does the process start up, and this can change from machine to machine.  <code>srun --mpi=list</code> can tell you what startup libraries are available on a given machine.  Note that the <code>+ppn</code> now uses just one "+" not two.  There is no "+commap" argument, however I have left one core unused on each socket.  The unused core can handle system processes, so leaving it free generally helps performance.
 
 === PSC Bridges-2 ===
 
