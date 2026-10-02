@@ -121,7 +121,7 @@ On an infiniband cluster there are two options for building ChaNGa.  The most st
 In September, 2026 the charm++ group has released (currently in "beta") a version with a rewrite of its message passing layer with 1) better maintainability (less lines of code) and 2) better support for messaging on wide SMP machines.  It has been shown to perform well on Infinband machines (most machines available to us) and Cray Slingshot machines (NCSA Delta and ORNL Frontier).  Experiments on Frontera at the 2000 core scale show a 10-30% performance improvement.  At least part of this improvement is the elimination of the "comm" thread since all threads can now send messages.  Elimination of the "comm" thread bottleneck also means that the code performs well with "wider" processes, i.e., more threads per process and fewer process per host.  For more information see: https://github.com/charmplusplus/reconverse/wiki/How-to-run-Charm-with-reconverse
 
 Since this is still experimental, the build process is a litte more complicated.  First you need to clone the charm repository from github:
-<code>git clone --recurse-submodules https://github.com/charmplusplus/charm</code>
+<pre>git clone --recurse-submodules https://github.com/charmplusplus/charm</pre>
 and checkout the experimental branch:
 <pre>git checkout reviewed-with-reconverse</pre>
 Generally no special modules are needed other than a C compiler, but if the "libfabric" module is available, load it.  Build the charm++ compiler with the command:
