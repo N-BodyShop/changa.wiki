@@ -116,7 +116,7 @@ As of v3.3, the GPU build of ChaNGa can run in SMP mode (one process, multiple t
 
 On an infiniband cluster there are two options for building ChaNGa.  The most straightforward option is using MPI (the mpi-linux-x86_64 build below), but occasionally the verbs-linux-x86_64 build may work better.
 
-=== Experimental: reconverse machine layer
+=== Experimental: reconverse machine layer ===
 
 In September, 2026 the charm++ group has released (currently in "beta") a version with a rewrite of its message passing layer with 1) better maintainability (less lines of code) and 2) better support for messaging on wide SMP machines.  It has been shown to perform well on Infinband machines (most machines available to us) and Cray Slingshot machines (NCSA Delta and ORNL Frontier).  Experiments on Frontera at the 2000 core scale show a 10-30% performance improvement.  At least part of this improvement is the elimination of the "comm" thread since all threads can now send messages.  Elimination of the "comm" thread bottleneck also means that the code performs well with "wider" processes, i.e., more threads per process and fewer process per host.  For more information see: https://github.com/charmplusplus/reconverse/wiki/How-to-run-Charm-with-reconverse
 
