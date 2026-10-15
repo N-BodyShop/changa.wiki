@@ -55,62 +55,13 @@ The Mac OS is subtly different than linux.  First be sure you have the developme
 </pre>
 For older versions of charm (before March, 2019), you may have to add <code>-stdlib=libc++</code> at the end of the above command.  Then you can <code>cd</code> into the <code>ChaNGa</code> source directory and then "configure" and "make".  For older versions of ChaNGa (before November, 2018), "sinks.cpp" will have an undeclared identifier "MAXPATHLEN".  Either upgrade ChaNGa, or change "MAXPATHLEN" to "PATH_MAX" in sinks.cpp.
 
-== Cray XE6/XK6 (Blue Waters at NCSA, fish at ARSC) ==
+== CUDA GPU Machine ==
 
-The Cray XC series is very similar since it uses the same GNI interface to the network.  For XC series, replace <code>gni-crayxe</code> with <code>gni-crayxc</code> below.
+As of October 2026, the GPU code has been significantly improved and tested.  Details for specific machines are below.  Here are some generic points.
 
-=== gni-crayxe ===
+The code runs well in SMP mode where each SMP process controls a single GPU and has at least a few CPU cores to feed data to the GPU.  Therefore, Charm should be built with the SMP option (note that this is default for multicore and reconverse builds) and the "cuda" option should also be given to the "build" command.  The "configure" for ChaNGa should be given the options <code>--with-cuda --with-cuda-level=NN --enable-gpu-local-tree-walk</code>, where "NN" is replace with SM level of the CUDA device you are running on.  E.g. NN is 90 for the Hopper GPU.
 
-Charm runs natively on the Gemini interconnect used by the XE6/XK7 series. With 32 cores/node, the "SMP" version of charm offers advantages.  Running out of memory in the GNI layer can be a problem.  This is fixed with the <code>hugepage</code> option below.
-
-* Switch to the GNU programming environment: <code>module swap PrgEnv-cray PrgEnv-gnu</code>
-* Load the cray resiliency communication agent (RCA) library with <code>module load rca</code>
-* Load the hugepage module with <code>module load craype-hugepages2M</code>
-* Build charm with <code>./build ChaNGa gni-crayxe hugepages smp -j4 --with-production</code>
-* Configure and make ChaNGa
-
-When running, set the following environment variables in the job script, (assuming BASH) 
-
-<pre>
-export HUGETLB_DEFAULT_PAGE_SIZE=2M
-export HUGETLB_MORECORE=no            # this line may give problems on small core counts
-</pre>
-
-Note that on Cray architectures, one usually uses <code>aprun</code>, not <code>charmrun</code> to start parallel programs.
-A typical aprun command would look like:
-<pre>
-aprun -n 8 -N 1 -d 32 ./ChaNGa -p 4096 +ppn 31 +setcpuaffinity +pemap 1-31 +commap 0 dwf1.2048.param
-</pre>
-where <code>-n 8</code> starts 8 processes, <code>-N 1</code> puts 1 process
-on each physical node, <code>-d 32</code> reserves 32 threads per process,
-<code>-p 4096</code> divides the simulation into 4096 domains,
-<code>+ppn 31</code> request 31 worker threads per process and
-<code>+setcpuaffinity +pemap 1-31 +commap 0</code> explicitly maps the threads
-to CPU cores with the worker threads going on cores 1 to 31, and the
-communication thread going on core 0.
-
-=== gni-crayxe-cuda ===
-
-'''GPU support is in development.'''
-
-In addition to the above:
-
-* Load the CUDA development environment with <code>module load cudatoolkit</code>
-* Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$CRAY_CUDATOOLKIT_DIR</code>
-* Build charm with <code>./build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
-The charm build can fail with
-<pre>
-CrayNid.c: In function 'getXTNodeID': CrayNid.c:32:2: error: #error "Cannot get network topology information on a Cray build. 
-Swap current module xt-mpt with xt-mpt/5.0.0 or higher and xt-asyncpe with xt-asyncpe/4.0 or higher and then rebuild
-</pre>
-
-This can be fixed by setting the following environment variable before running the build command:
-<pre>export PE_PKGCONFIG_LIBS=cray-pmi:cray-ugni:$PE_PKGCONFIG_LIBS</pre>
-* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>, then <code>make</code>.
-
-If you run with more than one process per node, set the "CRAY_CUDA_MPS" environment variable to "1" to enable the CUDA multi-process service which allows more than one process to talk to the GPU.
-
-As of v3.3, the GPU build of ChaNGa can run in SMP mode (one process, multiple threads).  To build for this mode, replace the charm build command above with <code>./build ChaNGa gni-crayxe cuda hugepages smp -j4 --with-production</code> before compiling ChaNGa.
+When running the code an extra option <code>+gpumap none</code> needs to be given to let ChaNGa do its own mapping of CPU cores to GPUs.  Also the gravity code performs better with larger bucket sizes, e.g., "-b 96" or "-b 128".
 
 == Infiniband Linux cluster (Pleiades at NAS, Expanse at SDSC, Bridges-2 at PSC) ==
 
@@ -449,6 +400,63 @@ The main difference is that the intel mpi compiler must be loaded with a slightl
 module load stf/mpich/4.0a2
 
 = Retired Machines =
+
+== Cray XE6/XK6 (Blue Waters at NCSA, fish at ARSC) ==
+
+The Cray XC series is very similar since it uses the same GNI interface to the network.  For XC series, replace <code>gni-crayxe</code> with <code>gni-crayxc</code> below.
+
+=== gni-crayxe ===
+
+Charm runs natively on the Gemini interconnect used by the XE6/XK7 series. With 32 cores/node, the "SMP" version of charm offers advantages.  Running out of memory in the GNI layer can be a problem.  This is fixed with the <code>hugepage</code> option below.
+
+* Switch to the GNU programming environment: <code>module swap PrgEnv-cray PrgEnv-gnu</code>
+* Load the cray resiliency communication agent (RCA) library with <code>module load rca</code>
+* Load the hugepage module with <code>module load craype-hugepages2M</code>
+* Build charm with <code>./build ChaNGa gni-crayxe hugepages smp -j4 --with-production</code>
+* Configure and make ChaNGa
+
+When running, set the following environment variables in the job script, (assuming BASH) 
+
+<pre>
+export HUGETLB_DEFAULT_PAGE_SIZE=2M
+export HUGETLB_MORECORE=no            # this line may give problems on small core counts
+</pre>
+
+Note that on Cray architectures, one usually uses <code>aprun</code>, not <code>charmrun</code> to start parallel programs.
+A typical aprun command would look like:
+<pre>
+aprun -n 8 -N 1 -d 32 ./ChaNGa -p 4096 +ppn 31 +setcpuaffinity +pemap 1-31 +commap 0 dwf1.2048.param
+</pre>
+where <code>-n 8</code> starts 8 processes, <code>-N 1</code> puts 1 process
+on each physical node, <code>-d 32</code> reserves 32 threads per process,
+<code>-p 4096</code> divides the simulation into 4096 domains,
+<code>+ppn 31</code> request 31 worker threads per process and
+<code>+setcpuaffinity +pemap 1-31 +commap 0</code> explicitly maps the threads
+to CPU cores with the worker threads going on cores 1 to 31, and the
+communication thread going on core 0.
+
+=== gni-crayxe-cuda ===
+
+'''GPU support is in development.'''
+
+In addition to the above:
+
+* Load the CUDA development environment with <code>module load cudatoolkit</code>
+* Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$CRAY_CUDATOOLKIT_DIR</code>
+* Build charm with <code>./build ChaNGa gni-crayxe cuda hugepages -j4 --with-production</code>
+The charm build can fail with
+<pre>
+CrayNid.c: In function 'getXTNodeID': CrayNid.c:32:2: error: #error "Cannot get network topology information on a Cray build. 
+Swap current module xt-mpt with xt-mpt/5.0.0 or higher and xt-asyncpe with xt-asyncpe/4.0 or higher and then rebuild
+</pre>
+
+This can be fixed by setting the following environment variable before running the build command:
+<pre>export PE_PKGCONFIG_LIBS=cray-pmi:cray-ugni:$PE_PKGCONFIG_LIBS</pre>
+* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>, then <code>make</code>.
+
+If you run with more than one process per node, set the "CRAY_CUDA_MPS" environment variable to "1" to enable the CUDA multi-process service which allows more than one process to talk to the GPU.
+
+As of v3.3, the GPU build of ChaNGa can run in SMP mode (one process, multiple threads).  To build for this mode, replace the charm build command above with <code>./build ChaNGa gni-crayxe cuda hugepages smp -j4 --with-production</code> before compiling ChaNGa.
 
 == Knights Landing cluster (Stampede 2 at TACC) ==
 
