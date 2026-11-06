@@ -74,7 +74,7 @@ In September, 2026 the charm++ group has released (currently in "beta") a versio
 Since this is still experimental, the build process is a litte more complicated.  First you need to clone the charm repository from github:
 <pre>git clone --recurse-submodules https://github.com/charmplusplus/charm</pre>
 and checkout the experimental branch:
-<pre>git checkout reviewed-with-reconverse</pre>
+<pre>git checkout recharm</pre>
 Generally no special modules are needed other than a C compiler, but if the "libfabric" module is available, load it.  Build the charm++ compiler with the command:
 <pre>./build charm++ reconverse-linux-x86_64 --with-production --enable-lbuserdata</pre>
 Note that the "ChaNGa" special target is not yet available in this version, so some extra steps are needed.  While still in the charm directory, build the extra libraries that ChaNGa needs with:
