@@ -325,6 +325,8 @@ In this case there will be 2 mpi tasks per physical Skylake node, e.g. the sbatc
 
 *: <code>ibrun ./ChaNGa ++ppn 11 +setcpuaffinity +commap 0,24,1,25 +pemap 2-22:2,26-46:2,3-23:2,27-47:2 xxx.param</code>
 
+The reconverse version can also be run on Stampede3.  The directions at Machine-Specific-Build-Instructions#user-content-Experimental_reconverse_machine_layer can be used.  The LCI (libfabric) backend doesn't work on Stampede3, so the <code>+backend lcw</code> option must be added to the runtime command line.
+
 == UW clusters ==
 
 === hyak ===
