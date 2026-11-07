@@ -234,11 +234,40 @@ for i in `scontrol show hostnames` ; do
 done
 </pre>
 
-=== GPU cluster: verbs-linux-x86_64 cuda ===
+== NVIDIA GPU cluster: mpi-linux-x86_64 cuda ==
 
-'''GPU support is still experimental.'''  Also, on many machines the CUDA device can only be accessed by one process on a node.  Hence charm needs to be built with the SMP option so that all cores can use the GPU, and only one charm process is running per node (mpiprocs=1 in the PBS -lselect option, and +p N ++ppn M options such that N/M equals the number of GPU nodes used.)
+The CUDA port has been recently (June, 2024) updated.  The new version requires
+Charm++ release v8.0.0.
+The CUDA port has been set up so that one process with a few threads drives a
+single CUDA device.  Therefore charm should be built with the SMP option as
+well as the cuda option.  Then there should be as many processes (MPI ranks)
+per physical node as there are GPUs and the appropriate ++ppn options should
+be used to fully utilize the CPU cores on each node.  See below for details
+on particular machines.
 
 For any of the machines below that have GPUs more advanced than Kepler, special compile flags need to be passed to the NVidia compiler that depend on the machine architecture.  We don't have an automatic way of detecting the GPU architecture (particularly when you are compiling on a different host), so an appropriate <code>cuda-level</code> needs to be added to the ChaNGa configure command.  For Pascal GPUs (P100), add <code>--with-cuda-level=60</code> to the configure line.  For Volta GPUs (V100) add <code>--with-cuda-level=70</code>.  The GPU code can be compiled to perform part of the tree-walk on the GPU with <code>--enable-gpu-local-tree-walk</code>.  Note that the gravity algorithm is slightly different (more like the traditional Barnes-Hut) with this option.
+
+=== TACC Lonestar6 ===
+
+This is an Infiniband cluster with 2 64 core AMD Milan processors per node.
+Some of the nodes have 3 NVIDIA A100s (cuda level 8.0) and some of the nodes
+have 2 NVIDIA H100s (cuda level 9.0).  The default MPI is Intel MPI, which
+does not perform well for ChaNGa; <code>mvapich2</code> is the recommended MPI
+environment.  This machine also benefits from the AVX instructions.
+To build:
+
+* Load the development environment with <code>module load gcc mvapich2 cuda</code>
+* Build charm with <code>./build ChaNGa mpi-linux-x86_64 smp cuda -j4 --with-production</code>
+* Configure ChaNGa with <code>./configure --enable-avx --with-cuda --with-cuda-level=80 --enable-gpu-local-tree-walk CPPFLAGS="-march=native"</code>.
+This is for running on the A100 nodes.  For running on the H100 nodes,
+replace 80 with 90.
+* Compile ChaNGa with "make"
+
+The code can be run with the <code>ibrun</code> command.  E.g. to use 2 GPUs
+on each node, allocate twice as many tasks (the <code>-n</code> sbatch option)
+as nodes (the <code>-N</code> sbatch option) and run:
+
+<code>ibrun ./ChaNGa.smp.cuda ++ppn 63 +commap 0,64 +pemap 1-63,65-127 +setcpuaffinity xxx.param</code>
 
 To build for CUDA on NAS Pleiades:
 
@@ -251,14 +280,6 @@ To build for CUDA on NAS Pleiades:
 * Compile ChaNGa with "make".
 
 Running ChaNGa with this build is the same as a CPU only verbs build see [[Machine Specific Build Instructions#parallel-start-without-mpi|instructions there]] for an example.
-
-To build for CUDA on Maverick or Stampede:
-
-* Load the CUDA development environment with <code>module load cuda</code>
-* Use the CUDA_DIR environment variable to point at this environment: <code>export CUDA_DIR=$TACC_CUDA_DIR</code>
-* Build charm with <code>./build ChaNGa verbs-linux-x86_64 cuda smp -j4 --with-production</code>
-* Configure ChaNGa with <code>./configure --with-cuda=$CUDA_DIR</code>
-* Compile ChaNGa with "make"
 
 To build for CUDA on SDSC comet:
 
