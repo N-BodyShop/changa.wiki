@@ -307,6 +307,8 @@ to get an interactive session.
 
 This is an infiniband machine with NVidia "grace-hopper" nodes.  "grace" is a 72 core ARM CPU chip, and "hopper" is a CUDA level 9.0 GPU.
 To compile the verbs layer in charm:
+* <b> Load the modules in the correct order!</b>  <code>module load gcc/15.1.0</code>
+then <code>module load cuda/13.3</code>.  If you get the order wrong there will be weird SEGVs.
 * Checkout the "main" branch that has the ARM8 verbs port (added October, 2024).
 * Build charm with <code>./build ChaNGa verbs-linux-arm8 cuda smp -j8 --with-production</code>
 * Configure ChaNGa with <code>./configure --with-cuda --with-cuda-level=90 --enable-gpu-local-tree-walk CPPFLAGS="-march=native"</code>
